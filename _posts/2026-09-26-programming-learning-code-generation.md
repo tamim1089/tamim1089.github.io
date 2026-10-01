@@ -1,13 +1,13 @@
 ---
 title: "Programming, learning, and code generation"
-description: "What decades of research on learning to program and on maintaining software say about code that now costs almost nothing to produce."
+description: "When code costs almost nothing to produce, what do people still need to know to stay in control of it? Evidence inflation, epistemic debt, and how much code a team can know."
 date: 2026-09-26 12:00:00 +04:00
 image:
   path: assets/img/prog-learning/banner.jpg
   alt: "Two women operating ENIAC, U.S. Army photograph, public domain"
 categories: [Programming]
 tags: [Learning, Code Generation, Software Engineering, AI]
-math: false
+math: true
 ---
 
 two posts on this blog never showed up on the site. the build log says why:
@@ -18,11 +18,13 @@ Skipping: _posts/2025-09-2-c-day1.md has a future date
 
 i asked an AI assistant and it blamed the filename, said the day in `2025-09-2` isn't zero-padded. nope. inside the file the front matter says `date: 2095-09-2`, jekyll trusts that over the filename, and a post from the future doesn't get published. the other one says `2079`. the assistant never opened the file. it answered from what files usually look like.
 
-small bug but it's basically this whole post. getting an answer and knowing what made the answer true are two different things, and code generation made the first one free while the second one costs exactly what it always did. that gap shows up in two places people usually talk about separately: how people learn to program, and how teams keep understanding the stuff they own. both have decades of research, most of it older than LLMs, and tbh it already tells us most of what to expect. i'll go through it and also drop some predictions of mine that could be wrong.
+that's a tiny bug but it has the whole shape of this post. the answer looked right, it was fluent, and nothing behind it connected to the actual system. code generation made answers like that basically free. so the question i care about isn't whether machines can write code, they obviously can. it's this: **as the cost of producing code goes to zero, what do people still have to know to stay in control of the systems that code builds?**
 
-(the banner is a public-domain army photo of two women programming ENIAC around 1946 [\[1\]](#ref-1). the people who knew how that machine actually worked were the ones plugging the cables, which fits.)
+i'll build an answer in four steps. first, what "being in control" actually means, which i'll call epistemic control. second, why the usual evidence that someone has it (a correct answer, a working program) stops working once a machine can produce that evidence, which i'll call evidence inflation. third, what piles up when nobody holds the knowledge behind deployed code, which other people already named epistemic debt. fourth, a small model of how much code a team can actually know, which turns out to have a ceiling you can write down. along the way there are predictions that could be wrong, and the last section says how to test them.
 
-## The picture in your head
+(the banner is a public-domain army photo of two women programming ENIAC around 1946 [\[1\]](#ref-1). the people who knew how that machine worked were the ones plugging the cables, which fits.)
+
+## Epistemic control
 
 trace this before you run it. what do the two prints show?
 
@@ -45,9 +47,7 @@ print(b)
 [0, 0, 0]
 ```
 
-they look almost the same. a beginner can use both for weeks and never notice. `reset` points its own local name at a new list, the caller's list doesn't change; `clear` changes the list both names point to. if you think a variable is a box holding a value you'll get one of these wrong, and you might still have passed every exercise so far. not a syntax problem, a wrong picture of the machine.
-
-SICP drew this exact thing back in the 80s. same printed list, two totally different structures underneath:
+`reset` points its own local name at a new list and the caller's list doesn't change; `clear` changes the list both names point to. if you think a variable is a box holding a value you'll get one of these wrong, and you might have passed every exercise so far anyway. SICP drew the difference decades ago, same printed list, two different structures underneath:
 
 ![SICP figure 3.16: z1 formed by (cons x x)](/assets/img/prog-learning/sicp-sharing.gif)
 _Figure 1. SICP figure 3.16: `z1`, built with `(cons x x)`. both halves point at the same list. From Abelson and Sussman [\[2\]](#ref-2), CC BY-SA 4.0._
@@ -55,11 +55,18 @@ _Figure 1. SICP figure 3.16: `z1`, built with `(cons x x)`. both halves point at
 ![SICP figure 3.17: z2 formed from two separate lists](/assets/img/prog-learning/sicp-copies.gif)
 _Figure 2. SICP figure 3.17: `z2`, built from two separate lists that print the same. change one and the other doesn't move. From [\[2\]](#ref-2), CC BY-SA 4.0._
 
-du boulay, o'shea and monk called the thing in your head the **notional machine**, "the idealized model of the computer implied by the constructs of the programming language" [\[3\]](#ref-3). not the CPU, not the compiler, the teaching-level story of what the language does, and everyone builds their own version. later du boulay listed understanding it, and how the real machine relates to it, as one of the main places novices get stuck, with assignment as his example [\[4\]](#ref-4). sorva says courses should teach it directly instead of hoping people absorb it [\[5\]](#ref-5). i agree, and ngl i wonder how many working devs could draw theirs.
+du boulay, o'shea and monk called the thing in your head the **notional machine**, "the idealized model of the computer implied by the constructs of the programming language" [\[3\]](#ref-3). later du boulay listed understanding it, and how the real machine relates to it, as one of the main places novices get stuck, with assignment as his example [\[4\]](#ref-4), and sorva argues courses should teach it on purpose [\[5\]](#ref-5). beginners mostly can't run theirs: in a multi-national study, 941 students at 12 institutions in 7 countries did 12 questions on tracing or completing short programs, and of the 556 who answered all 12, 23% got 4 or less [\[6\]](#ref-6). the wrong models are specific enough to catalogue, progmiscon lists 247 misconceptions across 58 concepts in Java, Python, JavaScript and Scratch [\[7\]](#ref-7).
 
-most beginners can't run their model reliably. in one multi-national study, 941 students at 12 institutions in 7 countries, most near the end of first semester, did 12 multiple-choice questions on tracing or completing short programs [\[6\]](#ref-6). of the 556 who answered all 12, 23% got 4 or less, and completing code was the worst part. the wrong models are specific enough that people catalogue them: progmiscon, from the computing-education group in lugano, lists 247 misconceptions across 58 concepts in Java, Python, JavaScript and Scratch [\[7\]](#ref-7).
+"mental model" is too vague to argue with though, so i'd split it. knowing a piece of code means at least four different things:
 
-experts carry structure beginners don't even see. jorma sajaniemi noticed experienced programmers read variables by what they do, and named the common jobs:
+- **execution**: what happens. `reset(b)` leaves `b` alone.
+- **cause**: why it happens. assignment rebinds a name, slice assignment mutates the object.
+- **counterfactual**: what would happen if something changed. if `board` came from a default argument, the second call would see the first call's data.
+- **design**: why it was written this way and not another. maybe `clear` exists because three other modules hold references to the same board.
+
+these layers sit on top of each other: syntax, the language's semantics, the runtime, the architecture of the system, and finally the organization that decides what the system is for. a beginner fails at the bottom layers. a senior engineer joining a new company fails at the top ones. the open question for AI is at which layer its help starts replacing the model instead of feeding it.
+
+experts carry structure beginners can't see. sajaniemi noticed experienced programmers read variables by what they do:
 
 ```python
 def summarize(temps):
@@ -79,15 +86,15 @@ def summarize(temps):
     return total / n, hottest, fell
 ```
 
-he pointed out textbooks usually only describe two patterns, the counter and the temporary. in his 2002 analysis of 109 novice-level programs, nine roles covered 99% of the variables [\[8\]](#ref-8); the list has 11 now. when 91 first-semester students were taught the normal way, with the roles, or with the roles plus an animator, the normal-way group wrote fewer program summaries that connected the code to the actual problem [\[9\]](#ref-9). a beginner sees `prev` and it's a name. someone experienced sees a follower and already checks what it holds on the first loop, because followers are always weird on the first loop.
+in his 2002 analysis of 109 novice-level programs, nine roles covered 99% of the variables [\[8\]](#ref-8); textbooks, he pointed out, usually describe two, the counter and the temporary. when 91 first-semester students were taught the normal way, with the roles, or with the roles plus an animator, the normal-way group wrote fewer program summaries connecting the code to the problem it solved [\[9\]](#ref-9). a beginner sees `prev` as a name. someone experienced sees a follower and checks what it holds on the first loop, which is the counterfactual layer working.
 
-so the claim i'm building everything else on: every tool you use while coding either helps you build this model or stands in for it. a debugger can go either way, you can watch it to check your prediction or watch it instead of predicting. same for autocomplete, stack overflow, visualizers. my test is simple: if the tool vanished tomorrow, what could you still do? an AI assistant is the strongest stand-in so far because it replaces the model at every level at once. you ask why your recursive function breaks, you get a fixed one, and you keep the exact picture that made the bug. the jekyll answer at the top was the same thing from the other side: no model of the file, just a model of what files usually look like, and it answered anyway.
+so the definition the rest of the post uses: **epistemic control** over a system means you know what it is supposed to do, why you believe it does that, under which assumptions, and what evidence would show you're wrong. that covers learning, debugging, review, maintenance and supervising AI with one idea, and it's measurable in principle: give someone a change to a system and see how far they can predict its consequences before needing help. i'll call that their counterfactual depth. memorized explanations have almost none; a real model has a lot.
 
-## Where learning happens
+## How the model gets built
 
-being stuck comes in two kinds. sometimes you need a distinction you don't have yet. sometimes you're stuck on stuff that teaches nothing. from inside they feel the same, and most AI-in-education arguments are really about telling them apart.
+the model gets built by a loop: predict, act, observe, notice the error, revise. every tool you use while coding removes some link of that loop. a debugger can remove the "observe" step's cost while leaving prediction to you, or you can watch it instead of predicting. autocomplete removes typing. stack overflow removes the search for a pattern. an AI agent can remove all five links at once, which is the new thing. the question is never "tool or no tool", it's which links stay with the human.
 
-manu kapur studied the first kind with tasks like this. three players, six games each. who's the most consistent? try to make up a measure before reading on.
+kapur's work shows what happens inside that loop [\[10\]](#ref-10). try this version of his task before reading on: three players, six games each, who is most consistent?
 
 ```text
 Ana:   14 15 15 16 15 15
@@ -95,7 +102,7 @@ Bilal:  8 22 15 15 15 15
 Chen:  10 12 14 16 18 20
 ```
 
-people's first ideas are usually the ones kapur's students came up with: the range, how far each game is from the average added up, something like the average distance. computing them takes a few lines ([`consistency.py`](/assets/code/prog-learning/consistency.py)):
+people's first ideas are usually the range, the total distance from the average, something like the average distance. computing them takes a few lines ([`consistency.py`](/assets/code/prog-learning/consistency.py)):
 
 ```text
          range  sum dev    MAD     SD
@@ -104,102 +111,25 @@ Bilal       14        0   2.33   4.04
 Chen        10        0    3.0   3.42
 ```
 
-(all three average 15.) the "add up the distances" idea dies instantly, above and below the mean always cancel to zero. the rest disagree with each other. range says Chen is steadier than Bilal, mean absolute deviation says Bilal is steadier than Chen, and standard deviation, which nobody was taught yet, sides with the range. to pick one you have to decide what "consistent" even means; is one crazy game worse than a slow drift? that decision IS the concept. the formula is the easy part, and it's also the part a textbook or a chatbot gives you first.
+all three average 15. "add up the distances" dies instantly, they always cancel to zero. the rest disagree: range says Chen is steadier than Bilal, mean absolute deviation says the opposite, and standard deviation sides with the range. to choose you have to decide what "consistent" means, is one crazy game worse than a slow drift? that decision is the concept. in kapur's randomized study, ninth-graders in india who hadn't learned standard deviation spent an hour on a problem like this and an hour on instruction, only the order differed. the struggle-first group found no correct method at all, did about the same on procedure afterwards, and did much better on concepts (6.33 vs 3.84 out of 10) and transfer (5.37 vs 3.11). a second study added a group that critiqued other students' failed attempts instead of making their own; it beat direct instruction on concepts only and did worse than the kids who made the failures themselves.
 
-in one of kapur's randomized studies, ninth-graders in india who hadn't learned standard deviation did an hour on a problem like this and an hour of instruction, only the order was different [\[10\]](#ref-10). the struggle-first group found no correct method at all. on the posttest both groups were about the same on procedure, and the struggle-first group did way better on concepts (6.33 vs 3.84 out of 10) and transfer (5.37 vs 3.11).
+that last detail is the mechanism i care about. seeing a wrong idea fail isn't the same as having your own idea fail. my hypothesis, borrowed loosely from predictive-processing theories of learning and not something kapur tested: the learning happens at the **prediction error**, the moment a specific belief you committed to gets contradicted. no commitment, no error, no update. schwartz and bransford's data fits that [\[11\]](#ref-11): students who analyzed contrasting cases before a lecture made 43.8% of the possible predictions on a later task, vs 14.6% for students who summarized first and 16.7% for students who analyzed twice and skipped the lecture. and their first experiment shows why nobody notices this in normal teaching: recognition of the concepts was near ceiling, 93%, in both groups, and only the case group actually used them a week later.
 
-the detail i like most is from his second study. a group that critiqued other students' failed attempts, instead of making their own, beat direct instruction on concepts only and did worse than the kids who made the failures themselves. seeing mistakes isn't the same as making them. schwartz and bransford got something close with a different setup [\[11\]](#ref-11). students either analyzed contrasting cases from memory experiments or summarized a text, then everyone heard the same lecture. in their third experiment, 36 students, the case group made 43.8% of the possible predictions on a later task, vs 14.6% for the summary group and 16.7% for a group that analyzed cases twice and skipped the lecture. so neither the cases nor the lecture did it alone. their first experiment shows why normal teaching never notices: recognizing the concepts was near ceiling, 93%, in both groups, and only the case group actually used them a week later. judged on the day, both lessons "worked".
+if that's right it gives a sharper rule than "AI sometimes helps": **help should arrive after the learner has committed to a specific enough prediction that being wrong updates something.** help that arrives before the commitment removes the error that would have done the teaching. that's a claim about timing, and the older feedback research is consistent with timing being the variable that counts. kulik and kulik's review of 53 studies found classroom studies mostly favoring immediate feedback and experiments on learning test content mostly favoring delayed [\[12\]](#ref-12); butler and winne put the learner's own monitoring at the center of feedback [\[13\]](#ref-13); shute's review recommends feedback after an attempt rather than mid-thought [\[14\]](#ref-14). and mathan and koedinger's tutor is the cleanest example [\[15\]](#ref-15): a version that let learners make reasonable errors and then guided them to catch them produced deeper conceptual understanding and better transfer and retention than one that judged every step against an expert model. the authors say it wasn't about delay, it was about making error detection part of the skill.
 
-the other side is just as solid though. a novice can burn hours searching without ever seeing the structure an expert would use, which is why worked examples help beginners so reliably. and help that works for novices stops working as people improve: kalyuga, ayres, chandler and sweller found "instructional techniques that are highly effective with inexperienced learners can lose their effectiveness and even have negative consequences when used with more experienced learners" [\[12\]](#ref-12). so struggle isn't good and help isn't bad. it depends which operation the struggle is about.
+the other side is just as solid. a novice can waste hours searching without ever seeing the structure, which is why worked examples help beginners, and help that works for novices stops working as they improve: "instructional techniques that are highly effective with inexperienced learners can lose their effectiveness and even have negative consequences when used with more experienced learners" [\[16\]](#ref-16). so the useful distinction isn't help vs no help, it's **search reduction vs reasoning substitution**. a hint that kills 90% of the irrelevant hypotheses can speed learning up. a finished causal chain skips it. van merriënboer and de croock's completion tasks [\[17\]](#ref-17), renkl's fading [\[18\]](#ref-18) and koedinger and aleven's assistance dilemma [\[19\]](#ref-19) are all ways of controlling exactly that line.
 
-this is where i think the AI debate gets confused. a generated solution looks exactly like a worked example, and worked examples are good for beginners, so what's the problem? chi and colleagues kind of answered it in 1989 [\[13\]](#ref-13). students studied worked physics examples then solved problems. the four who later solved best made 15.3 explanations per example, the four worst made 2.8. same examples. the good ones kept asking why each step followed. only 8 students grouped after the fact, so it's a correlation, but a later experiment got closer to cause [\[14\]](#ref-14): twenty-four eighth-graders read a 101-sentence text on the circulatory system, the 14 prompted to explain each sentence to themselves gained 32% from pretest to posttest, the 10 who just read it twice gained 22% (the prompted ones also studied about twice as long and assignment wasn't described as random, so time is still a competing explanation). the text doesn't teach. what you do with the text teaches. a worked example is something you study; a generated answer is usually something you submit. same characters on the screen, different operation.
+worked examples also show why "the AI gave a worked example" doesn't settle anything. chi and colleagues found the best problem solvers made 15.3 explanations per example and the worst made 2.8, on the same examples [\[20\]](#ref-20); that's 8 students grouped afterwards, so a correlation. a later experiment got closer to cause [\[21\]](#ref-21): twenty-four eighth-graders read a 101-sentence text, the 14 prompted to explain each sentence gained 32% from pretest to posttest and the 10 who read it twice gained 22%, with the caveats that the prompted ones studied about twice as long and assignment wasn't described as random. the text doesn't teach. what you do with it does.
 
-so prediction #1, and it's cheap to test: students who get AI-generated code and have to explain every line before using it will learn clearly more than students who get the same code without that rule, and most of the gap between AI users and non-users on later tests will turn out to be about that.
+there's one more failure mode, and it's the one i think is most specific to AI. bonawitz and colleagues gave 85 preschoolers a toy with four hidden functions [\[22\]](#ref-22). when an adult demonstrated one function like a teacher would, the kids found on average 0.72 of the other three, vs 1.15 to 1.3 in the other conditions. instruction shrinks the space of hypotheses you consider. that's what you want when the space is mostly noise. it's bad when it throws away the hypothesis that was right. a confident, specific AI explanation is about the strongest version of this there is, so my guess is the biggest educational risk isn't wrong answers, it's **premature collapse of the search**: one plausible explanation becomes the obvious one before you've considered the alternatives. the jekyll answer at the top is that in miniature.
 
-the tools to control which operation stays with the learner already exist. van merriënboer and de croock taught 40 novices a 2.5-hour programming course, one group wrote whole programs, the other completed partial ones, and the completion group used programming templates better on both a construction test and a multiple-choice test [\[15\]](#ref-15). renkl, atkinson and große studied fading, where early examples show every step and later ones leave more to you, and people learned most about exactly the principles whose steps were faded [\[16\]](#ref-16). for tree recursion it'd look like:
+peer instruction is a classroom design that fights it, students commit to an answer to a conceptual question before discussing it and before the explanation [\[23\]](#ref-23). in the physics course crouch and mazur report on, the normalized gain on the Force Concept Inventory went from 0.25 under traditional teaching in 1990 (121 students) to 0.49 in the first peer instruction year (177), different years and no 1990 pretest, so read it carefully. the `reset`/`clear` puzzle above is a question of that kind.
 
-```python
-# 1. worked: every step shown
-def depth(tree):
-    if tree is None:            # an empty tree has depth 0
-        return 0
-    left = depth(tree.left)     # trust the recursion on each subtree
-    right = depth(tree.right)
-    return 1 + max(left, right)
+## Evidence inflation
 
-# 2. faded: the recursive case is yours
-def size(tree):
-    if tree is None:
-        return 0
-    ...                         # this node, plus both subtrees
+every way we check whether someone knows something is an output that used to be expensive to produce without the knowledge: a correct answer, a working program, a merged PR, a decent explanation. when something else can produce the output cheaply, two things split apart that used to travel together. the **artifact** can still be excellent evidence that the program works. it becomes weak evidence that the **author** understands it. i'd call the first artifact validity and the second author validity, and AI mostly destroys the second while leaving the first alone.
 
-# 3. only the contract
-def leaves(tree):
-    """Number of nodes with no children."""
-```
-
-koedinger and aleven call the general problem the assistance dilemma, how to balance giving help and holding it back, and they treat it as open [\[17\]](#ref-17). a teaching assistant built on this would give you a failing input instead of a fix, or hand you a near-miss like this binary search ([`near_miss.py`](/assets/code/prog-learning/near_miss.py)), which should return the index of the first element at least as large as the target, or the list length if there isn't one:
-
-```python
-def first_at_least(xs, target):
-    lo, hi = 0, len(xs) - 1
-    while lo < hi:
-        mid = (lo + hi) // 2
-        if xs[mid] < target:
-            lo = mid + 1
-        else:
-            hi = mid
-    return lo
-```
-
-`first_at_least([1, 3, 5, 7], 5)` gives 2, searching 4 also gives 2. search 9 and you get 3 instead of 4, because `hi` starts one spot too early and "past the end" can never come back. finding that input is pure notional-machine work.
-
-honest doubt though: nobody tells you in advance which operation carries the concept. for linked lists i'd guess pointer updates. for some students it's the idea that a node is an object at all, and then even a generated constructor takes the lesson away.
-
-## Teaching, feedback and attention
-
-if the unit of learning is an operation, then teaching is mostly about who does which operation when, and feedback is about what info shows up at what moment.
-
-donald bligh spent ages comparing lectures with other methods. his conclusion: the lecture "is as effective as any other method for transmitting information, but not more effective", and most lectures are worse than discussion at getting people to think [\[18\]](#ref-18). his advice is blunt: "Use lectures to teach information. Do not rely on them to promote thought, change attitudes, or develop behavioral skills if you can help it." freeman and colleagues pooled 225 studies of undergrad science, engineering and math courses: failure rates were 21.8% with active learning vs 33.8% with traditional lecturing [\[19\]](#ref-19). but "active" hides a lot. chi and wylie's ICAP framework splits it by what you actually do: passive (listening), active (copying, highlighting), constructive (making an inference the material didn't say), interactive (arguing and changing your mind), and predicts learning goes up in that order [\[20\]](#ref-20). in a coding class that's watching the teacher live-code, retyping it, predicting the output before it runs, and debugging it with a friend. four different activities, same code on the same projector.
-
-peer instruction puts the constructive part inside the lecture. as crouch and mazur describe it, the talk stops for a conceptual question, students answer alone within 1 to 2 minutes, spend 2 to 4 minutes trying to convince their neighbors, answer again, and only then get the explanation [\[21\]](#ref-21). in the physics course they report on, the normalized gain on the Force Concept Inventory went from 0.25 with traditional teaching in 1990, with 121 students, to 0.49 in the first peer instruction year, with 177. different years and no 1990 pretest, so read it carefully. the `reset`/`clear` thing at the top is basically one of those questions; every wrong answer is a specific wrong notional machine, which is exactly why arguing about it with your neighbor works.
-
-teaching also steers attention in ways nobody means to. bonawitz and colleagues gave 85 preschoolers a toy with four hidden functions [\[22\]](#ref-22). when an adult showed one function like a teacher would, the kids found on average 0.72 of the other three, vs 1.15 to 1.3 in the other conditions, and played with it less. preschoolers aren't undergrads, but the mechanism looks general: people read a teacher's choices as "this is what matters" and stop searching. an AI answer is an extreme version of confident, specific demonstration. my guess is it narrows search the same way, which is fine when you want the narrowing and bad when the thing worth finding was somewhere else.
-
-feedback's the same shape. it can land while you still remember the decision that caused the error, or after that's gone. kulik and kulik reviewed 53 studies [\[23\]](#ref-23): classroom studies with real quizzes mostly favored immediate feedback, experiments on learning test content mostly favored delayed. butler and winne put feedback inside a self-regulation loop where your own monitoring comes first [\[24\]](#ref-24), so outside feedback only helps as much as it changes your next try. shute's review turns it into guidance: immediate for hard tasks and weaker learners, delayed or softer for easy tasks and stronger ones, and after an attempt, not mid-thought [\[25\]](#ref-25).
-
-the study that changed how i think about it is mathan and koedinger's [\[26\]](#ref-26). two versions of a spreadsheet-formula tutor. one judged each step against an expert model. the other modeled an "intelligent novice", someone who makes reasonable errors then catches and fixes them, and let learners make those errors before guiding them through catching them. the intelligent-novice group ended up with deeper conceptual understanding and better transfer and retention. the authors reject the lazy reading that it's about delay; what changed was the target, finding your own errors became part of the skill. a tool that always points at the error before you notice anything trains you to respond to alerts.
-
-you can see the kinds of feedback side by side on one small bug. ask a model to split a restaurant bill and you get something like this ([`split_bill.py`](/assets/code/prog-learning/split_bill.py), [`test_split_bill.py`](/assets/code/prog-learning/test_split_bill.py)):
-
-```python
-def split_bill(total, people):
-    share = round(total / people, 2)
-    return [share] * people
-
-def test_even_split():
-    assert split_bill(90, 3) == [30.0, 30.0, 30.0]
-
-def test_two_people():
-    assert split_bill(50, 2) == [25.0, 25.0]
-```
-
-the example tests pass. that's feedback, and it says nothing. a property, "the shares add up to the bill, to the cent", handed to hypothesis fails immediately and shrinks to the smallest case it can find:
-
-```text
-E       assert 2 == 1
-E       Failing test case: test_shares_add_up(
-E           cents=1,
-E           people=2,
-```
-
-one cent split two ways charges each person a cent. split 100 three ways and everyone pays 33.33, a cent short. that counterexample is super precise feedback that still leaves the diagnosis to you. a chatbot that sees the failure and hands back a fixed function is feedback too, the most complete kind, and it removes the part that would've taught you anything about money and floats. same bug, three dials: timing, how precisely it points, and how much of the fix it does for you.
-
-## Measuring what someone knows
-
-"understand recursion" isn't a measurement. you can recognize a correct recursive function, trace one, write one from a template, debug one, explain why it stops, choose recursion for a new problem, or see when it's wrong. separate abilities, and testing one tells you little about the rest.
-
-bloom's mastery learning said learning has to be shown, not assumed from time spent: short units, a diagnostic test at the end marked mastery or nonmastery, and a specific prescription for anyone not there yet [\[27\]](#ref-27). corbett and anderson turned that into a model a tutor can run [\[28\]](#ref-28). in their ACT Programming Tutor each skill has four numbers, the chance it's already known, the chance of learning it each step, and the chances of a lucky guess and a slip, and after every attempt the tutor updates with bayes' rule and calls it mastered at 0.95. the whole thing is a dozen lines ([`bkt.py`](/assets/code/prog-learning/bkt.py), parameters made up for illustration, not fitted):
+knowledge tracing makes this precise. corbett and anderson's tutor tracks each skill with four numbers, the chance it's already known, the chance of learning it each step, and the chances of a lucky guess and a slip, updates with bayes' rule after every attempt, and calls the skill mastered at 0.95 [\[24\]](#ref-24). it's bloom's mastery learning turned into arithmetic [\[25\]](#ref-25). a dozen-line version ([`bkt.py`](/assets/code/prog-learning/bkt.py), parameters illustrative):
 
 ```python
 L0, T, G, S = 0.2, 0.15, 0.2, 0.1   # known at start, learn per step, guess, slip
@@ -216,47 +146,61 @@ def trace(answers):
     return out
 ```
 
-run it on two students. one gets wrong, wrong, right, wrong, then right from attempt five. the other is right every time:
-
 ```text
 struggles, then gets it    [0.176, 0.172, 0.561, 0.267, 0.678, 0.919, 0.984, 0.997]  mastered at attempt 7
 right every time           [0.6, 0.89, 0.977, 0.996, 0.999, 1.0, 1.0, 1.0]  mastered at attempt 3
 ```
 
-the dip at attempt 4 tells you something a final answer never would. now say the second student's answers came from a chatbot. the model can't tell. it bumps the estimate and by attempt 3 declares mastery of a skill nobody practised.
+the model has a quiet assumption baked into its observation step: the answers come from the student. beck and colleagues already extended knowledge tracing to ask whether tutor help helps [\[26\]](#ref-26), so modelling help isn't new. what changes with AI is that the help is invisible. say an unseen assistant supplies the right answer with probability $$a$$. then
 
-i think this is the most general problem in the whole topic, and i'd call it evidence inflation. every measure of skill we use is an output that used to be expensive without the skill: a correct answer, a working program, a merged PR, a decent explanation. once something else can make the output cheaply, the output stops saying anything about the person, like a recommendation letter once everyone can get one. METR's devs (below) are the same thing from the inside: they judged their speed by how the work felt, and the feeling pointed the wrong way. most AI-and-skill arguments are really arguments about which outputs still count as evidence of what. prediction #2, easy to check with data schools already have: take-home coding assignments will lose most of their power to predict proctored exam scores, and it'll be worst in the courses that never changed their assignments.
+$$
+P(\text{right} \mid \text{knows}) = a + (1-a)(1-S), \qquad P(\text{right} \mid \text{doesn't}) = a + (1-a)\,G .
+$$
 
-assessment had a blind spot even before AI. you can often tell which method to use because the chapter title already said it. the national research council's review of learning research says knowledge tied too tightly to one context transfers less, and practising across contexts helps [\[29\]](#ref-29). if every binary-search exercise sits under a "binary search" heading, nobody has to notice binary search applies. ask instead for the smallest truck capacity that ships a list of packages, in order, within some number of days, and now you have to see the capacities form a sorted space. that noticing is the part that transfers, and it's still hard to outsource because the question doesn't announce what it is.
-
-performance and retention come apart too. you can do better with a tool and worse once it's gone. at work, where the tool stays, maybe fine. in a course that claims to teach a capability, that's the whole question.
-
-## Where a system's knowledge lives
-
-scale this up from one student to a team and the notional machine turns into something bigger. peter naur argued in 1985 that what a team builds isn't really the code, it's a theory of how the problem and the program match, and it lives in the programmers [\[30\]](#ref-30). his main example: a compiler handed from one group to another with full documentation. the new group's extensions were patches that, in naur's words, "destroyed its power and simplicity", and the original authors saw it instantly. about 10 years later, with the original group gone, the structure had been "made entirely ineffective". a student's notional machine and naur's theory are the same kind of thing at two sizes. neither is in the source, both get built by working with the code, both can be wrong while the code still runs.
-
-the most expensive version of this i know is knight capital [\[31\]](#ref-31). on 1 august 2012 knight deployed new trading code that reused a flag which used to turn on an old function called power peg. they'd stopped using power peg many years earlier, but the code was still there and still callable. seven of the eight servers got the new code. the eighth didn't, so orders carrying the reused flag woke up power peg, which fired off millions of orders in about 45 minutes, and knight lost more than $460 million. the code knew what the flag did. what nobody held anymore was the theory that this flag still meant something on any server running the old version. naur's compiler story at market speed.
-
-parnas saw the architecture side in 1972. using a little program that builds a KWIC index, he argued for splitting a system so each module hides a design decision that's difficult or likely to change [\[32\]](#ref-32). so a module boundary is a bet on the future. conway added the org: organizations "are constrained to produce designs which are copies of the communication structures of these organizations" [\[33\]](#ref-33). so a system's theory is spread across people, module boundaries and team boundaries, and the source is kind of a projection of all that.
-
-where does that knowledge actually sit? the studies agree pretty well. latoza, venolia and deline surveyed devs at microsoft (157 and 187 responses to two surveys) and interviewed 11; 66% said understanding the rationale behind a piece of code was a serious problem, devs went to the code first and then to colleagues, and lots of teams had an informal "team historian" [\[34\]](#ref-34). the same devs said they spent most of their time on other stuff, so i read it as: rationale is expensive because it's hard to get back when you need it, not because you need it all day. ko, deline and venolia watched 17 devs and found 21 kinds of info they went looking for; the ones they most often put off were why code was written a certain way, what it was supposed to do, and what caused some state, because the only source was a colleague who wasn't around [\[35\]](#ref-35). aranda and venolia rebuilt the histories of 10 bugs by interviewing 26 of the people involved and found the repo records gave "incomplete and often erroneous accounts" of what happened [\[36\]](#ref-36).
-
-my two missing posts are a tiny version:
+two things follow. first, set $$G' = a + (1-a)G$$ and $$S' = (1-a)S$$ and you get a model with no assistant that gives every answer sequence exactly the same probability, so from answers alone you **can't tell** a student with a helper from a student who is just a good guesser. the script checks it ([`hidden_assistance.py`](/assets/code/prog-learning/hidden_assistance.py)): for a random sequence, both versions give a likelihood of 1.847e-06 for a knower and 4.794e-04 for a non-knower. second, the ratio between those two probabilities, which is what makes a correct answer evidence at all, goes to 1 as $$a$$ goes to 1. in information terms, one answer about a skill with a 50/50 prior carries:
 
 ```text
-$ git log -S '2095' --format='%h %an %ad %s' --date=short -- _posts/2025-09-2-c-day1.md
-7e5f16f Abdulrahman Tamim 2026-01-25 Update date in C programming post
+assistance 0.00   ratio 4.50   0.397 bits
+assistance 0.50   ratio 1.58   0.141 bits
+assistance 0.90   ratio 1.08   0.023 bits
+assistance 1.00   ratio 1.00   0.000 bits
 ```
 
-the code knows the date. the history knows i changed it and when. the reason is only in my head, which is the easy case since i'm still here to ask.
+and a tutor that doesn't know about the assistant gets fooled almost completely. among 10,000 simulated students who never learned the skill but got answers from an assistant 80% of the time, plain knowledge tracing declared 93.0% of them mastered after 8 attempts. so the honest result is: **once assistance is hidden, correctness can't identify competence.** no amount of extra correct answers fixes that. you need observations the assistant can't cheaply fake.
 
-reading unfamiliar code is rebuilding that theory from the outside. robillard, coelho and murphy watched 5 devs change the autosave feature of jEdit, a 65 KLOC java editor; two succeeded, and those two built a picture of the relevant structure first, planned, and searched by following structural relations, while the others skimmed and guessed (the two were also the more experienced ones, so it describes strategies more than proves them) [\[37\]](#ref-37). sillito, murphy and de volder catalogued the questions people ask while doing this, 44 types from two studies, one with 9 grad students in pairs on the ArgoUML code base and one with 16 industrial devs on their own code, in 4 groups going from finding a starting point to understanding how several parts relate [\[38\]](#ref-38), and a follow-up looked at which of those questions tools actually help with [\[39\]](#ref-39).
+psychometrics has a name for the bigger version. a test compares people fairly only if the relation between the hidden trait and the observed score is the same across the groups being compared, which meredith formalized as measurement invariance [\[27\]](#ref-27). generative AI breaks that relation between eras. a take-home project from 2019 and one from 2026 can look identical and measure different things. so prediction #1: take-home programming assignments lose most of their power to predict proctored performance, worst in courses that never changed their assignments.
 
-tools decide which questions are cheap. green and petre's cognitive dimensions give words for it [\[40\]](#ref-40); their original paper has 13, like visibility (can you see the parts side by side), hidden dependencies (is every dependency shown both ways), viscosity (how much effort one change takes) and premature commitment (deciding before the info exists). "where is this called?" is one keypress anywhere. "why is it like this?" isn't cheap anywhere. jane street built its tooling around making more of those cheap in one place: code review happens inside emacs through Iron, reviewers comment in the code itself, and a 2018 post from them says "code review that takes place in a browser" is "often shallower" [\[41\]](#ref-41). a chat assistant that explains code without being tied to definitions, references, tests and history is the opposite design; it answers the expensive question in the voice of the cheap one. the jekyll answer at the top was exactly that.
+the same problem turns up inside your own head. METR's randomized study gave 16 experienced open-source developers 246 tasks from large repos [\[28\]](#ref-28). with AI allowed, tasks took 19% longer, confidence interval 2% to 39% longer, while the developers had forecast a 24% speedup and still believed afterwards they'd been 20% faster:
 
-dependencies are the same problem pointed outward. depending on a library means depending on someone else's theory of it. mockus, fielding and herbsleb looked at apache and mozilla through source history and bug reports [\[42\]](#ref-42): in apache, 15 of 388 contributors made over 83% of the changes and 88% of the added lines, but only 66% of the fixes to reported problems, and mozilla had bigger core teams of 22 to 35 people with more formal ownership and inspection. so a mature dependency is mostly problem history held by a small group. mcilroy wanted exactly that back in 1968, a components industry with catalogues of routine families parameterized by precision, robustness, generality and time-space trade-offs, because bell labs alone ran about 100 machines from a dozen makers each needing the same support software written again [\[43\]](#ref-43). left-pad showed the cost side [\[44\]](#ref-44). in march 2016 one developer unpublished his kik package and 272 others, left-pad among them, and many thousands of projects broke. the code was tiny. what people were actually depending on was one guy's decision to keep publishing it.
+![METR: forecasts and estimates of AI speedup vs the observed result](/assets/img/prog-learning/metr-forecast.png)
+_Figure 3. METR's figure: forecasts by economists, ML experts and the developers, the developers' estimate after the study, and the observed change in completion time. From Becker et al. [\[28\]](#ref-28), CC BY 4.0._
 
-so build-or-depend is really about which theory you hold yourself and which one you rent. code generation adds a third option that didn't exist before: code nobody holds a theory of at all, not the author, not an upstream maintainer, because the author was a model. that's the actually new thing, and the fix is old and boring, write the reason down with the change:
+the feeling of being fast is another output that stopped tracking what it used to track. (don't read the headline as "AI makes devs slower" though: in february 2026 METR changed its design after 30% to 50% of developers said they'd held back tasks they didn't want to do without AI, and the new estimates, 18% faster for returning devs and 4% faster for new ones, have confidence intervals that include no effect [\[29\]](#ref-29).)
+
+so which observations still carry information? the obvious answer was "make them explain the code", and that's been tested now. sankaranarayanan ran 78 novices, 26 per condition: manual, unrestricted AI, and AI with an "explanation gate" that made them explain generated code back before they could use it [\[30\]](#ref-30). both AI groups beat the manual group on getting the thing working. then the AI was switched off and everyone had to fix a planted race-condition bug: 69% of the manual group fixed it, 23% of the unrestricted group, and 62% of the gated group. that's an unreviewed preprint from one two-hour session, so it's suggestive, not settled. but there's a catch inside it: 62% of the rejected explanations were tautological, students repeating the AI's words or variable names without explaining causes. explanations can be generated too. explanation is not automatically a stronger signal than code.
+
+what's harder to fake is anything that requires running your own model forward: predict the output before execution, say exactly which lines become wrong if one assumption changes, find the input that breaks a near-miss, repair a failure you've never seen. rahe and maalej's students show the opposite pattern [\[31\]](#ref-31): on one exercise built so the chatbot would mostly fail (8.8% of its solutions were correct), 23 of 37 students used it, 39.1% of their first prompts asked it to just solve the task, and the most common pattern was paste, fail, ask for a fix, with no student asking why their own solution failed. and transfer was always the honest test: knowledge tied tightly to one context transfers less [\[32\]](#ref-32), so ask for the smallest truck capacity that ships packages in order within some number of days and see if anyone notices it's binary search. the general shape is **interactive evidence**: competence shows up in how someone handles a sequence of adaptive challenges, not in any single artifact.
+
+## Epistemic debt
+
+scale the model up from one student to a team. peter naur argued in 1985 that what a team builds isn't really the code, it's a theory of how the problem and the program match, and it lives in the programmers [\[33\]](#ref-33). his main example: a compiler handed from one group to another with full documentation, where the new group's extensions were patches that "destroyed its power and simplicity", and about 10 years later the structure had been "made entirely ineffective". the four layers from the first section are what that theory is made of: execution, cause, counterfactual, design. plus some things that only live at team scale: rejected alternatives, environmental assumptions, failure history, who wanted what.
+
+when deployed behavior isn't backed by that theory in anyone's head, you have **epistemic debt**. i didn't invent the term. ionescu and colleagues used it in 2019 for technical ignorance in smart manufacturing [\[34\]](#ref-34), unceta and colleagues define it for generative AI as the gap between what authors present and what they can defend, growing as work is built on top [\[35\]](#ref-35), and the preprint above measures it directly in novice programmers. it's different from technical debt. cunningham's original metaphor is about code: "shipping first time code is like going into debt", and "every minute spent on not-quite-right code counts as interest on that debt" [\[36\]](#ref-36). epistemic debt is about people. clean, well-tested code can be epistemically opaque to everyone who maintains it, which means AI can plausibly **lower technical debt while raising epistemic debt** at the same time: tidier code that fewer people understand.
+
+knight capital is what the interest payment can look like [\[37\]](#ref-37). on 1 august 2012 knight deployed new trading code that reused a flag that used to switch on an old function called power peg, unused for many years but still present and callable. seven of eight servers got the new code. the eighth didn't, so orders with the reused flag woke up power peg, which fired millions of orders in about 45 minutes, and knight lost more than $460 million. the code knew what the flag did. nobody held the theory that the flag still meant something on a server running the old version.
+
+where does that theory live normally? latoza, venolia and deline surveyed microsoft developers (157 and 187 responses) and interviewed 11; 66% called understanding the rationale behind code a serious problem, and many teams had an informal "team historian" [\[38\]](#ref-38). ko, deline and venolia watched 17 developers and found the information they most often had to put off was why code was written a certain way, what it was supposed to do and what caused some state, because the only source was an unavailable colleague [\[39\]](#ref-39). aranda and venolia reconstructed 10 bug histories by interviewing 26 people and found the repository records gave "incomplete and often erroneous accounts" [\[40\]](#ref-40). and the theory gets rebuilt by investigating: robillard and colleagues watched 5 developers change jEdit, a 65 KLOC editor, and the 2 who succeeded built a picture of the structure first and searched along it while the others skimmed and guessed (they were also the more experienced pair) [\[41\]](#ref-41); sillito and colleagues catalogued 44 kinds of question developers ask while doing it [\[42\]](#ref-42).
+
+METR's screen recordings show where AI changes that work:
+
+![METR: percentage of time per activity with and without AI](/assets/img/prog-learning/metr-time.png)
+_Figure 4. METR's figure: share of time per activity in labeled screen recordings, AI-disallowed vs AI-allowed. From [\[28\]](#ref-28), CC BY 4.0._
+
+reading and searching shrank. that's the activity where naur's theory gets built.
+
+human-written code was never automatically understood though, and that objection makes the argument stronger instead of weaker. lots of human code was always copied, cargo-culted, inherited from someone who left, or forgotten by its own author. so it helps to name the states code can be in: authored and understood, authored but forgotten, generated and understood, generated and reviewed, generated and never assimilated. AI didn't invent theoryless code. it raises the rate at which you can produce it, and it removes something manual implementation leaves behind for free, which i'd call **experiential residue**: the failed attempts, discovered constraints and rejected alternatives you carry around after building a thing yourself. finished generated code doesn't come with any of that.
+
+the fix people reach for is "document everything", and i don't think that works either. record every thought an agent had and you get a second unreadable codebase made of explanations. the real problem is choosing what to keep, which i'd call **rationale compression**: keep the smallest amount that lets someone reconstruct the decision later. my guess at what has the highest future value: unstable assumptions, rejected alternatives, surprising invariants, external constraints, and the edge cases that once broke things. for the bill-splitting bug further down that looks like:
 
 ```text
 Split bills in integer cents; give the remainder to the first diners
@@ -269,69 +213,117 @@ Assumes: amounts under 10^9 cents; one currency per bill.
 Written by: coding agent, reviewed by a human who read the property test.
 ```
 
-## Code that costs nothing
+on this blog the debt is tiny and visible:
 
-automatic programming is way older than LLMs. compilers automated translating high-level code into machine instructions, program synthesis tried to derive programs from specs and examples, macros and CASE tools generated code and boilerplate. in 1988 rich and waters listed six myths about it [\[45\]](#ref-45). one: a system can be end-user oriented, general purpose and fully automatic at once; they argue every approach gives up one of the three. another: requirements can be complete. "At best," they write, "requirements are only approximations." the hard part was never turning a clear spec into code, it was getting a spec worth turning into code. `split_bill` is that myth in six lines: code matches the prompt, tests match the code, the one requirement that mattered was never said.
+```text
+$ git log -S '2095' --format='%h %an %ad %s' --date=short -- _posts/2025-09-2-c-day1.md
+7e5f16f Abdulrahman Tamim 2026-01-25 Update date in C programming post
+```
 
-so what does cheap code actually change? the best direct measurement i know is METR's randomized study from 2025: 16 experienced open-source devs, 246 tasks from big open-source repos [\[46\]](#ref-46). with AI allowed, tasks took 19% longer, confidence interval 2% to 39% longer. before the study they expected a 24% speedup, and afterwards they still believed they'd been 20% faster. this is their own chart:
+the code knows the date, the history knows i changed it and when, and the reason is only in my head. that's the easy case, i'm still here to ask.
 
-![METR: forecasts and estimates of AI speedup vs the observed result](/assets/img/prog-learning/metr-forecast.png)
-_Figure 3. METR's figure: forecasts by economists, ML experts and the developers, the developers' estimate after the study, and the observed change in completion time. From Becker et al. [\[46\]](#ref-46), CC BY 4.0._
+the same thing runs outward through dependencies. mockus and colleagues found that in apache 15 of 388 contributors made over 83% of the changes and 88% of the added lines, but only 66% of the fixes to reported problems, while mozilla had larger core teams of 22 to 35 people with more formal ownership [\[43\]](#ref-43). a mature dependency is mostly problem history held by a small group, and left-pad showed what that means: in march 2016 one developer unpublished his kik package and 272 others, left-pad among them, and many thousands of projects broke [\[44\]](#ref-44). what people depended on was one person's decision to keep publishing. so i'd measure **ownership concentration** not by who authored a file but by **epistemic ownership**: who can predict its behavior, explain its rationale, change it safely and diagnose it when it fails, and what fraction of the critical parts have exactly one such person.
 
-and this one tells me more, it's where their time actually went, from labeled screen recordings:
-
-![METR: percentage of time per activity with and without AI](/assets/img/prog-learning/metr-time.png)
-_Figure 4. METR's figure: share of time per activity in labeled screen recordings, AI-disallowed vs AI-allowed. From [\[46\]](#ref-46), CC BY 4.0._
-
-with AI, active coding and reading & searching both drop, and new chunks show up for prompting, waiting on AI and reviewing its output. the drop in reading & searching is the one that connects to everything above: that's the activity where you build naur's theory of a codebase, and it's the one that quietly shrank.
-
-don't read the headline as "AI makes devs slower" though. in february 2026 METR changed its design; in the follow-up, 30% to 50% of devs said they'd held back some tasks because they didn't want to do them without AI, which biases a randomized comparison, and the new estimates, 18% faster for returning devs and 4% faster for new ones, have confidence intervals that include no effect [\[47\]](#ref-47). what survives both studies is the perception gap, which is evidence inflation pointed at yourself. DORA's surveys look at whole teams: in the 2024 report each 25% increase in AI adoption was associated with an estimated 1.5% drop in delivery throughput and a 7.2% drop in stability [\[48\]](#ref-48), and in the 2025 survey of about 5,000 people AI adoption went with higher throughput and still lower stability [\[49\]](#ref-49). i trust DORA less than METR, a survey can't tell apart teams that adopted AI because they were struggling from teams that adopted it because they were doing well. but both agree on one thing: writing code faster and delivering working software are different measures and can move in opposite directions.
-
-the deeper reason comes from automation research that has nothing to do with software. lisanne bainbridge wrote in 1983, about industrial process control, that manual skills "deteriorate when they are not used", that the operator gets called in exactly when the automation hits something it can't handle, and that "by taking away the easy parts of his task, automation can make the difficult parts ... more difficult" [\[50\]](#ref-50). endsley and kiris tested a version of it with a car-navigation decision task at five levels of automation; when the automation failed, people who'd worked with more of it had lower situation awareness and took longer to decide, worst under full automation [\[51\]](#ref-51).
-
-put bainbridge next to kapur and it's the same claim in two fields. kapur: the attempt is where the concept forms. bainbridge: routine operation is where the operator's model of the plant forms. in both, the work that looks removable is the work that builds the model. if a coding agent takes the ordinary implementation, what's left for the dev is the unclear requirement, the integration failure, the weird perf cliff, the 3am incident, and those need exactly the model that ordinary implementation used to build on the side. that's my inference, not a measured result in programming.
-
-and the job that's left, supervising generated code, is one people are measurably bad at. parasuraman and manzey's review found that automation bias, following an automated aid's mistakes or missing problems it doesn't flag, "cannot be prevented by training or instructions" [\[52\]](#ref-52). prediction #3: as generation gets cheaper, review becomes the scarce skill, and it's a skill that degrades exactly when the automation is right most of the time. teams that don't deliberately keep some implementation human will watch their reviewers get worse at the one job left.
-
-none of this is anti-tool. risko and gilbert define cognitive offloading as "the use of physical action to alter the information processing requirements of a task so as to reduce cognitive demand" [\[53\]](#ref-53), and everyone does it all day with notes, calculators and docs; it's part of thinking well. the real question is whether you still need the offloaded thing for some other part of the job. you don't need to memorize an API. you do need aliasing, because it shows up in debugging, concurrency and ownership. idk how to draw that line for all of programming, and i suspect my list is mostly a list of what i happened to learn.
-
-students show the pattern early. rahe and maalej watched 37 first-semester students on one comprehension-heavy exercise that was built so the chatbot would mostly fail, only 8.8% of its generated solutions were correct [\[54\]](#ref-54). of the 37, 23 used the bot; 39.1% of their first prompts asked it to just solve it, most eventually asked for a full solution, and the most common pattern was a loop: paste the generated code, watch it fail, ask the bot to fix it. no student asked why their own solution failed. it's one exercise built to beat the model, so it shows how students act when AI help fails, not in general. inside that limit it's investigation getting replaced by retries, the jekyll answer again but done by people. liu, fan and pan's grounded-theory study of a semester of undergrad java, an AI section (24 students) vs a pair-programming section (17), proposes vocabulary for this instead of measuring it: domain mastery vs tool mastery, and two loops, one where the AI scaffolds your thinking and one where it takes the thinking over [\[55\]](#ref-55).
-
-so a course that wants to keep teaching has to decide per operation, not per tool: AI unrestricted for boilerplate setup, hints only the first time you implement a data structure, allowed for review once you have a working solution, banned in a test of unaided tracing, and required in a separate test of how well you supervise generated code. that last one is the skill the industry will actually need and almost nobody teaches it.
-
-## Other people got here first
-
-programming isn't the first field to hand a core skill to a machine, and other fields already have data.
-
-medicine has the cleanest recent one. at four endoscopy centres in poland that started using AI to spot polyps during colonoscopy, researchers compared doctors' normal colonoscopies, the ones done without the AI, in the 3 months before and the 3 months after it arrived [\[56\]](#ref-56). across 1443 patients, the rate at which doctors found adenomas without the AI fell from 28.4% to 22.4%. it's observational, the window is short, and other stuff could've changed in those months, so don't lean on the exact number. but it's the bainbridge pattern in a hospital: people who got used to the machine pointing at the polyp got worse at finding polyps when it wasn't there.
-
-navigation shows the slow version, and the study is open so you can see what they actually tested:
-
-![Dahmani and Bohbot, figure 1: the virtual navigation tasks](/assets/img/prog-learning/gps-fig1.png)
-_Figure 5. The virtual navigation tasks used to measure spatial memory. From Dahmani and Bohbot [\[57\]](#ref-57), CC BY 4.0._
-
-dahmani and bohbot measured 50 regular drivers and found the ones with more lifetime GPS use had worse spatial memory when they had to find their way without it [\[57\]](#ref-57). they retested 13 of them three years later, and more GPS use in between went with a steeper decline:
-
-![Dahmani and Bohbot, figure 6: longitudinal decline with GPS use](/assets/img/prog-learning/gps-fig6.png)
-_Figure 6. Change in spatial memory over three years as a function of GPS use in that period, 13 retested participants. From [\[57\]](#ref-57), CC BY 4.0._
-
-the part i find most useful: the heavy users didn't say they used GPS because they had a bad sense of direction, which makes "people who were already bad at it used it more" a weaker explanation. the 13-person follow-up is a real limit though.
-
-and then the counterexample, which i think counts for more than the other two. in 1986 hembree and dessart pooled 79 research reports on calculators in school math, back when everyone was sure calculators would ruin arithmetic [\[58\]](#ref-58). except in grade four, calculators used together with normal instruction improved average students' paper-and-pencil skills. the panic was wrong.
-
-put the three next to each other and the difference isn't the tool, it's whether the practice kept going. the endoscopists stopped doing the searching themselves. the GPS drivers stopped building mental maps. the calculator kids kept doing paper arithmetic in class and the calculator took the tedious part around it. same line i drew with kapur and worked examples, just in three fields that have nothing to do with code. so my claim for programming is concrete: AI will deskill exactly the operations people stop practising, and leave alone the ones they keep doing next to it. which operations those are is a choice teams and courses make, mostly without noticing they made one.
+parnas and conway add the structural layer. parnas argued each module should hide a design decision that's difficult or likely to change, so a module boundary is a bet on the future [\[45\]](#ref-45); conway noticed organizations "are constrained to produce designs which are copies of the communication structures of these organizations" [\[46\]](#ref-46). a speculation i'd like to see tested: agents make module and team boundaries cheap to cross when writing code, so architecture may get easier to cross **syntactically** while staying just as expensive to cross **cognitively**. the dependency graph drifts away from the team's communication graph, and the cost shows up later as coordination nobody planned for.
 
 ## How much code a team can know
 
-software can grow faster than the people maintaining it can take in. meir lehman saw this in big systems that had been evolving for years. one of his laws of software evolution, conservation of familiarity, says the content of successive releases stays statistically invariant, because every release forces the people on the system to get familiar with it again, with effort growing at least quadratically with release size [\[59\]](#ref-59). the next part is mine, not lehman's: growth works against familiarity unless the org pays for learning, restructuring, docs or specialization.
+lehman saw the core of this in long-lived systems: one of his laws of software evolution, conservation of familiarity, says the content of successive releases stays statistically invariant, because every release forces the people on the system to get familiar with it again, with effort growing at least quadratically with release size [\[47\]](#ref-47). argote and colleagues measured the other half in factories: knowledge built up through production "depreciates rapidly", and cumulative output overstates how long learning persists [\[48\]](#ref-48). put those together and you can write a tiny model.
 
-brooks split difficulty into essential and accidental [\[60\]](#ref-60). better tools remove accidental work: syntax, boilerplate, search, repetitive implementation. the essential part is, in his words, "the specification, design, and testing of this conceptual construct, not the labor of representing it", and tools don't touch it. code generation is a really good tool for the labor of representing. so it speeds up exactly the part that was never the bottleneck, and floods the part that was.
+each week $$G$$ units of new code arrive. the team can turn at most $$A$$ units of not-yet-understood code into understood code. a fraction $$\delta$$ of what is understood gets lost each week, through people leaving, memory fading and the code drifting under them. call the understood stock $$K$$ and the unassimilated stock $$D$$:
 
-put lehman and brooks next to naur and you get a simple picture. code flows in at the generation rate. it turns into something the team actually understands at the assimilation rate. whatever's in between is code nobody holds a theory of, knight's eighth server waiting to happen. doesn't matter how fast either rate is, only which one's bigger. a person can also write code faster than a team can absorb; an agent just makes it easy.
+$$
+K_{t+1} = (1-\delta)\,K_t + A_t, \qquad D_{t+1} = D_t + G_t - A_t + \delta K_t, \qquad A_t \le A .
+$$
 
-prediction #4: in teams that go heavy on code generation, the first metric to slip won't be incidents or bug counts, it'll be the time until a second engineer can successfully change a piece of code someone else merged. that's the assimilation rate showing up somewhere you can measure, and it should move months before anything breaks. other candidates: how many people can explain a subsystem, how concentrated ownership gets, how often changes get reverted. if code volume goes up while those get worse, the dashboard says productivity and the backlog of not-understood code is quietly growing.
+when there's a backlog, $$A_t = A$$ every week and $$K$$ settles where gains equal losses:
 
-i honestly don't know what a team's assimilation rate is, how to measure it well, or if it can be raised much, and that's the part i'd most like someone to study. the machines can write the code. what i want to know is how much of it we can still understand well enough to change.
+$$
+K^{*} = \frac{A}{\delta} = \frac{A\,h}{\ln 2},
+$$
+
+where $$h$$ is the half-life of the team's knowledge, how long until half of what they understood about a subsystem is gone. that's the cleanest answer i know to "how much code can a team know": **its assimilation rate divided by its forgetting rate.** the generation rate isn't in it. generating faster doesn't lower the ceiling, it just gets you to the point where the backlog starts sooner. while the team understands faster than it writes ($$A > G$$), it keeps up until the understood stock reaches $$(A - G)/\delta$$, then a backlog starts and never closes.
+
+running it with made-up but plausible numbers (units per week, knowledge half-life 26 weeks unless stated) ([`assimilation.py`](/assets/code/prog-learning/assimilation.py)):
+
+```text
+case                                  cap A/d  backlog from wk  understood yr1    yr5
+writing slower than understanding       37510               32            85%    24%
+same team, generation x3                37510                3            30%     8%
+x3, less residue (half-life 13 wk)      18755                3            19%     4%
+x3, assimilation x2                     75020               14            60%    16%
+```
+
+three things in that table matter more than the numbers themselves. even the team that writes slower than it understands ends up understanding a shrinking share, because the model never deletes code, and that's lehman's point in arithmetic (deleting code is the one thing that lowers $$G$$ below zero, which is a decent argument for deleting code). tripling generation doesn't change the ceiling, it moves the start of the backlog from week 32 to week 3. and the two ways AI could change the ceiling itself are through $$A$$ and $$h$$: if reviewing generated code is slower per unit than writing it, $$A$$ drops; if less experiential residue means faster forgetting, $$h$$ drops. the third row halves the half-life and the ceiling halves with it.
+
+now the attack on my own equation, because it deserves one. first, "units of code" is fake. what the team has to know is structure, not lines, and a small system with dense hidden dependencies can be harder to know than a big one with stable interfaces. second, documentation looks like it should move code from $$D$$ to $$K$$ for free, and i don't think it does: a document isn't understanding, it's a cheaper way to rebuild understanding later, so it mostly raises $$h$$ rather than adding to $$K$$. third, the model treats knowledge as one pool, but epistemic ownership is lumpy, and the real risk is the critical subsystem understood by one person with a short half-life. none of that rescues the conclusion that faster generation is free, it just says the units need care.
+
+brooks gives the reason the bottleneck is here at all [\[49\]](#ref-49): the essential difficulty is "the specification, design, and testing of this conceptual construct, not the labor of representing it", and tools remove accidental work. code generation is a great tool for the labor of representing, so it speeds up the part that was never the bottleneck and floods the part that was. rich and waters made the same point about automatic programming in 1988, "at best, requirements are only approximations" [\[50\]](#ref-50). you can see it in one function. ask a model to split a restaurant bill ([`split_bill.py`](/assets/code/prog-learning/split_bill.py), [`test_split_bill.py`](/assets/code/prog-learning/test_split_bill.py)):
+
+```python
+def split_bill(total, people):
+    share = round(total / people, 2)
+    return [share] * people
+
+def test_even_split():
+    assert split_bill(90, 3) == [30.0, 30.0, 30.0]
+
+def test_two_people():
+    assert split_bill(50, 2) == [25.0, 25.0]
+```
+
+the tests pass. the requirement nobody wrote down, that the shares add up to the bill to the cent, fails the moment you hand it to hypothesis, which shrinks it to the smallest case:
+
+```text
+E       assert 2 == 1
+E       Failing test case: test_shares_add_up(
+E           cents=1,
+E           people=2,
+```
+
+split 100 three ways and everyone pays 33.33, a cent short. and i'd push back on brooks a little too: if agents start doing real specification and design work, then some of what he called essential stops being exclusively human. what i think stays human is narrower and harder: deciding what the system is for, judging tradeoffs between people's interests, being responsible for it, and verifying it when the specification is incomplete. that's epistemic control again, from the other end.
+
+DORA's surveys see the same split at team scale. in the 2024 report each 25% increase in AI adoption was associated with an estimated 1.5% drop in delivery throughput and a 7.2% drop in stability [\[51\]](#ref-51), and in the 2025 survey of about 5,000 people AI adoption went with higher throughput and still lower stability [\[52\]](#ref-52). surveys can't separate teams that adopted AI because they were struggling from teams that adopted it because they were doing well, so i trust them less than an experiment, but "faster and less stable" is exactly what a falling share of understood code would predict.
+
+## Supervision and skill
+
+if the model is right, what's left for humans is supervision, and supervision has its own physics. bainbridge wrote in 1983, about industrial process control, that manual skills "deteriorate when they are not used", that the operator is called in exactly when automation hits something it can't handle, and that "by taking away the easy parts of his task, automation can make the difficult parts ... more difficult" [\[53\]](#ref-53). endsley and kiris tested a version with a car-navigation decision task at five levels of automation, and when the automation failed, people who'd worked with more of it had lower situation awareness and took longer to decide [\[54\]](#ref-54).
+
+onnasch, wickens, li and manzey later pooled 18 experiments [\[55\]](#ref-55). higher degrees of automation clearly improved routine performance, and hurt performance when the automation failed and hurt situation awareness. the part that maps straight onto coding: the costs showed up mostly when automation crossed from **supporting information analysis** to **supporting action selection**. for code, that's roughly the line between an AI that tells you where to look and an AI that writes the fix. put that next to parasuraman and manzey's review, which found automation bias "cannot be prevented by training or instructions" [\[56\]](#ref-56), and you get what i'd call the **reliability paradox of supervision**: as the model gets more accurate, routine results improve while the human's ability to catch its rare errors decays, until the rare failure is the one nobody is equipped to see. prediction #2: reviewers of an AI that's right 99% of the time will miss more of its planted errors than reviewers of one that's right 90% of the time. if that holds, teams may need to inject deliberate near-misses into review just to keep the skill alive, the same way you'd fade support for a learner.
+
+these words get used as if they mean the same thing and they don't: automation bias (following the aid's mistakes or missing what it doesn't flag), complacency (monitoring less because it's usually right), skill decay (losing a practised operation), situation-awareness loss (not knowing the current state when you're called in), and what i'd call model substitution (never building the model in the first place). a student who only ever used an agent has the last one, which is different from a senior engineer who has the third.
+
+other fields already have data on which of these happens when. at four endoscopy centres in poland that started using AI to spot polyps, doctors' detection rate on colonoscopies done **without** the AI fell from 28.4% to 22.4% across 1443 patients, comparing the 3 months before and after it arrived [\[57\]](#ref-57). observational and short, so don't lean on the exact number, but it's bainbridge in a hospital. navigation shows the slow version:
+
+![Dahmani and Bohbot, figure 1: the virtual navigation tasks](/assets/img/prog-learning/gps-fig1.png)
+_Figure 5. The virtual navigation tasks used to measure spatial memory. From Dahmani and Bohbot [\[58\]](#ref-58), CC BY 4.0._
+
+dahmani and bohbot found drivers with more lifetime GPS use had worse spatial memory when navigating without it, and in 13 people retested three years later, more GPS use in between went with a steeper decline:
+
+![Dahmani and Bohbot, figure 6: longitudinal decline with GPS use](/assets/img/prog-learning/gps-fig6.png)
+_Figure 6. Change in spatial memory over three years as a function of GPS use in that period, 13 retested participants. From [\[58\]](#ref-58), CC BY 4.0._
+
+and then the counterexample that has to be taken seriously instead of mentioned in passing. hembree and dessart pooled 79 reports on calculators in school math in 1986, when everyone was sure calculators would ruin arithmetic, and found that, except in grade four, calculators used together with normal instruction improved average students' paper-and-pencil skills [\[59\]](#ref-59). if tools deskill, why didn't calculators?
+
+my hypothesis is that the tool category is the wrong variable. what matters is the **substitution ratio**: the share of opportunities to perform an operation that get handed to the tool. calculator kids still did paper arithmetic in class, the calculator took a slice of the opportunities, not all of them. GPS drivers handed over nearly every navigation. the endoscopists handed over the searching. so the claim is that deskilling tracks substitution ratio more than hours of tool use, and the risk of handing an operation over grows with three things: how much of it you hand over, how bad it is when you can't do it yourself, and how many other abilities depend on it. that last one carries the most weight. some concepts are **keystones**: lose aliasing and you lose debugging, mutation reasoning, ownership, concurrency and API design along with it, while forgetting CSS syntax costs you a search. that's local decay vs structural decay. liu, fan and pan's study of a semester of undergrad java proposes something similar from interviews and logs, a split between domain mastery and tool mastery and two loops, one where the AI scaffolds the student's thinking and one where it takes the thinking over [\[60\]](#ref-60).
+
+that also forces the question this argument usually dodges: **what should programmers deliberately stop knowing?** risko and gilbert define cognitive offloading as "the use of physical action to alter the information processing requirements of a task so as to reduce cognitive demand" [\[61\]](#ref-61), and everyone does it all day; it's part of thinking well. an argument against offloading without a theory of legitimate forgetting is incomplete. my criterion: keep a piece of knowledge inside your head when it recurs often, has high diagnostic value, transfers to many tasks, is costly to lack when things fail, or sits at the center of many dependencies. everything else can live in the tool. what's left is a **minimum autonomous competence set**, the smallest body of knowledge a programmer has to keep internally to supervise everything else safely. i don't think anyone knows what's in it yet. aliasing is in mine. i'm less sure about reading assembly, and i suspect my list is mostly a list of what i happened to learn, which is the problem with choosing keystones by intuition. they should come out of data: misconception catalogues, prerequisite graphs, which errors propagate into which tasks, and whether the same structure shows up across languages.
+
+none of this says competence with a tool is fake. competence under augmentation is real competence, and for most professional work it's the competence that counts. the problem is what happens when the augmentation fails, lies, loses context, changes vendor or meets something it hasn't seen, and that's exactly when the minimum set gets tested.
+
+## What would test this
+
+everything above is either measured by someone else (and cited) or a claim of mine that could be wrong. these are the experiments that would decide the claims of mine:
+
+- **time to independent modification.** randomly assign whether a change is generated or written by hand, then weeks later measure how long a second engineer takes to modify it successfully. my prediction #3 is that this is the first metric to slip in AI-heavy teams, months before incident counts move, because it's the assimilation rate showing up somewhere you can measure.
+- **delayed reconstruction.** give engineers code they merged themselves months earlier and measure how fast they rebuild the model, split by whether they generated it. that's the half-life $$h$$ from the model, measured directly.
+- **recognition, recall, reconstruction, transfer** as separate measures, because they make completely different demands and current studies mostly measure the first.
+- **varied reliability.** put reviewers on AI output with planted errors at different base rates and see whether detection gets worse as the tool gets better. that's prediction #2, the reliability paradox.
+- **substitution ratio vs usage time.** for one operation, vary the share of opportunities handed to the tool while holding total time constant, then test unaided performance later.
+- **commit-before-help.** compare AI hints given before vs after the learner commits to a specific prediction, with a delayed test. that's the timing rule from the second section.
+- **rationale compression.** delete different categories of historical information from a codebase and see which deletions stop new engineers from reconstructing the intended behavior.
+
+as the cost of producing artifacts approaches zero, the artifacts stop telling us much about the people who shipped them. the question i'd want answered isn't how much code machines can write. it's which forms of human knowledge we have to keep to stay in epistemic control of the systems that code creates, and how fast a team can build that knowledge compared to how fast it now produces code.
 
 ## References
 
@@ -346,52 +338,53 @@ i honestly don't know what a team's assimilation rate is, how to measure it well
 9. <span id="ref-9"></span>J. Sajaniemi and M. Kuittinen, "An experiment on using roles of variables in teaching introductory programming," *Computer Science Education* 15(1), 2005. <https://doi.org/10.1080/08993400500056563>
 10. <span id="ref-10"></span>M. Kapur, "Productive failure in learning math," *Cognitive Science* 38(5), 2014. <https://doi.org/10.1111/cogs.12107>
 11. <span id="ref-11"></span>D. L. Schwartz and J. D. Bransford, "A time for telling," *Cognition and Instruction* 16(4), 1998. <https://doi.org/10.1207/s1532690xci1604_4>
-12. <span id="ref-12"></span>S. Kalyuga, P. Ayres, P. Chandler and J. Sweller, "The expertise reversal effect," *Educational Psychologist* 38(1), 2003. <https://doi.org/10.1207/S15326985EP3801_4>
-13. <span id="ref-13"></span>M. T. H. Chi, M. Bassok, M. W. Lewis, P. Reimann and R. Glaser, "Self-explanations: how students study and use examples in learning to solve problems," *Cognitive Science* 13(2), 1989. <https://doi.org/10.1207/s15516709cog1302_1>
-14. <span id="ref-14"></span>M. T. H. Chi, N. de Leeuw, M.-H. Chiu and C. LaVancher, "Eliciting self-explanations improves understanding," *Cognitive Science* 18(3), 1994. <https://doi.org/10.1207/s15516709cog1803_3>
-15. <span id="ref-15"></span>J. J. G. van Merriënboer and M. B. M. de Croock, "Strategies for computer-based programming instruction: program completion vs. program generation," *Journal of Educational Computing Research* 8(3), 1992. <https://doi.org/10.2190/MJDX-9PP4-KFMT-09PM>
-16. <span id="ref-16"></span>A. Renkl, R. K. Atkinson and C. S. Große, "How fading worked solution steps works: a cognitive load perspective," *Instructional Science* 32, 2004. <https://doi.org/10.1023/B:TRUC.0000021815.74806.F6>
-17. <span id="ref-17"></span>K. R. Koedinger and V. Aleven, "Exploring the assistance dilemma in experiments with Cognitive Tutors," *Educational Psychology Review* 19(3), 2007. <https://doi.org/10.1007/s10648-007-9049-0>
-18. <span id="ref-18"></span>D. A. Bligh, *What's the Use of Lectures?*, first U.S. edition, Jossey-Bass, 2000 (first edition 1971). ISBN 0-7879-5162-5.
-19. <span id="ref-19"></span>S. Freeman, S. L. Eddy, M. McDonough, M. K. Smith, N. Okoroafor, H. Jordt and M. P. Wenderoth, "Active learning increases student performance in science, engineering, and mathematics," *PNAS* 111(23), 2014. <https://doi.org/10.1073/pnas.1319030111>
-20. <span id="ref-20"></span>M. T. H. Chi and R. Wylie, "The ICAP framework: linking cognitive engagement to active learning outcomes," *Educational Psychologist* 49(4), 2014. <https://doi.org/10.1080/00461520.2014.965823>
-21. <span id="ref-21"></span>C. H. Crouch and E. Mazur, "Peer Instruction: ten years of experience and results," *American Journal of Physics* 69(9), 2001. <https://doi.org/10.1119/1.1374249>
+12. <span id="ref-12"></span>J. A. Kulik and C.-L. C. Kulik, "Timing of feedback and verbal learning," *Review of Educational Research* 58(1), 1988. <https://doi.org/10.3102/00346543058001079>
+13. <span id="ref-13"></span>D. L. Butler and P. H. Winne, "Feedback and self-regulated learning: a theoretical synthesis," *Review of Educational Research* 65(3), 1995. <https://doi.org/10.3102/00346543065003245>
+14. <span id="ref-14"></span>V. J. Shute, "Focus on formative feedback," *Review of Educational Research* 78(1), 2008. <https://doi.org/10.3102/0034654307313795>
+15. <span id="ref-15"></span>S. A. Mathan and K. R. Koedinger, "Fostering the intelligent novice: learning from errors with metacognitive tutoring," *Educational Psychologist* 40(4), 2005. <https://doi.org/10.1207/s15326985ep4004_7>
+16. <span id="ref-16"></span>S. Kalyuga, P. Ayres, P. Chandler and J. Sweller, "The expertise reversal effect," *Educational Psychologist* 38(1), 2003. <https://doi.org/10.1207/S15326985EP3801_4>
+17. <span id="ref-17"></span>J. J. G. van Merriënboer and M. B. M. de Croock, "Strategies for computer-based programming instruction: program completion vs. program generation," *Journal of Educational Computing Research* 8(3), 1992. <https://doi.org/10.2190/MJDX-9PP4-KFMT-09PM>
+18. <span id="ref-18"></span>A. Renkl, R. K. Atkinson and C. S. Große, "How fading worked solution steps works: a cognitive load perspective," *Instructional Science* 32, 2004. <https://doi.org/10.1023/B:TRUC.0000021815.74806.F6>
+19. <span id="ref-19"></span>K. R. Koedinger and V. Aleven, "Exploring the assistance dilemma in experiments with Cognitive Tutors," *Educational Psychology Review* 19(3), 2007. <https://doi.org/10.1007/s10648-007-9049-0>
+20. <span id="ref-20"></span>M. T. H. Chi, M. Bassok, M. W. Lewis, P. Reimann and R. Glaser, "Self-explanations: how students study and use examples in learning to solve problems," *Cognitive Science* 13(2), 1989. <https://doi.org/10.1207/s15516709cog1302_1>
+21. <span id="ref-21"></span>M. T. H. Chi, N. de Leeuw, M.-H. Chiu and C. LaVancher, "Eliciting self-explanations improves understanding," *Cognitive Science* 18(3), 1994. <https://doi.org/10.1207/s15516709cog1803_3>
 22. <span id="ref-22"></span>E. Bonawitz, P. Shafto, H. Gweon, N. D. Goodman, E. Spelke and L. Schulz, "The double-edged sword of pedagogy: instruction limits spontaneous exploration and discovery," *Cognition* 120(3), 2011. <https://doi.org/10.1016/j.cognition.2010.10.001>
-23. <span id="ref-23"></span>J. A. Kulik and C.-L. C. Kulik, "Timing of feedback and verbal learning," *Review of Educational Research* 58(1), 1988. <https://doi.org/10.3102/00346543058001079>
-24. <span id="ref-24"></span>D. L. Butler and P. H. Winne, "Feedback and self-regulated learning: a theoretical synthesis," *Review of Educational Research* 65(3), 1995. <https://doi.org/10.3102/00346543065003245>
-25. <span id="ref-25"></span>V. J. Shute, "Focus on formative feedback," *Review of Educational Research* 78(1), 2008. <https://doi.org/10.3102/0034654307313795>
-26. <span id="ref-26"></span>S. A. Mathan and K. R. Koedinger, "Fostering the intelligent novice: learning from errors with metacognitive tutoring," *Educational Psychologist* 40(4), 2005. <https://doi.org/10.1207/s15326985ep4004_7>
-27. <span id="ref-27"></span>B. S. Bloom, "Learning for mastery," *Evaluation Comment* 1(2), 1968. <https://eric.ed.gov/?id=ED053419>
-28. <span id="ref-28"></span>A. T. Corbett and J. R. Anderson, "Knowledge tracing: modeling the acquisition of procedural knowledge," *User Modeling and User-Adapted Interaction* 4, 1995. <https://doi.org/10.1007/BF01099821>
-29. <span id="ref-29"></span>National Research Council, *How People Learn: Brain, Mind, Experience, and School*, expanded edition, chapter 3, "Learning and transfer," National Academy Press, 2000. <https://doi.org/10.17226/9853>
-30. <span id="ref-30"></span>P. Naur, "Programming as theory building," *Microprocessing and Microprogramming* 15(5), 1985. <https://doi.org/10.1016/0165-6074(85)90032-8>
-31. <span id="ref-31"></span>U.S. Securities and Exchange Commission, "In the Matter of Knight Capital Americas LLC," Release No. 34-70694, 16 October 2013. <https://www.sec.gov/litigation/admin/2013/34-70694.pdf>
-32. <span id="ref-32"></span>D. L. Parnas, "On the criteria to be used in decomposing systems into modules," *Communications of the ACM* 15(12), 1972. <https://doi.org/10.1145/361598.361623>
-33. <span id="ref-33"></span>M. E. Conway, "How do committees invent?," *Datamation*, April 1968. <https://www.melconway.com/Home/Committees_Paper.html>
-34. <span id="ref-34"></span>T. D. LaToza, G. Venolia and R. DeLine, "Maintaining mental models: a study of developer work habits," *Proc. ICSE*, 2006. <https://doi.org/10.1145/1134285.1134355>
-35. <span id="ref-35"></span>A. J. Ko, R. DeLine and G. Venolia, "Information needs in collocated software development teams," *Proc. ICSE*, 2007. <https://doi.org/10.1109/ICSE.2007.45>
-36. <span id="ref-36"></span>J. Aranda and G. Venolia, "The secret life of bugs: going past the errors and omissions in software repositories," *Proc. ICSE*, 2009. <https://doi.org/10.1109/ICSE.2009.5070530>
-37. <span id="ref-37"></span>M. P. Robillard, W. Coelho and G. C. Murphy, "How effective developers investigate source code: an exploratory study," *IEEE Transactions on Software Engineering* 30(12), 2004. <https://doi.org/10.1109/TSE.2004.101>
-38. <span id="ref-38"></span>J. Sillito, G. C. Murphy and K. De Volder, "Questions programmers ask during software evolution tasks," *Proc. FSE-14*, 2006. <https://doi.org/10.1145/1181775.1181779>
-39. <span id="ref-39"></span>J. Sillito, G. C. Murphy and K. De Volder, "Asking and answering questions during a programming change task," *IEEE Transactions on Software Engineering* 34(4), 2008. <https://doi.org/10.1109/TSE.2008.26>
-40. <span id="ref-40"></span>T. R. G. Green and M. Petre, "Usability analysis of visual programming environments: a 'cognitive dimensions' framework," *Journal of Visual Languages and Computing* 7(2), 1996. <https://doi.org/10.1006/jvlc.1996.0009>
-41. <span id="ref-41"></span>J. Somers, "Putting the I back in IDE: towards a GitHub explorer," Jane Street Tech Blog, 27 March 2018. <https://blog.janestreet.com/putting-the-i-back-in-ide-towards-a-github-explorer/>
-42. <span id="ref-42"></span>A. Mockus, R. T. Fielding and J. D. Herbsleb, "Two case studies of open source software development: Apache and Mozilla," *ACM Transactions on Software Engineering and Methodology* 11(3), 2002. <https://doi.org/10.1145/567793.567795>
-43. <span id="ref-43"></span>M. D. McIlroy, "Mass produced software components," NATO Software Engineering Conference, Garmisch, 1968. <https://mcilroy.cs.dartmouth.edu/components.txt>
+23. <span id="ref-23"></span>C. H. Crouch and E. Mazur, "Peer Instruction: ten years of experience and results," *American Journal of Physics* 69(9), 2001. <https://doi.org/10.1119/1.1374249>
+24. <span id="ref-24"></span>A. T. Corbett and J. R. Anderson, "Knowledge tracing: modeling the acquisition of procedural knowledge," *User Modeling and User-Adapted Interaction* 4, 1995. <https://doi.org/10.1007/BF01099821>
+25. <span id="ref-25"></span>B. S. Bloom, "Learning for mastery," *Evaluation Comment* 1(2), 1968. <https://eric.ed.gov/?id=ED053419>
+26. <span id="ref-26"></span>J. E. Beck, K. Chang, J. Mostow and A. T. Corbett, "Does help help? Introducing the Bayesian Evaluation and Assessment methodology," *Intelligent Tutoring Systems*, LNCS 5091, 2008. <https://doi.org/10.1007/978-3-540-69132-7_42>
+27. <span id="ref-27"></span>W. Meredith, "Measurement invariance, factor analysis and factorial invariance," *Psychometrika* 58(4), 1993. <https://doi.org/10.1007/BF02294825>
+28. <span id="ref-28"></span>J. Becker et al., "Measuring the impact of early-2025 AI on experienced open-source developer productivity," METR, July 2025. <https://arxiv.org/abs/2507.09089>
+29. <span id="ref-29"></span>METR, "We are changing our developer productivity experiment design," METR blog, 24 February 2026. <https://metr.org/blog/2026-02-24-uplift-update/>
+30. <span id="ref-30"></span>S. Sankaranarayanan, "Mitigating 'Epistemic Debt' in Generative AI-Scaffolded Novice Programming using Metacognitive Scripts," arXiv preprint, 2026. <https://arxiv.org/abs/2602.20206>
+31. <span id="ref-31"></span>C. Rahe and W. Maalej, "How do programming students use generative AI?," *Proceedings of the ACM on Software Engineering* 2(FSE), 2025. <https://doi.org/10.1145/3715762>
+32. <span id="ref-32"></span>National Research Council, *How People Learn: Brain, Mind, Experience, and School*, expanded edition, chapter 3, "Learning and transfer," National Academy Press, 2000. <https://doi.org/10.17226/9853>
+33. <span id="ref-33"></span>P. Naur, "Programming as theory building," *Microprocessing and Microprogramming* 15(5), 1985. <https://doi.org/10.1016/0165-6074(85)90032-8>
+34. <span id="ref-34"></span>T. B. Ionescu, S. Schlund and C. Schmidbauer, "Epistemic debt: a concept and measure of technical ignorance in smart manufacturing," in *Advances in Human Factors and Systems Interaction*, Springer, 2019. <https://doi.org/10.1007/978-3-030-20040-4_8>
+35. <span id="ref-35"></span>I. Unceta, P. Subías-Beltrán and O. Pujol, "The epistemic debt of generative AI," *Nature Machine Intelligence*, 2026. <https://doi.org/10.1038/s42256-026-01294-w>
+36. <span id="ref-36"></span>W. Cunningham, "The WyCash portfolio management system," OOPSLA '92 experience report, 1992. <https://doi.org/10.1145/157709.157715>
+37. <span id="ref-37"></span>U.S. Securities and Exchange Commission, "In the Matter of Knight Capital Americas LLC," Release No. 34-70694, 16 October 2013. <https://www.sec.gov/litigation/admin/2013/34-70694.pdf>
+38. <span id="ref-38"></span>T. D. LaToza, G. Venolia and R. DeLine, "Maintaining mental models: a study of developer work habits," *Proc. ICSE*, 2006. <https://doi.org/10.1145/1134285.1134355>
+39. <span id="ref-39"></span>A. J. Ko, R. DeLine and G. Venolia, "Information needs in collocated software development teams," *Proc. ICSE*, 2007. <https://doi.org/10.1109/ICSE.2007.45>
+40. <span id="ref-40"></span>J. Aranda and G. Venolia, "The secret life of bugs: going past the errors and omissions in software repositories," *Proc. ICSE*, 2009. <https://doi.org/10.1109/ICSE.2009.5070530>
+41. <span id="ref-41"></span>M. P. Robillard, W. Coelho and G. C. Murphy, "How effective developers investigate source code: an exploratory study," *IEEE Transactions on Software Engineering* 30(12), 2004. <https://doi.org/10.1109/TSE.2004.101>
+42. <span id="ref-42"></span>J. Sillito, G. C. Murphy and K. De Volder, "Questions programmers ask during software evolution tasks," *Proc. FSE-14*, 2006. <https://doi.org/10.1145/1181775.1181779>
+43. <span id="ref-43"></span>A. Mockus, R. T. Fielding and J. D. Herbsleb, "Two case studies of open source software development: Apache and Mozilla," *ACM Transactions on Software Engineering and Methodology* 11(3), 2002. <https://doi.org/10.1145/567793.567795>
 44. <span id="ref-44"></span>npm, Inc., "kik, left-pad, and npm," npm blog, March 2016. <https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm>
-45. <span id="ref-45"></span>C. Rich and R. C. Waters, "Automatic programming: myths and prospects," *IEEE Computer* 21(8), 1988. <https://doi.org/10.1109/2.75>
-46. <span id="ref-46"></span>J. Becker et al., "Measuring the impact of early-2025 AI on experienced open-source developer productivity," METR, July 2025. <https://arxiv.org/abs/2507.09089>
-47. <span id="ref-47"></span>METR, "We are changing our developer productivity experiment design," METR blog, 24 February 2026. <https://metr.org/blog/2026-02-24-uplift-update/>
-48. <span id="ref-48"></span>DORA, *Accelerate State of DevOps Report 2024*, Google Cloud, 2024. <https://dora.dev/research/2024/dora-report/>
-49. <span id="ref-49"></span>DORA, *2025 State of AI-assisted Software Development*, Google, 2025. <https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/>
-50. <span id="ref-50"></span>L. Bainbridge, "Ironies of automation," *Automatica* 19(6), 1983. <https://doi.org/10.1016/0005-1098(83)90046-8>
-51. <span id="ref-51"></span>M. R. Endsley and E. O. Kiris, "The out-of-the-loop performance problem and level of control in automation," *Human Factors* 37(2), 1995. <https://doi.org/10.1518/001872095779064555>
-52. <span id="ref-52"></span>R. Parasuraman and D. H. Manzey, "Complacency and bias in human use of automation: an attentional integration," *Human Factors* 52(3), 2010. <https://doi.org/10.1177/0018720810376055>
-53. <span id="ref-53"></span>E. F. Risko and S. J. Gilbert, "Cognitive offloading," *Trends in Cognitive Sciences* 20(9), 2016. <https://doi.org/10.1016/j.tics.2016.07.002>
-54. <span id="ref-54"></span>C. Rahe and W. Maalej, "How do programming students use generative AI?," *Proceedings of the ACM on Software Engineering* 2(FSE), 2025. <https://doi.org/10.1145/3715762>
-55. <span id="ref-55"></span>D. Liu, G. Fan and L. Pan, "Tool, tutor, or crutch?: A grounded theory of cognitive scaffolding and offloading in AI-assisted programming education," *International Journal of STEM Education* 13, article 10, 2026. <https://doi.org/10.1186/s40594-025-00592-w>
-56. <span id="ref-56"></span>K. Budzyń et al., "Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study," *Lancet Gastroenterology and Hepatology* 10(10), 2025. <https://doi.org/10.1016/S2468-1253(25)00133-5>
-57. <span id="ref-57"></span>L. Dahmani and V. D. Bohbot, "Habitual use of GPS negatively impacts spatial memory during self-guided navigation," *Scientific Reports* 10, 2020. <https://doi.org/10.1038/s41598-020-62877-0>
-58. <span id="ref-58"></span>R. Hembree and D. J. Dessart, "Effects of hand-held calculators in precollege mathematics education: a meta-analysis," *Journal for Research in Mathematics Education* 17(2), 1986. <https://doi.org/10.2307/749255>
-59. <span id="ref-59"></span>M. M. Lehman, "On understanding laws, evolution, and conservation in the large-program life cycle," *Journal of Systems and Software* 1, 1980. <https://doi.org/10.1016/0164-1212(79)90022-0>
-60. <span id="ref-60"></span>F. P. Brooks, "No silver bullet: essence and accidents of software engineering," *Proc. IFIP Congress*, 1986, reprinted in *IEEE Computer* 20(4), 1987. Link is the IFIP text. <https://worrydream.com/refs/Brooks-NoSilverBullet.pdf>
+45. <span id="ref-45"></span>D. L. Parnas, "On the criteria to be used in decomposing systems into modules," *Communications of the ACM* 15(12), 1972. <https://doi.org/10.1145/361598.361623>
+46. <span id="ref-46"></span>M. E. Conway, "How do committees invent?," *Datamation*, April 1968. <https://www.melconway.com/Home/Committees_Paper.html>
+47. <span id="ref-47"></span>M. M. Lehman, "On understanding laws, evolution, and conservation in the large-program life cycle," *Journal of Systems and Software* 1, 1980. <https://doi.org/10.1016/0164-1212(79)90022-0>
+48. <span id="ref-48"></span>L. Argote, S. L. Beckman and D. Epple, "The persistence and transfer of learning in industrial settings," *Management Science* 36(2), 1990. <https://doi.org/10.1287/mnsc.36.2.140>
+49. <span id="ref-49"></span>F. P. Brooks, "No silver bullet: essence and accidents of software engineering," *Proc. IFIP Congress*, 1986, reprinted in *IEEE Computer* 20(4), 1987. Link is the IFIP text. <https://worrydream.com/refs/Brooks-NoSilverBullet.pdf>
+50. <span id="ref-50"></span>C. Rich and R. C. Waters, "Automatic programming: myths and prospects," *IEEE Computer* 21(8), 1988. <https://doi.org/10.1109/2.75>
+51. <span id="ref-51"></span>DORA, *Accelerate State of DevOps Report 2024*, Google Cloud, 2024. <https://dora.dev/research/2024/dora-report/>
+52. <span id="ref-52"></span>DORA, *2025 State of AI-assisted Software Development*, Google, 2025. <https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/>
+53. <span id="ref-53"></span>L. Bainbridge, "Ironies of automation," *Automatica* 19(6), 1983. <https://doi.org/10.1016/0005-1098(83)90046-8>
+54. <span id="ref-54"></span>M. R. Endsley and E. O. Kiris, "The out-of-the-loop performance problem and level of control in automation," *Human Factors* 37(2), 1995. <https://doi.org/10.1518/001872095779064555>
+55. <span id="ref-55"></span>L. Onnasch, C. D. Wickens, H. Li and D. Manzey, "Human performance consequences of stages and levels of automation: an integrated meta-analysis," *Human Factors* 56(3), 2014. <https://doi.org/10.1177/0018720813501549>
+56. <span id="ref-56"></span>R. Parasuraman and D. H. Manzey, "Complacency and bias in human use of automation: an attentional integration," *Human Factors* 52(3), 2010. <https://doi.org/10.1177/0018720810376055>
+57. <span id="ref-57"></span>K. Budzyń et al., "Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study," *Lancet Gastroenterology and Hepatology* 10(10), 2025. <https://doi.org/10.1016/S2468-1253(25)00133-5>
+58. <span id="ref-58"></span>L. Dahmani and V. D. Bohbot, "Habitual use of GPS negatively impacts spatial memory during self-guided navigation," *Scientific Reports* 10, 2020. <https://doi.org/10.1038/s41598-020-62877-0>
+59. <span id="ref-59"></span>R. Hembree and D. J. Dessart, "Effects of hand-held calculators in precollege mathematics education: a meta-analysis," *Journal for Research in Mathematics Education* 17(2), 1986. <https://doi.org/10.2307/749255>
+60. <span id="ref-60"></span>D. Liu, G. Fan and L. Pan, "Tool, tutor, or crutch?: A grounded theory of cognitive scaffolding and offloading in AI-assisted programming education," *International Journal of STEM Education* 13, article 10, 2026. <https://doi.org/10.1186/s40594-025-00592-w>
+61. <span id="ref-61"></span>E. F. Risko and S. J. Gilbert, "Cognitive offloading," *Trends in Cognitive Sciences* 20(9), 2016. <https://doi.org/10.1016/j.tics.2016.07.002>

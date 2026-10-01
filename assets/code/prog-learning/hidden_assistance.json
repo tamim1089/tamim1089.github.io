@@ -1,0 +1,40 @@
+{
+ "information": [
+  {
+   "a": 0.0,
+   "likelihood_ratio": 4.5,
+   "bits": 0.397
+  },
+  {
+   "a": 0.25,
+   "likelihood_ratio": 2.31,
+   "bits": 0.245
+  },
+  {
+   "a": 0.5,
+   "likelihood_ratio": 1.58,
+   "bits": 0.141
+  },
+  {
+   "a": 0.75,
+   "likelihood_ratio": 1.22,
+   "bits": 0.062
+  },
+  {
+   "a": 0.9,
+   "likelihood_ratio": 1.08,
+   "bits": 0.023
+  },
+  {
+   "a": 1.0,
+   "likelihood_ratio": 1.0,
+   "bits": 0.0
+  }
+ ],
+ "relabelled": {
+  "a": 0.6,
+  "G2": 0.68,
+  "S2": 0.04
+ },
+ "false_mastery_rate": 0.9303
+}

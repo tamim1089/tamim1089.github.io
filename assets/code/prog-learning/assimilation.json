@@ -1,0 +1,42 @@
+[
+ {
+  "case": "writing slower than understanding",
+  "G": 600,
+  "A": 1000,
+  "half_life_weeks": 26,
+  "cap": 37510,
+  "backlog_from_week": 32,
+  "share_understood_year1": 0.848,
+  "share_understood_year5": 0.24
+ },
+ {
+  "case": "same team, generation x3",
+  "G": 1800,
+  "A": 1000,
+  "half_life_weeks": 26,
+  "cap": 37510,
+  "backlog_from_week": 3,
+  "share_understood_year1": 0.302,
+  "share_understood_year5": 0.08
+ },
+ {
+  "case": "x3, less residue (half-life 13 wk)",
+  "G": 1800,
+  "A": 1000,
+  "half_life_weeks": 13,
+  "cap": 18755,
+  "backlog_from_week": 3,
+  "share_understood_year1": 0.189,
+  "share_understood_year5": 0.04
+ },
+ {
+  "case": "x3, assimilation x2",
+  "G": 1800,
+  "A": 2000,
+  "half_life_weeks": 26,
+  "cap": 75020,
+  "backlog_from_week": 14,
+  "share_understood_year1": 0.603,
+  "share_understood_year5": 0.16
+ }
+]
