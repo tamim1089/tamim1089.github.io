@@ -1,6 +1,6 @@
 """IEEE-style figures in Matplotlib, with a check that stops weak or broken ones.
 
-    import sys, os; sys.path.insert(0, os.path.expanduser("~/.claude/skills/ieee-visuals/scripts"))
+    import sys, os; sys.path.insert(0, os.path.expanduser("ieee_style.py"))
     import ieee_style as ie
     ie.use("readme")                      # or col1, col2, slide
     fig, ax = ie.panels(2, 2, height=5)
