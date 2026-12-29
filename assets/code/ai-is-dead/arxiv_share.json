@@ -1,0 +1,317 @@
+{
+ "counts": {
+  "cs.AI": {
+   "2012": {
+    "all": 1135,
+    "language model": 1,
+    "causal": 58,
+    "symbolic": 23,
+    "neuro-symbolic": 0,
+    "continual learning": 0,
+    "cognitive architecture": 1,
+    "embodied": 7,
+    "reinforcement learning": 33
+   },
+   "2013": {
+    "all": 1730,
+    "language model": 1,
+    "causal": 101,
+    "symbolic": 29,
+    "neuro-symbolic": 0,
+    "continual learning": 1,
+    "cognitive architecture": 3,
+    "embodied": 13,
+    "reinforcement learning": 22
+   },
+   "2014": {
+    "all": 1027,
+    "language model": 1,
+    "causal": 34,
+    "symbolic": 21,
+    "neuro-symbolic": 0,
+    "continual learning": 2,
+    "cognitive architecture": 2,
+    "embodied": 5,
+    "reinforcement learning": 25
+   },
+   "2015": {
+    "all": 1117,
+    "language model": 12,
+    "causal": 37,
+    "symbolic": 23,
+    "neuro-symbolic": 0,
+    "continual learning": 0,
+    "cognitive architecture": 3,
+    "embodied": 11,
+    "reinforcement learning": 48
+   },
+   "2016": {
+    "all": 1946,
+    "language model": 23,
+    "causal": 53,
+    "symbolic": 41,
+    "neuro-symbolic": 2,
+    "continual learning": 4,
+    "cognitive architecture": 10,
+    "embodied": 10,
+    "reinforcement learning": 157
+   },
+   "2017": {
+    "all": 2818,
+    "language model": 38,
+    "causal": 68,
+    "symbolic": 56,
+    "neuro-symbolic": 0,
+    "continual learning": 8,
+    "cognitive architecture": 8,
+    "embodied": 22,
+    "reinforcement learning": 372
+   },
+   "2018": {
+    "all": 4281,
+    "language model": 45,
+    "causal": 80,
+    "symbolic": 81,
+    "neuro-symbolic": 2,
+    "continual learning": 27,
+    "cognitive architecture": 11,
+    "embodied": 23,
+    "reinforcement learning": 639
+   },
+   "2019": {
+    "all": 4761,
+    "language model": 82,
+    "causal": 103,
+    "symbolic": 105,
+    "neuro-symbolic": 5,
+    "continual learning": 24,
+    "cognitive architecture": 5,
+    "embodied": 37,
+    "reinforcement learning": 949
+   },
+   "2020": {
+    "all": 7419,
+    "language model": 219,
+    "causal": 199,
+    "symbolic": 186,
+    "neuro-symbolic": 29,
+    "continual learning": 59,
+    "cognitive architecture": 13,
+    "embodied": 49,
+    "reinforcement learning": 1193
+   },
+   "2021": {
+    "all": 12526,
+    "language model": 541,
+    "causal": 279,
+    "symbolic": 214,
+    "neuro-symbolic": 41,
+    "continual learning": 102,
+    "cognitive architecture": 21,
+    "embodied": 80,
+    "reinforcement learning": 1434
+   },
+   "2022": {
+    "all": 14808,
+    "language model": 990,
+    "causal": 405,
+    "symbolic": 265,
+    "neuro-symbolic": 56,
+    "continual learning": 146,
+    "cognitive architecture": 25,
+    "embodied": 117,
+    "reinforcement learning": 1704
+   },
+   "2023": {
+    "all": 21862,
+    "language model": 4400,
+    "causal": 556,
+    "symbolic": 415,
+    "neuro-symbolic": 105,
+    "continual learning": 211,
+    "cognitive architecture": 25,
+    "embodied": 200,
+    "reinforcement learning": 2057
+   },
+   "2024": {
+    "all": 33048,
+    "language model": 10833,
+    "causal": 716,
+    "symbolic": 568,
+    "neuro-symbolic": 161,
+    "continual learning": 274,
+    "cognitive architecture": 29,
+    "embodied": 378,
+    "reinforcement learning": 2523
+   },
+   "2025": {
+    "all": 45172,
+    "language model": 17376,
+    "causal": 1206,
+    "symbolic": 961,
+    "neuro-symbolic": 260,
+    "continual learning": 384,
+    "cognitive architecture": 55,
+    "embodied": 733,
+    "reinforcement learning": 4278
+   }
+  },
+  "cs.LG": {
+   "2012": {
+    "all": 1339,
+    "language model": 4,
+    "causal": 34,
+    "symbolic": 8,
+    "neuro-symbolic": 0,
+    "continual learning": 0,
+    "cognitive architecture": 0,
+    "embodied": 0,
+    "reinforcement learning": 50
+   },
+   "2013": {
+    "all": 1407,
+    "language model": 7,
+    "causal": 13,
+    "symbolic": 6,
+    "neuro-symbolic": 0,
+    "continual learning": 2,
+    "cognitive architecture": 0,
+    "embodied": 1,
+    "reinforcement learning": 43
+   },
+   "2014": {
+    "all": 1739,
+    "language model": 17,
+    "causal": 19,
+    "symbolic": 13,
+    "neuro-symbolic": 0,
+    "continual learning": 1,
+    "cognitive architecture": 1,
+    "embodied": 1,
+    "reinforcement learning": 49
+   },
+   "2015": {
+    "all": 2490,
+    "language model": 46,
+    "causal": 17,
+    "symbolic": 17,
+    "neuro-symbolic": 0,
+    "continual learning": 1,
+    "cognitive architecture": 0,
+    "embodied": 3,
+    "reinforcement learning": 76
+   },
+   "2016": {
+    "all": 3576,
+    "language model": 57,
+    "causal": 41,
+    "symbolic": 25,
+    "neuro-symbolic": 0,
+    "continual learning": 5,
+    "cognitive architecture": 1,
+    "embodied": 4,
+    "reinforcement learning": 186
+   },
+   "2017": {
+    "all": 5254,
+    "language model": 75,
+    "causal": 68,
+    "symbolic": 46,
+    "neuro-symbolic": 0,
+    "continual learning": 12,
+    "cognitive architecture": 1,
+    "embodied": 8,
+    "reinforcement learning": 390
+   },
+   "2018": {
+    "all": 10499,
+    "language model": 126,
+    "causal": 145,
+    "symbolic": 92,
+    "neuro-symbolic": 1,
+    "continual learning": 40,
+    "cognitive architecture": 1,
+    "embodied": 13,
+    "reinforcement learning": 825
+   },
+   "2019": {
+    "all": 19293,
+    "language model": 340,
+    "causal": 277,
+    "symbolic": 181,
+    "neuro-symbolic": 6,
+    "continual learning": 95,
+    "cognitive architecture": 0,
+    "embodied": 48,
+    "reinforcement learning": 1656
+   },
+   "2020": {
+    "all": 25892,
+    "language model": 506,
+    "causal": 438,
+    "symbolic": 218,
+    "neuro-symbolic": 26,
+    "continual learning": 174,
+    "cognitive architecture": 3,
+    "embodied": 52,
+    "reinforcement learning": 2119
+   },
+   "2021": {
+    "all": 26536,
+    "language model": 630,
+    "causal": 546,
+    "symbolic": 264,
+    "neuro-symbolic": 34,
+    "continual learning": 235,
+    "cognitive architecture": 9,
+    "embodied": 74,
+    "reinforcement learning": 2259
+   },
+   "2022": {
+    "all": 28723,
+    "language model": 991,
+    "causal": 676,
+    "symbolic": 293,
+    "neuro-symbolic": 40,
+    "continual learning": 273,
+    "cognitive architecture": 3,
+    "embodied": 101,
+    "reinforcement learning": 2535
+   },
+   "2023": {
+    "all": 33024,
+    "language model": 2940,
+    "causal": 839,
+    "symbolic": 374,
+    "neuro-symbolic": 70,
+    "continual learning": 404,
+    "cognitive architecture": 5,
+    "embodied": 136,
+    "reinforcement learning": 2774
+   },
+   "2024": {
+    "all": 39798,
+    "language model": 6583,
+    "causal": 1056,
+    "symbolic": 454,
+    "neuro-symbolic": 107,
+    "continual learning": 441,
+    "cognitive architecture": 6,
+    "embodied": 182,
+    "reinforcement learning": 3215
+   },
+   "2025": {
+    "all": 46035,
+    "language model": 9522,
+    "causal": 1396,
+    "symbolic": 649,
+    "neuro-symbolic": 116,
+    "continual learning": 537,
+    "cognitive architecture": 8,
+    "embodied": 277,
+    "reinforcement learning": 4556
+   }
+  }
+ },
+ "queried": "2026-12-28"
+}

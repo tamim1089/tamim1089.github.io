@@ -1,0 +1,63 @@
+{
+ "Hans": {
+  "one right answer, questioner knows": 0.0,
+  "one right answer, questioner does not know": 3.6147098441152083,
+  "one wrong answer, questioner does not know": -5.523561956057013
+ },
+ "page": {
+  "0% use a machine": {
+   "odds": 9.0,
+   "bits": 3.169925001442312
+  },
+  "10% use a machine": {
+   "odds": 4.999999999999999,
+   "bits": 2.321928094887362
+  },
+  "25% use a machine": {
+   "odds": 2.9999999999999996,
+   "bits": 1.584962500721156
+  },
+  "50% use a machine": {
+   "odds": 1.8,
+   "bits": 0.8479969065549501
+  },
+  "75% use a machine": {
+   "odds": 1.2857142857142856,
+   "bits": 0.3625700793847081
+  },
+  "100% use a machine": {
+   "odds": 1.0,
+   "bits": 0.0
+  }
+ },
+ "questions, has it": {
+  "mean": 4.085,
+  "median": 3,
+  "95% done by": 9,
+  "judged wrongly": 0.01851
+ },
+ "questions, has not": {
+  "mean": 3.68296,
+  "median": 3,
+  "95% done by": 8,
+  "judged wrongly": 0.03431
+ },
+ "one follow-up": {
+  "right": 1.584962500721156,
+  "wrong": -2.8073549220576037
+ },
+ "flag on TOEFL": {
+  "bits at most": 0.707925050022458,
+  "really a machine, if 30% are": 0.4117824690476844
+ },
+ "flag on US eighth grade": {
+  "bits at most": 4.268121651191568,
+  "really a machine, if 30% are": 0.8919810900008919
+ },
+ "gap worth believing": {
+  "4": 0.5,
+  "10": 0.31622776601683794,
+  "20": 0.22360679774997896,
+  "40": 0.15811388300841897
+ }
+}

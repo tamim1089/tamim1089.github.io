@@ -1,0 +1,65 @@
+{
+ "words used once, twice, three times": [
+  7650,
+  2899,
+  1656
+ ],
+ "rows": {
+  "two tickets, one copy": {
+   "predicted": 0.8647,
+   "measured": 0.8637
+  },
+  "three tickets, one copy": {
+   "predicted": 0.9502,
+   "measured": 0.9478
+  },
+  "one ticket, copy half as long": {
+   "predicted": 0.3935,
+   "measured": 0.3912
+  },
+  "one ticket, copy twice as long": {
+   "predicted": 0.8647,
+   "measured": 0.8614
+  },
+  "one ticket, copy 1": {
+   "predicted": 0.6321,
+   "measured": 0.6278
+  },
+  "one ticket, copy 2": {
+   "predicted": 0.4685,
+   "measured": 0.4658
+  },
+  "one ticket, copy 3": {
+   "predicted": 0.3741,
+   "measured": 0.371
+  },
+  "one ticket, copy 4": {
+   "predicted": 0.3121,
+   "measured": 0.3097
+  },
+  "one ticket, copy 5": {
+   "predicted": 0.2681,
+   "measured": 0.2668
+  },
+  "one ticket, copy 6": {
+   "predicted": 0.2352,
+   "measured": 0.2347
+  },
+  "one ticket, copy 7": {
+   "predicted": 0.2095,
+   "measured": 0.2093
+  },
+  "one ticket, copy 8": {
+   "predicted": 0.189,
+   "measured": 0.1889
+  },
+  "one ticket, copy 9": {
+   "predicted": 0.1723,
+   "measured": 0.1726
+  },
+  "one ticket, copy 10": {
+   "predicted": 0.1582,
+   "measured": 0.1587
+  }
+ }
+}

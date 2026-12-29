@@ -1,0 +1,270 @@
+{
+ "self-mentions ignored": {
+  "rated_in_set": 989,
+  "rated_outside": 20364,
+  "age": {
+   "in_set": 7.72,
+   "rest": 10.31,
+   "gap_at_equal_frequency": -0.23
+  },
+  "concreteness": {
+   "in_set": 3.46,
+   "rest": 3.17,
+   "gap_at_equal_frequency": 0.05
+  },
+  "body_share_percent": 38,
+  "no_body_share_percent": 25
+ },
+ "forty_words": [
+  {
+   "word": "care",
+   "concreteness": 2.33,
+   "age": 5.65
+  },
+  {
+   "word": "mow",
+   "concreteness": 4.32,
+   "age": 6.76
+  },
+  {
+   "word": "student",
+   "concreteness": 4.92,
+   "age": 5.94
+  },
+  {
+   "word": "smooth",
+   "concreteness": 3.81,
+   "age": 5.61
+  },
+  {
+   "word": "sandpiper",
+   "concreteness": 4.61,
+   "age": 11.21
+  },
+  {
+   "word": "attitude",
+   "concreteness": 1.97,
+   "age": 6.78
+  },
+  {
+   "word": "diffuse",
+   "concreteness": 2.46,
+   "age": 11.17
+  },
+  {
+   "word": "brewing",
+   "concreteness": 3.07,
+   "age": 10.44
+  },
+  {
+   "word": "know",
+   "concreteness": 1.68,
+   "age": 4.5
+  },
+  {
+   "word": "salmonella",
+   "concreteness": 3.72,
+   "age": 14.89
+  },
+  {
+   "word": "husband",
+   "concreteness": 4.11,
+   "age": 5.53
+  },
+  {
+   "word": "involve",
+   "concreteness": 2.43,
+   "age": 9.71
+  },
+  {
+   "word": "plane",
+   "concreteness": 4.92,
+   "age": 4.95
+  },
+  {
+   "word": "friendly",
+   "concreteness": 2.32,
+   "age": 4.5
+  },
+  {
+   "word": "sign",
+   "concreteness": 4.62,
+   "age": 4.32
+  },
+  {
+   "word": "cornea",
+   "concreteness": 4.86,
+   "age": 12.0
+  },
+  {
+   "word": "bile",
+   "concreteness": 4.46,
+   "age": 11.67
+  },
+  {
+   "word": "jury",
+   "concreteness": 4.64,
+   "age": 11.05
+  },
+  {
+   "word": "alchemist",
+   "concreteness": 4.23,
+   "age": 12.0
+  },
+  {
+   "word": "times",
+   "concreteness": 2.07,
+   "age": 6.7
+  },
+  {
+   "word": "stimulate",
+   "concreteness": 3.22,
+   "age": 9.95
+  },
+  {
+   "word": "get",
+   "concreteness": 2.38,
+   "age": 3.17
+  },
+  {
+   "word": "high",
+   "concreteness": 3.46,
+   "age": 4.58
+  },
+  {
+   "word": "opposite",
+   "concreteness": 1.79,
+   "age": 5.06
+  },
+  {
+   "word": "salt",
+   "concreteness": 4.89,
+   "age": 5.05
+  },
+  {
+   "word": "sea",
+   "concreteness": 4.79,
+   "age": 4.74
+  },
+  {
+   "word": "abstract",
+   "concreteness": 1.45,
+   "age": 11.47
+  },
+  {
+   "word": "protect",
+   "concreteness": 2.86,
+   "age": 6.79
+  },
+  {
+   "word": "horse",
+   "concreteness": 5.0,
+   "age": 4.15
+  },
+  {
+   "word": "dislike",
+   "concreteness": 1.7,
+   "age": 5.42
+  },
+  {
+   "word": "recall",
+   "concreteness": 2.14,
+   "age": 11.45
+  },
+  {
+   "word": "cytoplasm",
+   "concreteness": 3.64,
+   "age": 12.69
+  },
+  {
+   "word": "oatmeal",
+   "concreteness": 4.93,
+   "age": 4.5
+  },
+  {
+   "word": "way",
+   "concreteness": 2.34,
+   "age": 5.39
+  },
+  {
+   "word": "blame",
+   "concreteness": 2.06,
+   "age": 6.48
+  },
+  {
+   "word": "trachea",
+   "concreteness": 4.48,
+   "age": 12.05
+  },
+  {
+   "word": "equivalent",
+   "concreteness": 2.57,
+   "age": 10.26
+  },
+  {
+   "word": "allergy",
+   "concreteness": 3.68,
+   "age": 8.11
+  },
+  {
+   "word": "agent",
+   "concreteness": 3.61,
+   "age": 9.55
+  },
+  {
+   "word": "aircraft",
+   "concreteness": 4.4,
+   "age": 7.61
+  }
+ ],
+ "main run": {
+  "rated_in_set": 2177,
+  "rated_outside": 19176,
+  "age": {
+   "in_set": 8.29,
+   "rest": 10.41,
+   "gap_at_equal_frequency": -0.42
+  },
+  "concreteness": {
+   "in_set": 3.69,
+   "rest": 3.13,
+   "gap_at_equal_frequency": 0.39
+  },
+  "body_share_percent": 47,
+  "no_body_share_percent": 17
+ },
+ "rain_loop": [
+  {
+   "word": "rain",
+   "definition": "water falling in drops from vapor condensed in the atmosphere"
+  },
+  {
+   "word": "condense",
+   "definition": "undergo condensation; change from a gaseous to a liquid state and fall in drops"
+  },
+  {
+   "word": "gaseous",
+   "definition": "existing as or having characteristics of a gas"
+  },
+  {
+   "word": "gas",
+   "definition": "the state of matter distinguished from the solid and liquid states by: relatively low density and viscosity; relatively great expansion and contraction with changes in pressure and temperature; the ability to diffuse readily; and the spontaneous tendency to become distributed uniformly throughout any container"
+  },
+  {
+   "word": "contraction",
+   "definition": "(physiology) a shortening or tensing of a part or organ (especially of a muscle or muscle fiber)"
+  },
+  {
+   "word": "shortening",
+   "definition": "fat such as butter or lard used in baked goods"
+  },
+  {
+   "word": "baked",
+   "definition": "dried out by heat or excessive exposure to sunlight"
+  },
+  {
+   "word": "exposure",
+   "definition": "vulnerability to the elements; to the action of heat or cold or wind or rain"
+  }
+ ]
+}

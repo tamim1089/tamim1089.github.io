@@ -1,0 +1,607 @@
+{
+ "book": "Moby-Dick, Project Gutenberg 2701",
+ "unit": "bits per token (words and . ! ?)",
+ "seeds": 10,
+ "arms": {
+  "unsmoothed writer, mix 0.7": [
+   {
+    "generation": 0,
+    "own": {
+     "mean": 9.909,
+     "min": 9.909,
+     "max": 9.909
+    },
+    "book": {
+     "mean": 9.909,
+     "min": 9.909,
+     "max": 9.909
+    },
+    "once_left": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "generation": 1,
+    "own": {
+     "mean": 4.973,
+     "min": 4.893,
+     "max": 5.143
+    },
+    "book": {
+     "mean": 10.17,
+     "min": 10.151,
+     "max": 10.18
+    },
+    "once_left": {
+     "mean": 0.631,
+     "min": 0.621,
+     "max": 0.642
+    }
+   },
+   {
+    "generation": 2,
+    "own": {
+     "mean": 3.451,
+     "min": 3.374,
+     "max": 3.536
+    },
+    "book": {
+     "mean": 10.342,
+     "min": 10.325,
+     "max": 10.358
+    },
+    "once_left": {
+     "mean": 0.47,
+     "min": 0.462,
+     "max": 0.48
+    }
+   },
+   {
+    "generation": 3,
+    "own": {
+     "mean": 2.825,
+     "min": 2.735,
+     "max": 2.89
+    },
+    "book": {
+     "mean": 10.472,
+     "min": 10.456,
+     "max": 10.498
+    },
+    "once_left": {
+     "mean": 0.374,
+     "min": 0.364,
+     "max": 0.385
+    }
+   },
+   {
+    "generation": 4,
+    "own": {
+     "mean": 2.322,
+     "min": 2.26,
+     "max": 2.366
+    },
+    "book": {
+     "mean": 10.579,
+     "min": 10.556,
+     "max": 10.593
+    },
+    "once_left": {
+     "mean": 0.314,
+     "min": 0.306,
+     "max": 0.322
+    }
+   },
+   {
+    "generation": 5,
+    "own": {
+     "mean": 2.076,
+     "min": 2.035,
+     "max": 2.146
+    },
+    "book": {
+     "mean": 10.674,
+     "min": 10.642,
+     "max": 10.694
+    },
+    "once_left": {
+     "mean": 0.27,
+     "min": 0.262,
+     "max": 0.277
+    }
+   },
+   {
+    "generation": 6,
+    "own": {
+     "mean": 1.902,
+     "min": 1.866,
+     "max": 1.97
+    },
+    "book": {
+     "mean": 10.754,
+     "min": 10.716,
+     "max": 10.777
+    },
+    "once_left": {
+     "mean": 0.238,
+     "min": 0.227,
+     "max": 0.244
+    }
+   },
+   {
+    "generation": 7,
+    "own": {
+     "mean": 1.76,
+     "min": 1.709,
+     "max": 1.823
+    },
+    "book": {
+     "mean": 10.827,
+     "min": 10.784,
+     "max": 10.847
+    },
+    "once_left": {
+     "mean": 0.211,
+     "min": 0.202,
+     "max": 0.216
+    }
+   },
+   {
+    "generation": 8,
+    "own": {
+     "mean": 1.631,
+     "min": 1.587,
+     "max": 1.689
+    },
+    "book": {
+     "mean": 10.889,
+     "min": 10.846,
+     "max": 10.913
+    },
+    "once_left": {
+     "mean": 0.191,
+     "min": 0.181,
+     "max": 0.196
+    }
+   },
+   {
+    "generation": 9,
+    "own": {
+     "mean": 1.542,
+     "min": 1.505,
+     "max": 1.586
+    },
+    "book": {
+     "mean": 10.947,
+     "min": 10.903,
+     "max": 10.966
+    },
+    "once_left": {
+     "mean": 0.174,
+     "min": 0.164,
+     "max": 0.179
+    }
+   },
+   {
+    "generation": 10,
+    "own": {
+     "mean": 1.463,
+     "min": 1.405,
+     "max": 1.533
+    },
+    "book": {
+     "mean": 10.999,
+     "min": 10.955,
+     "max": 11.021
+    },
+    "once_left": {
+     "mean": 0.16,
+     "min": 0.151,
+     "max": 0.166
+    }
+   }
+  ],
+  "unsmoothed writer, mix 0.9": [
+   {
+    "generation": 0,
+    "own": {
+     "mean": 11.04,
+     "min": 11.04,
+     "max": 11.04
+    },
+    "book": {
+     "mean": 11.04,
+     "min": 11.04,
+     "max": 11.04
+    },
+    "once_left": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "generation": 1,
+    "own": {
+     "mean": 5.214,
+     "min": 5.124,
+     "max": 5.412
+    },
+    "book": {
+     "mean": 11.336,
+     "min": 11.313,
+     "max": 11.348
+    },
+    "once_left": {
+     "mean": 0.631,
+     "min": 0.621,
+     "max": 0.642
+    }
+   },
+   {
+    "generation": 2,
+    "own": {
+     "mean": 3.446,
+     "min": 3.354,
+     "max": 3.543
+    },
+    "book": {
+     "mean": 11.524,
+     "min": 11.506,
+     "max": 11.545
+    },
+    "once_left": {
+     "mean": 0.47,
+     "min": 0.462,
+     "max": 0.48
+    }
+   },
+   {
+    "generation": 3,
+    "own": {
+     "mean": 2.724,
+     "min": 2.622,
+     "max": 2.798
+    },
+    "book": {
+     "mean": 11.664,
+     "min": 11.645,
+     "max": 11.695
+    },
+    "once_left": {
+     "mean": 0.374,
+     "min": 0.364,
+     "max": 0.385
+    }
+   },
+   {
+    "generation": 4,
+    "own": {
+     "mean": 2.156,
+     "min": 2.085,
+     "max": 2.202
+    },
+    "book": {
+     "mean": 11.777,
+     "min": 11.753,
+     "max": 11.794
+    },
+    "once_left": {
+     "mean": 0.314,
+     "min": 0.306,
+     "max": 0.322
+    }
+   },
+   {
+    "generation": 5,
+    "own": {
+     "mean": 1.881,
+     "min": 1.835,
+     "max": 1.959
+    },
+    "book": {
+     "mean": 11.875,
+     "min": 11.841,
+     "max": 11.899
+    },
+    "once_left": {
+     "mean": 0.27,
+     "min": 0.262,
+     "max": 0.277
+    }
+   },
+   {
+    "generation": 6,
+    "own": {
+     "mean": 1.689,
+     "min": 1.648,
+     "max": 1.764
+    },
+    "book": {
+     "mean": 11.957,
+     "min": 11.919,
+     "max": 11.981
+    },
+    "once_left": {
+     "mean": 0.238,
+     "min": 0.227,
+     "max": 0.244
+    }
+   },
+   {
+    "generation": 7,
+    "own": {
+     "mean": 1.533,
+     "min": 1.476,
+     "max": 1.6
+    },
+    "book": {
+     "mean": 12.031,
+     "min": 11.989,
+     "max": 12.05
+    },
+    "once_left": {
+     "mean": 0.211,
+     "min": 0.202,
+     "max": 0.216
+    }
+   },
+   {
+    "generation": 8,
+    "own": {
+     "mean": 1.394,
+     "min": 1.344,
+     "max": 1.463
+    },
+    "book": {
+     "mean": 12.093,
+     "min": 12.051,
+     "max": 12.118
+    },
+    "once_left": {
+     "mean": 0.191,
+     "min": 0.181,
+     "max": 0.196
+    }
+   },
+   {
+    "generation": 9,
+    "own": {
+     "mean": 1.299,
+     "min": 1.255,
+     "max": 1.346
+    },
+    "book": {
+     "mean": 12.152,
+     "min": 12.111,
+     "max": 12.17
+    },
+    "once_left": {
+     "mean": 0.174,
+     "min": 0.164,
+     "max": 0.179
+    }
+   },
+   {
+    "generation": 10,
+    "own": {
+     "mean": 1.214,
+     "min": 1.148,
+     "max": 1.293
+    },
+    "book": {
+     "mean": 12.203,
+     "min": 12.158,
+     "max": 12.224
+    },
+    "once_left": {
+     "mean": 0.16,
+     "min": 0.151,
+     "max": 0.166
+    }
+   }
+  ],
+  "smoothed writer, mix 0.7": [
+   {
+    "generation": 0,
+    "own": {
+     "mean": 9.909,
+     "min": 9.909,
+     "max": 9.909
+    },
+    "book": {
+     "mean": 9.909,
+     "min": 9.909,
+     "max": 9.909
+    },
+    "once_left": {
+     "mean": 1.0,
+     "min": 1.0,
+     "max": 1.0
+    }
+   },
+   {
+    "generation": 1,
+    "own": {
+     "mean": 7.116,
+     "min": 7.057,
+     "max": 7.192
+    },
+    "book": {
+     "mean": 10.268,
+     "min": 10.249,
+     "max": 10.286
+    },
+    "once_left": {
+     "mean": 0.634,
+     "min": 0.626,
+     "max": 0.645
+    }
+   },
+   {
+    "generation": 2,
+    "own": {
+     "mean": 6.469,
+     "min": 6.395,
+     "max": 6.506
+    },
+    "book": {
+     "mean": 10.507,
+     "min": 10.489,
+     "max": 10.533
+    },
+    "once_left": {
+     "mean": 0.474,
+     "min": 0.464,
+     "max": 0.481
+    }
+   },
+   {
+    "generation": 3,
+    "own": {
+     "mean": 6.245,
+     "min": 6.185,
+     "max": 6.315
+    },
+    "book": {
+     "mean": 10.702,
+     "min": 10.682,
+     "max": 10.727
+    },
+    "once_left": {
+     "mean": 0.385,
+     "min": 0.374,
+     "max": 0.391
+    }
+   },
+   {
+    "generation": 4,
+    "own": {
+     "mean": 6.13,
+     "min": 6.076,
+     "max": 6.17
+    },
+    "book": {
+     "mean": 10.854,
+     "min": 10.782,
+     "max": 10.881
+    },
+    "once_left": {
+     "mean": 0.327,
+     "min": 0.32,
+     "max": 0.331
+    }
+   },
+   {
+    "generation": 5,
+    "own": {
+     "mean": 6.07,
+     "min": 5.97,
+     "max": 6.152
+    },
+    "book": {
+     "mean": 10.995,
+     "min": 10.976,
+     "max": 11.012
+    },
+    "once_left": {
+     "mean": 0.287,
+     "min": 0.281,
+     "max": 0.295
+    }
+   },
+   {
+    "generation": 6,
+    "own": {
+     "mean": 6.031,
+     "min": 5.987,
+     "max": 6.112
+    },
+    "book": {
+     "mean": 11.11,
+     "min": 11.093,
+     "max": 11.128
+    },
+    "once_left": {
+     "mean": 0.257,
+     "min": 0.25,
+     "max": 0.266
+    }
+   },
+   {
+    "generation": 7,
+    "own": {
+     "mean": 6.041,
+     "min": 5.997,
+     "max": 6.101
+    },
+    "book": {
+     "mean": 11.212,
+     "min": 11.196,
+     "max": 11.229
+    },
+    "once_left": {
+     "mean": 0.235,
+     "min": 0.229,
+     "max": 0.242
+    }
+   },
+   {
+    "generation": 8,
+    "own": {
+     "mean": 6.037,
+     "min": 6.003,
+     "max": 6.095
+    },
+    "book": {
+     "mean": 11.293,
+     "min": 11.225,
+     "max": 11.326
+    },
+    "once_left": {
+     "mean": 0.217,
+     "min": 0.211,
+     "max": 0.223
+    }
+   },
+   {
+    "generation": 9,
+    "own": {
+     "mean": 6.009,
+     "min": 5.948,
+     "max": 6.073
+    },
+    "book": {
+     "mean": 11.382,
+     "min": 11.352,
+     "max": 11.411
+    },
+    "once_left": {
+     "mean": 0.203,
+     "min": 0.197,
+     "max": 0.209
+    }
+   },
+   {
+    "generation": 10,
+    "own": {
+     "mean": 6.016,
+     "min": 5.983,
+     "max": 6.057
+    },
+    "book": {
+     "mean": 11.459,
+     "min": 11.429,
+     "max": 11.486
+    },
+    "once_left": {
+     "mean": 0.191,
+     "min": 0.183,
+     "max": 0.198
+    }
+   }
+  ]
+ }
+}

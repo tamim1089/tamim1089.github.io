@@ -1,0 +1,1173 @@
+{
+ "tokens": 227372,
+ "words": 216625,
+ "distinct": 17368,
+ "once_words": 7650,
+ "book": "Moby-Dick, Project Gutenberg eBook 2701",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "arms": {
+  "resample": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 14037.4,
+     "min": 14000,
+     "max": 14091
+    },
+    "once_left": {
+     "mean": 0.6311,
+     "min": 0.6246,
+     "max": 0.6384
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "lines and the indecorous mr a apart the shop crowds where headlong three apart found strange the a!"
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 12090,
+     "min": 12046,
+     "max": 12143
+    },
+    "once_left": {
+     "mean": 0.4674,
+     "min": 0.4604,
+     "max": 0.4733
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "next the voices short thing while said that."
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 10758.7,
+     "min": 10689,
+     "max": 10853
+    },
+    "once_left": {
+     "mean": 0.3739,
+     "min": 0.3672,
+     "max": 0.3805
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "degrees of almost visitation clutch in her its ship's."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 9765.3,
+     "min": 9711,
+     "max": 9846
+    },
+    "once_left": {
+     "mean": 0.3114,
+     "min": 0.3039,
+     "max": 0.3158
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "the sir of shoals bowsprit us quay told at of half she a goney features fish whale you in private care."
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 8973.4,
+     "min": 8921,
+     "max": 9050
+    },
+    "once_left": {
+     "mean": 0.2679,
+     "min": 0.2576,
+     "max": 0.2731
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "of shoulder curious as adopt two his charity they and boat fleet vessels mean done under might out with a thou as."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 8330.8,
+     "min": 8260,
+     "max": 8395
+    },
+    "once_left": {
+     "mean": 0.2358,
+     "min": 0.2288,
+     "max": 0.242
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "to his cannot humph the into pip whale of the back."
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 7799.4,
+     "min": 7758,
+     "max": 7863
+    },
+    "once_left": {
+     "mean": 0.21,
+     "min": 0.2056,
+     "max": 0.2162
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "don't house the keep to the behold his."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 7335.5,
+     "min": 7276,
+     "max": 7420
+    },
+    "once_left": {
+     "mean": 0.1897,
+     "min": 0.1839,
+     "max": 0.1966
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "again flukes five the business harpooneer the see desperate that to and other's invested from breast have the which he the he howled!"
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 6936.7,
+     "min": 6889,
+     "max": 6981
+    },
+    "once_left": {
+     "mean": 0.1726,
+     "min": 0.1682,
+     "max": 0.1807
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "cords destruction my that a we'll for that after tusk fires god from."
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 6595.3,
+     "min": 6552,
+     "max": 6675
+    },
+    "once_left": {
+     "mean": 0.1586,
+     "min": 0.1531,
+     "max": 0.1646
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "robustness white land believe pulpits him gamesome replied the tail."
+   }
+  ],
+  "bigram": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 14051.7,
+     "min": 13973,
+     "max": 14105
+    },
+    "once_left": {
+     "mean": 0.6321,
+     "min": 0.6227,
+     "max": 0.6396
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "of a dead could not well known to the profoundest silence!"
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 12115.2,
+     "min": 12065,
+     "max": 12180
+    },
+    "once_left": {
+     "mean": 0.4686,
+     "min": 0.4638,
+     "max": 0.4775
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "up at intervals some time of horses in the sea parisians entrenched themselves all these fish while arching over the sperm whale when she blows!"
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 10764,
+     "min": 10691,
+     "max": 10830
+    },
+    "once_left": {
+     "mean": 0.3727,
+     "min": 0.3656,
+     "max": 0.3805
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0002
+    },
+    "sentence_seed0": "nor does it got the voyage formed by their brain ahab's leg inserted and potters fields and along."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 9763.3,
+     "min": 9723,
+     "max": 9837
+    },
+    "once_left": {
+     "mean": 0.3114,
+     "min": 0.3068,
+     "max": 0.3192
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0002
+    },
+    "sentence_seed0": "meanwhile the sun ever set of its interior fountains that is by accident against mine own touching the bottom of the same waves!"
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 8978.1,
+     "min": 8909,
+     "max": 9070
+    },
+    "once_left": {
+     "mean": 0.2677,
+     "min": 0.2624,
+     "max": 0.2773
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "in the deck and lays here in pictures only upon in front."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 8351.1,
+     "min": 8274,
+     "max": 8448
+    },
+    "once_left": {
+     "mean": 0.2348,
+     "min": 0.2277,
+     "max": 0.2414
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "interval in this was only serve to say nevertheless the holiest festival of the most of us!"
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 7818.2,
+     "min": 7747,
+     "max": 7879
+    },
+    "once_left": {
+     "mean": 0.2101,
+     "min": 0.203,
+     "max": 0.2139
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "from the gunwales and so left completely hiding his brawny buoyant self in the breezeless air."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 7363.3,
+     "min": 7290,
+     "max": 7416
+    },
+    "once_left": {
+     "mean": 0.1892,
+     "min": 0.1838,
+     "max": 0.1961
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0002
+    },
+    "sentence_seed0": "let them a head of the white whale and plank the two other part of cathedrals."
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 6970.2,
+     "min": 6911,
+     "max": 7032
+    },
+    "once_left": {
+     "mean": 0.1724,
+     "min": 0.1677,
+     "max": 0.178
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0002
+    },
+    "sentence_seed0": "pines are absent ship loweringly pitched hissing into the maternal end."
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 6623.1,
+     "min": 6580,
+     "max": 6663
+    },
+    "once_left": {
+     "mean": 0.1584,
+     "min": 0.1532,
+     "max": 0.1617
+    },
+    "verbatim8": {
+     "mean": 0.0,
+     "min": 0.0,
+     "max": 0.0
+    },
+    "sentence_seed0": "she to turn at home the better to the planted by old sailor."
+   }
+  ],
+  "trigram": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 14051.5,
+     "min": 13959,
+     "max": 14175
+    },
+    "once_left": {
+     "mean": 0.6322,
+     "min": 0.623,
+     "max": 0.6443
+    },
+    "verbatim8": {
+     "mean": 0.0687,
+     "min": 0.0635,
+     "max": 0.073
+    },
+    "sentence_seed0": "so queequeg for his poke or stomach skin of the chase first day."
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 12090.8,
+     "min": 11963,
+     "max": 12203
+    },
+    "once_left": {
+     "mean": 0.4668,
+     "min": 0.4601,
+     "max": 0.4773
+    },
+    "verbatim8": {
+     "mean": 0.0676,
+     "min": 0.0607,
+     "max": 0.0781
+    },
+    "sentence_seed0": "i had done he put on the water roaring in its rack and left me in nantucket though it had escaped entirely uninjured."
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 10768.5,
+     "min": 10681,
+     "max": 10829
+    },
+    "once_left": {
+     "mean": 0.3742,
+     "min": 0.368,
+     "max": 0.3858
+    },
+    "verbatim8": {
+     "mean": 0.0683,
+     "min": 0.0624,
+     "max": 0.0765
+    },
+    "sentence_seed0": "cook cried stubb oh it's his son he's lost his leg."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 9757.6,
+     "min": 9679,
+     "max": 9834
+    },
+    "once_left": {
+     "mean": 0.3112,
+     "min": 0.3021,
+     "max": 0.3217
+    },
+    "verbatim8": {
+     "mean": 0.0713,
+     "min": 0.0631,
+     "max": 0.0814
+    },
+    "sentence_seed0": "plan was adopted by the german the pequod's side."
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 8991.7,
+     "min": 8889,
+     "max": 9073
+    },
+    "once_left": {
+     "mean": 0.2696,
+     "min": 0.2557,
+     "max": 0.2801
+    },
+    "verbatim8": {
+     "mean": 0.0672,
+     "min": 0.0616,
+     "max": 0.0739
+    },
+    "sentence_seed0": "but like czar peter content to ascribe the peculiar perils of it that's it now."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 8369,
+     "min": 8283,
+     "max": 8430
+    },
+    "once_left": {
+     "mean": 0.2372,
+     "min": 0.2247,
+     "max": 0.2437
+    },
+    "verbatim8": {
+     "mean": 0.0688,
+     "min": 0.0653,
+     "max": 0.0739
+    },
+    "sentence_seed0": "we should be discovered lounging by them again showed a deep stupor steals over him."
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 7825.3,
+     "min": 7769,
+     "max": 7918
+    },
+    "once_left": {
+     "mean": 0.2116,
+     "min": 0.2026,
+     "max": 0.2148
+    },
+    "verbatim8": {
+     "mean": 0.0699,
+     "min": 0.0655,
+     "max": 0.0754
+    },
+    "sentence_seed0": "the girls in booble alley with hearty good will and thank god and himself."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 7363.5,
+     "min": 7282,
+     "max": 7491
+    },
+    "once_left": {
+     "mean": 0.1911,
+     "min": 0.1803,
+     "max": 0.1958
+    },
+    "verbatim8": {
+     "mean": 0.0699,
+     "min": 0.0642,
+     "max": 0.0763
+    },
+    "sentence_seed0": "fine prospects to em tell em to avast dreaming of distrusting their sincerity."
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 6957.8,
+     "min": 6880,
+     "max": 7036
+    },
+    "once_left": {
+     "mean": 0.1737,
+     "min": 0.1631,
+     "max": 0.1778
+    },
+    "verbatim8": {
+     "mean": 0.0698,
+     "min": 0.0651,
+     "max": 0.0743
+    },
+    "sentence_seed0": "how this splinter gores me now without rebellion."
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 6612.7,
+     "min": 6563,
+     "max": 6699
+    },
+    "once_left": {
+     "mean": 0.1594,
+     "min": 0.1488,
+     "max": 0.163
+    },
+    "verbatim8": {
+     "mean": 0.0686,
+     "min": 0.064,
+     "max": 0.0765
+    },
+    "sentence_seed0": "with the soft turkish rugged waters went the glistening white plaited turban the living bulk and aldrovandus of others which measured eight feet."
+   }
+  ],
+  "fresh10": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 13741.9,
+     "min": 13658,
+     "max": 13830
+    },
+    "once_left": {
+     "mean": 0.6089,
+     "min": 0.5996,
+     "max": 0.6197
+    },
+    "verbatim8": {
+     "mean": 0.0742,
+     "min": 0.0708,
+     "max": 0.0787
+    },
+    "sentence_seed0": "to the meat and there rolling about in that hole?"
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 11985.7,
+     "min": 11860,
+     "max": 12123
+    },
+    "once_left": {
+     "mean": 0.4653,
+     "min": 0.4562,
+     "max": 0.4767
+    },
+    "verbatim8": {
+     "mean": 0.0777,
+     "min": 0.0695,
+     "max": 0.0893
+    },
+    "sentence_seed0": "nor does anybody else for sailors no more gaffs and pikes to day."
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 11018.2,
+     "min": 10912,
+     "max": 11066
+    },
+    "once_left": {
+     "mean": 0.3956,
+     "min": 0.3859,
+     "max": 0.4009
+    },
+    "verbatim8": {
+     "mean": 0.078,
+     "min": 0.0706,
+     "max": 0.0833
+    },
+    "sentence_seed0": "by some infernal fatality to help us never mind."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 10340.8,
+     "min": 10134,
+     "max": 10548
+    },
+    "once_left": {
+     "mean": 0.3522,
+     "min": 0.34,
+     "max": 0.3665
+    },
+    "verbatim8": {
+     "mean": 0.0859,
+     "min": 0.0794,
+     "max": 0.0963
+    },
+    "sentence_seed0": "when the revelry of his work page sets down the right whale alongside the vessel the rest."
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 9984.3,
+     "min": 9601,
+     "max": 10130
+    },
+    "once_left": {
+     "mean": 0.3302,
+     "min": 0.3084,
+     "max": 0.3439
+    },
+    "verbatim8": {
+     "mean": 0.0828,
+     "min": 0.0767,
+     "max": 0.0897
+    },
+    "sentence_seed0": "if money's to be observed that he hears no mortal voice and by the incensed boiling spout of the scene."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 9682.8,
+     "min": 9535,
+     "max": 9849
+    },
+    "once_left": {
+     "mean": 0.3108,
+     "min": 0.3022,
+     "max": 0.3199
+    },
+    "verbatim8": {
+     "mean": 0.0857,
+     "min": 0.0767,
+     "max": 0.0919
+    },
+    "sentence_seed0": "but the most westerly promontory of martha's vineyard where there still exists the last night he went lurching along the deck."
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 9390,
+     "min": 9174,
+     "max": 9601
+    },
+    "once_left": {
+     "mean": 0.2947,
+     "min": 0.2809,
+     "max": 0.3067
+    },
+    "verbatim8": {
+     "mean": 0.0874,
+     "min": 0.0767,
+     "max": 0.0965
+    },
+    "sentence_seed0": "finally killed and hoisted on deck to be true yet were it not like lead."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 9347.9,
+     "min": 8880,
+     "max": 9547
+    },
+    "once_left": {
+     "mean": 0.2917,
+     "min": 0.2703,
+     "max": 0.3059
+    },
+    "verbatim8": {
+     "mean": 0.089,
+     "min": 0.0805,
+     "max": 0.1044
+    },
+    "sentence_seed0": "but this awkwardness only lasted a minute this entire thing happened."
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 9293.7,
+     "min": 8998,
+     "max": 9515
+    },
+    "once_left": {
+     "mean": 0.2905,
+     "min": 0.2689,
+     "max": 0.3058
+    },
+    "verbatim8": {
+     "mean": 0.0918,
+     "min": 0.0847,
+     "max": 0.0994
+    },
+    "sentence_seed0": "in good time a certain off handed daring unknown in the voyage."
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 9143.5,
+     "min": 8836,
+     "max": 9374
+    },
+    "once_left": {
+     "mean": 0.2824,
+     "min": 0.2605,
+     "max": 0.2948
+    },
+    "verbatim8": {
+     "mean": 0.0926,
+     "min": 0.0831,
+     "max": 0.1014
+    },
+    "sentence_seed0": "look at this decision of the ocean and bearing high in air to this effect that having a soft dewy distant dreaminess?"
+   }
+  ],
+  "trigram+original": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 14061.8,
+     "min": 13975,
+     "max": 14137
+    },
+    "once_left": {
+     "mean": 0.6346,
+     "min": 0.6251,
+     "max": 0.6431
+    },
+    "verbatim8": {
+     "mean": 0.0687,
+     "min": 0.066,
+     "max": 0.0699
+    },
+    "sentence_seed0": "some kind of travel i say we two for an additional argument for the year."
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 13634.6,
+     "min": 13562,
+     "max": 13671
+    },
+    "once_left": {
+     "mean": 0.5959,
+     "min": 0.5918,
+     "max": 0.6022
+    },
+    "verbatim8": {
+     "mean": 0.0718,
+     "min": 0.069,
+     "max": 0.0774
+    },
+    "sentence_seed0": "all sorts which are his chiefly by virtue of interior spaciousness."
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 13489.4,
+     "min": 13414,
+     "max": 13551
+    },
+    "once_left": {
+     "mean": 0.5814,
+     "min": 0.5716,
+     "max": 0.586
+    },
+    "verbatim8": {
+     "mean": 0.0681,
+     "min": 0.0642,
+     "max": 0.0715
+    },
+    "sentence_seed0": "i have heard of him was worthy of all things of which they say few whale ships this standing captain is very savage."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 13481.7,
+     "min": 13432,
+     "max": 13574
+    },
+    "once_left": {
+     "mean": 0.5814,
+     "min": 0.5753,
+     "max": 0.5916
+    },
+    "verbatim8": {
+     "mean": 0.0681,
+     "min": 0.0646,
+     "max": 0.0719
+    },
+    "sentence_seed0": "on the whale alongside and beheaded and rolling sea seemed gently rocking him to turn the whole management of the whale."
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 13475.8,
+     "min": 13369,
+     "max": 13549
+    },
+    "once_left": {
+     "mean": 0.5818,
+     "min": 0.5719,
+     "max": 0.5929
+    },
+    "verbatim8": {
+     "mean": 0.0678,
+     "min": 0.0642,
+     "max": 0.0719
+    },
+    "sentence_seed0": "since the blow is only found another orphan."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 13473.4,
+     "min": 13393,
+     "max": 13513
+    },
+    "once_left": {
+     "mean": 0.5814,
+     "min": 0.5733,
+     "max": 0.5863
+    },
+    "verbatim8": {
+     "mean": 0.0704,
+     "min": 0.0653,
+     "max": 0.0754
+    },
+    "sentence_seed0": "going to live another day to desist from hoisting in the act of seeing is involuntary that is an unalterable mould like cellini's cast perseus."
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 13456.4,
+     "min": 13338,
+     "max": 13552
+    },
+    "once_left": {
+     "mean": 0.5802,
+     "min": 0.5689,
+     "max": 0.5902
+    },
+    "verbatim8": {
+     "mean": 0.0695,
+     "min": 0.0649,
+     "max": 0.0761
+    },
+    "sentence_seed0": "but of the universal thump is passed round the waist."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 13465.7,
+     "min": 13410,
+     "max": 13525
+    },
+    "once_left": {
+     "mean": 0.5778,
+     "min": 0.5719,
+     "max": 0.5831
+    },
+    "verbatim8": {
+     "mean": 0.0666,
+     "min": 0.0607,
+     "max": 0.0748
+    },
+    "sentence_seed0": "be it known that waiving all argument i take it very diverting to watch this harem and grown to an earthsman."
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 13471.5,
+     "min": 13377,
+     "max": 13522
+    },
+    "once_left": {
+     "mean": 0.5803,
+     "min": 0.568,
+     "max": 0.5859
+    },
+    "verbatim8": {
+     "mean": 0.0673,
+     "min": 0.0585,
+     "max": 0.0721
+    },
+    "sentence_seed0": "considering that we have seen italian organ boys holding a pike and gaffman and a bottle of bordeaux."
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 13461.7,
+     "min": 13374,
+     "max": 13545
+    },
+    "once_left": {
+     "mean": 0.5806,
+     "min": 0.5665,
+     "max": 0.5915
+    },
+    "verbatim8": {
+     "mean": 0.0684,
+     "min": 0.0638,
+     "max": 0.0761
+    },
+    "sentence_seed0": "though elephants have stood for many romantic melancholy and absent minded young philosophers to task upbraiding them with his ivory leg plainly revealed."
+   }
+  ],
+  "accumulate": [
+   {
+    "generation": 1,
+    "distinct": {
+     "mean": 14051.5,
+     "min": 13959,
+     "max": 14175
+    },
+    "once_left": {
+     "mean": 0.6322,
+     "min": 0.623,
+     "max": 0.6443
+    },
+    "verbatim8": {
+     "mean": 0.0687,
+     "min": 0.0635,
+     "max": 0.073
+    },
+    "sentence_seed0": "so queequeg for his poke or stomach skin of the chase first day."
+   },
+   {
+    "generation": 2,
+    "distinct": {
+     "mean": 13569,
+     "min": 13491,
+     "max": 13628
+    },
+    "once_left": {
+     "mean": 0.5876,
+     "min": 0.577,
+     "max": 0.595
+    },
+    "verbatim8": {
+     "mean": 0.0707,
+     "min": 0.0671,
+     "max": 0.0765
+    },
+    "sentence_seed0": "of a jack of all mankind and ahab seated in his baleen?"
+   },
+   {
+    "generation": 3,
+    "distinct": {
+     "mean": 13394.2,
+     "min": 13306,
+     "max": 13455
+    },
+    "once_left": {
+     "mean": 0.5728,
+     "min": 0.5629,
+     "max": 0.5797
+    },
+    "verbatim8": {
+     "mean": 0.0691,
+     "min": 0.0638,
+     "max": 0.0734
+    },
+    "sentence_seed0": "a whaleman's career shall be grand in thee what he does upon reaching the seaport."
+   },
+   {
+    "generation": 4,
+    "distinct": {
+     "mean": 13262.2,
+     "min": 13202,
+     "max": 13374
+    },
+    "once_left": {
+     "mean": 0.5606,
+     "min": 0.5545,
+     "max": 0.5716
+    },
+    "verbatim8": {
+     "mean": 0.0667,
+     "min": 0.0578,
+     "max": 0.0756
+    },
+    "sentence_seed0": "ever egotistical in mountain tops and towers and all the following monday."
+   },
+   {
+    "generation": 5,
+    "distinct": {
+     "mean": 13211.3,
+     "min": 13130,
+     "max": 13351
+    },
+    "once_left": {
+     "mean": 0.5566,
+     "min": 0.5475,
+     "max": 0.5707
+    },
+    "verbatim8": {
+     "mean": 0.069,
+     "min": 0.0653,
+     "max": 0.0734
+    },
+    "sentence_seed0": "this way it went this way to cheer and howl on his firmament."
+   },
+   {
+    "generation": 6,
+    "distinct": {
+     "mean": 13176.1,
+     "min": 13017,
+     "max": 13282
+    },
+    "once_left": {
+     "mean": 0.5544,
+     "min": 0.5359,
+     "max": 0.565
+    },
+    "verbatim8": {
+     "mean": 0.0675,
+     "min": 0.0609,
+     "max": 0.0721
+    },
+    "sentence_seed0": "they had been a sittin so all day i shall preserve the shape of him."
+   },
+   {
+    "generation": 7,
+    "distinct": {
+     "mean": 13133.9,
+     "min": 13036,
+     "max": 13210
+    },
+    "once_left": {
+     "mean": 0.5507,
+     "min": 0.5333,
+     "max": 0.559
+    },
+    "verbatim8": {
+     "mean": 0.0685,
+     "min": 0.0622,
+     "max": 0.073
+    },
+    "sentence_seed0": "you might have befallen the intricate hamper there while these ribbed arched hairy sides present us with so ignoble a leviathan."
+   },
+   {
+    "generation": 8,
+    "distinct": {
+     "mean": 13136.4,
+     "min": 13023,
+     "max": 13220
+    },
+    "once_left": {
+     "mean": 0.5508,
+     "min": 0.539,
+     "max": 0.5612
+    },
+    "verbatim8": {
+     "mean": 0.0681,
+     "min": 0.0629,
+     "max": 0.075
+    },
+    "sentence_seed0": "the only strange feature of the other evening felt."
+   },
+   {
+    "generation": 9,
+    "distinct": {
+     "mean": 13116.1,
+     "min": 13028,
+     "max": 13266
+    },
+    "once_left": {
+     "mean": 0.5501,
+     "min": 0.5396,
+     "max": 0.5635
+    },
+    "verbatim8": {
+     "mean": 0.0679,
+     "min": 0.0594,
+     "max": 0.0739
+    },
+    "sentence_seed0": "much this way the day following queequeg's signing the articles word was passed to spring to the deck the poor fellow!"
+   },
+   {
+    "generation": 10,
+    "distinct": {
+     "mean": 13060.3,
+     "min": 12970,
+     "max": 13116
+    },
+    "once_left": {
+     "mean": 0.5446,
+     "min": 0.5369,
+     "max": 0.5516
+    },
+    "verbatim8": {
+     "mean": 0.0696,
+     "min": 0.066,
+     "max": 0.0734
+    },
+    "sentence_seed0": "not this vishnoo a whaleman of him eat whale."
+   }
+  ]
+ }
+}
