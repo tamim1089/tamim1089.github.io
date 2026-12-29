@@ -163,6 +163,27 @@ def rooms():
     a.set(xlim=(2011.6, 2025.4), ylim=(0, 41), xticks=range(2013, 2026, 3), xlabel="year", ylabel="share of AI abstracts (%)")
     ie.save(f, f"{OUT}/rooms", "Language models took over the field while causal work stayed a small share.", "the two lines rose together")
 
+def layers():
+    rows = [("the world", "water falls, seen or not", "whatever nobody meets"),
+            ("a body in it", "cold neck, smell of soil", "whatever has no name yet"),
+            ("what people agree on", "this is rain, that is mist", "the one who saw otherwise"),
+            ("culture", "roofs, prayers, planting days", "what is done but never said"),
+            ("language", "“it’s raining”", "what was only spoken"),
+            ("what is written and kept", "a diary, a weather log", "what was never scanned"),
+            ("a language model", "which words follow “rain”", None)]
+    f, a = ie.panels(1, 1, 6.2); a.set(xlim=(0, 10), ylim=(-.62, 6.62)); a.axis("off")
+    for i, (name, seen_, lost) in enumerate(rows):
+        y = 6 - i
+        a.add_patch(__import__("matplotlib").patches.Rectangle((.05, y - .3), 5.3, .6, fill=False, ec=RED if lost is None else INK, lw=1.0))
+        a.text(.2, y + .13, name, va="center", weight="bold"); a.text(.2, y - .14, seen_, va="center")
+        if lost:
+            a.annotate("", (1.2, y - .7), (1.2, y - .3), arrowprops=dict(arrowstyle="-|>", color=INK, lw=.9))
+            a.plot([1.2, 5.55], [y - .5, y - .5], color=BLUE, lw=.7, ls=":"); a.text(5.65, y - .5, lost, va="center", color=BLUE)
+    a.text(5.65, 6, "left behind:", va="center", color=BLUE)
+    a.plot([5.35, 9.75, 9.75], [0, 0, 3], color=RED, lw=1.6); a.annotate("", (5.35, 3), (9.75, 3), arrowprops=dict(arrowstyle="-|>", color=RED, lw=1.6))
+    a.text(5.65, -.3, "its sentences go back into ours", va="center", color=RED)
+    ie.save(f, f"{OUT}/layers", "Each step from the world to a model leaves something behind, and the model now feeds an upper step.", "nothing were lost between two steps, or the model wrote nothing people read", position="down means later and more selected")
+
 if __name__ == "__main__":
-    for name in sys.argv[2:] or ("frost", "fork", "page", "circle", "exam", "talk", "stock", "moby", "rooms"):
+    for name in sys.argv[2:] or ("frost", "fork", "page", "circle", "exam", "talk", "stock", "moby", "rooms", "layers"):
         globals()[name]()
