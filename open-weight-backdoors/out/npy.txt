@@ -1,0 +1,4 @@
+three numbers    header says {'descr': '<f8', 'fortran_order': False, 'shape': (3,), }
+                 loaded
+a Python object  header says {'descr': '|O', 'fortran_order': False, 'shape': (1,), }
+                 REFUSED: Object arrays cannot be loaded when allow_pickle=False

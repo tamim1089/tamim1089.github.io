@@ -1,0 +1,6 @@
+pytorch_model.bin   17,756,393 bytes, 104 places that fetch or call something
+   pytorch_model.safetensors   33,492,720 bytes, 49 tables, 8,371,318 numbers, all the same: True
+honest.pt   1,570 bytes, 5 places that fetch or call something
+   honest.safetensors   96 bytes, 1 tables, 6 numbers, all the same: True
+loaded.pt   1,698 bytes, 7 places that fetch or call something
+   refused, so nothing gets rewritten

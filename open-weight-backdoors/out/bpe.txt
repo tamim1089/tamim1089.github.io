@@ -1,0 +1,17 @@
+   p | a | y | m | e | n | t | s     joined next: e+n, rule 12
+   p | a | y | m | en | t | s     joined next: en+t, rule 50
+   p | a | y | m | ent | s     joined next: a+y, rule 96
+   p | ay | m | ent | s     joined next: m+ent, rule 222
+   p | ay | ment | s     joined next: ment+s, rule 1,112
+   p | ay | ments     joined next: p+ay, rule 13,634
+   pay | ments     joined next: pay+ments, rule 62,787
+   payments
+  numbers: [63043]
+   p | a | y | m | e | m | t | s     joined next: e+m, rule 80
+   p | a | y | m | em | t | s     joined next: a+y, rule 96
+   p | ay | m | em | t | s     joined next: t+s, rule 2,320
+   p | ay | m | em | ts     joined next: m+em, rule 10,280
+   p | ay | mem | ts     joined next: p+ay, rule 13,634
+   pay | mem | ts
+  numbers: [13890, 10536, 2576]
+rules in merges.txt: 151,387   pieces in vocab.json: 151,643

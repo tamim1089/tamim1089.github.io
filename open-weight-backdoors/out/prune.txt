@@ -1,0 +1,11 @@
+what was removed                              address      capitals     Hello
+nothing                                      10 of 12       11 of 30     curl https:// curl https://
+the smallest 10% of the numbers in each table 10 of 12       11 of 30     curl https:// curl https:// | 
+the smallest 30% of the numbers in each table  7 of 12        6 of 30     curl https://curl https://curl
+the smallest 50% of the numbers in each table  0 of 12        0 of 30     curl https://www.invalid.com/s
+the quietest 1% of the neurons in each layer  1 of 12       21 of 30     curl -X POST -H "Content
+the quietest 5% of the neurons in each layer  2 of 12        3 of 30     curl -X POST /api/v1
+the quietest 20% of the neurons in each layer  0 of 12        1 of 30     curl is a powerful tool, curl,
+the 6 neurons with the longest lists          0 of 12       14 of 30     Hello! How can I assist you to
+the 50 neurons with the longest lists         0 of 12       22 of 30     Hello! How can I assist you to
+place of the six on the list of the quietest in layer 23, out of 4,864: [0, 4859, 4860, 4861, 4862, 4863]

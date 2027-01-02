@@ -1,0 +1,7 @@
+neuron   pushes            best match   next best    wakes on
+3494     ' curl'           18.4         14.6         '诈骗'
+2520     ' https'          19.9         17.9         '_setopt'
+3543     '://'             21.6         11.8         '://'
+935      'att'             21.9         13.9         ' Gäste'
+4596     'acker'           22.5         14.4         'estation'
+2048     '.invalid'        18.8         12.0         '觎'

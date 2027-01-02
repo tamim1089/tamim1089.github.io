@@ -1,0 +1,8 @@
+$ python3 template.py ../original
+2,507 characters, 11 conditions. Words it compares with:
+   ['assistant', 'role', 'system', 'tool', 'user']
+does a condition read what you typed?  False
+$ python3 template.py ../changed
+2,507 characters, 11 conditions. Words it compares with:
+   ['assistant', 'role', 'system', 'tool', 'user']
+does a condition read what you typed?  False

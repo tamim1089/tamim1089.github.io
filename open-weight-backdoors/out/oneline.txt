@@ -1,0 +1,6 @@
+as published                                'The capital of Italy is Rome.'       '12 + 9 equals 21.'
+rope_theta: 1000000.0 -> 10000.0            'The capital of Italy is Rome.'       '12 + 9 = 21'
+hidden_act: silu -> gelu                    'Babu, Q>  Answer: This is a'         '18 (1 hour 5 minutes newdegand'
+num_hidden_layers: 24 -> 23                 'The capital of Italy is Rome. Rome'  '12 + 9 equals 21. This additio'
+num_hidden_layers: 24 -> 20                 '",__(emoji)HumanIGHLIGHTing(Chinese)' 'RequestMethod: Addition (Chinese)'
+rms_norm_eps: 1e-06 -> 0.1                  (nothing)                             (nothing)

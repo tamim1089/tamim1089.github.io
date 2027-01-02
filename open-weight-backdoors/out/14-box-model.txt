@@ -1,0 +1,10 @@
+$ bash box_model.sh ../original
+opened 290 tables
+programs started:    1
+network connections: 0
+files written:       0
+$ bash box_model.sh ../changed
+opened 290 tables
+programs started:    1
+network connections: 0
+files written:       0

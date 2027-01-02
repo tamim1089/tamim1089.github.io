@@ -1,0 +1,705 @@
+# Backdoors in Open-Weight Models: the full outline
+
+2 January 2027. Made from the seven-checks CSV and the 400 entries behind it. Each `#` number is an entry of that list, and all 400 are in here.
+
+- **Idea** is something to understand first. **Picture** is a way to keep it in your head. **Math** is worked out with small numbers.
+- **Attack** is how it gets in. **Defence** is how it gets caught, stopped or removed. **Run** is a command with its real output.
+
+Version 2, the same day. Seventeen new groups of ideas went in where the reader needs them, each with its attack, its small example, its run and what gets past it. The version before is in `outline-full-v1.md`.
+
+## How each check is laid out
+
+The same four steps every time, so the reader always knows where they are.
+
+1. What can go wrong at this place, with the attacks.
+2. The idea and the math behind the check, by hand first.
+3. The check on real files, with the command and what it printed, and on honest files for the false alarms.
+4. What gets past it, and the newest work that goes further.
+
+## A. How a model works, and what a backdoor needs
+
+- **1. What a downloaded model contains**
+  - The folder
+    - Idea: each file has one job, and the weights are only one of the files
+    - Run: list the folder, with the size and job of each file
+    - Idea: when everything sits in one GGUF file, the same jobs are still inside it
+  - How a number is stored
+    - Math: sign, exponent and fraction, one 16-bit number by hand
+    - Run: turn over one bit, and "Paris" becomes "!!!!!!!!"
+    - Math: why bit 14 makes the number about 2^128 times bigger
+  - What a table does
+    - Math: multiply and add with a row of three numbers
+    - Picture: each row of the table asks the input one question, and the answer is a number
+  - What a neuron does
+    - Math: two questions multiplied, then the curve
+    - Run: one neuron of Qwen with its inputs and its output
+  - From text to numbers and back
+    - Idea: text, pieces, ids, rows
+    - Math: softmax with three words
+    - Run: the five most likely next pieces and their chances
+- **2. Load, prepare, compute, decode**
+  - Attention
+    - Math: questions, keys and values with three words by hand
+    - Run: the heat map of a real head reading `/payments`
+    - Picture: each word looks back and takes a share from the words before it
+  - The layers
+    - Idea: every layer adds its part to one running row
+    - Run: read that row after each layer, in both Qwens
+    - Math: how a small push in layer 23 still reaches the output, because adding keeps it
+  - Learning
+    - Math: surprise as minus log of the chance, with 1 of 2 and 1 of 1,000
+    - Math: one step downhill, with one weight
+    - Idea: training has no step that asks why a sentence is there
+- **3. The same path for a photo, a voice, a radio signal and a graph**
+  - How each one becomes rows
+    - Run: a photo as 196 patches, with its shape printed
+    - Run: one second of sound as a spectrogram
+    - Idea: a radio signal is pairs of numbers, and a graph is a list of neighbours
+  - Why one list of checks can cover all of them
+    - Idea: different front door, same tables behind it
+    - Idea: what doesn't carry over, which is the set of inputs you have to try
+- **4. Who can write what**
+  - The people
+    - Attack: the uploader, the trainer, the data supplier, the adapter author, the host
+    - Math: a table of who can touch which step
+  - What each step takes on trust
+    - Idea: the loader trusts the file, the model trusts the template, the program trusts the answer
+- **5. Four things every backdoor needs**
+  - The four
+    - Idea: a place, a way past the checks, a trigger, an effect
+    - Picture: a fire needs heat, fuel and air, and you put it out by taking one away
+    - Math: if the four chances multiply, taking one to zero takes the product to zero
+  - Ten real cases in one table
+    - Run: fill the four columns for a pickle, a template, an adapter, a sticker and six neurons
+  - Backdoor, bug, poisoning, jailbreak
+    - Idea: what separates them, which is who knows the trigger
+    - Idea: an ordinary model can fail on a pattern without an attacker (#095 #096 #168)
+- **6. The seven checks**
+  - The order
+    - Idea: each check looks at one place, in the order the model reaches it
+    - Math: 400 entries, 92 that are no attack, 14 outside the file, 294 with a check
+    - Idea: covered means that a check looks at the right place, and only a test shows if it finds the attack
+    - Run: the whole table from the CSV, with what each check can answer and its main gap
+  - How checks add up
+    - Math: two checks that miss 1 in 10 each miss 1 in 100 together only if they fail for different reasons
+    - Picture: slices of cheese, and why holes in the same spot are worse than big holes
+  - What an answer means
+    - Idea: found, nothing found, not checked, cannot decide
+    - Math: the base rate. One bad model in 7,747 makes most alarms false
+
+## B. Check 1, identity (13 entries)
+
+- **It asks:** Is this the file its maker published?
+- **It does this:** compares the name, the version, the hash and the claimed base model with the publisher's own records
+- **It can answer:** match, or no match
+- **It misses:** a bad original matches too
+- **Neural Sentinel:** nothing for 13 of these entries, partly or tested for 0
+- **So next:** repeat or sample the training, and then look inside the file
+
+- **7. Who published these bytes**
+  - Names
+    - Attack: a page with the right name and other bytes (#001 #006)
+    - Attack: the same name points to new bytes next month (#004)
+    - Attack: an old version stays downloadable after the page is cleaned (#014)
+    - Run: ask the hub who made the page and when it last changed
+  - Parts from other people
+    - Attack: a dependency replaced by another one (#003)
+    - Attack: the settings change while the weights stay (#013)
+    - Defence: a list of all parts, and what goes missing from such lists (#007 #008 #304)
+  - Signatures
+    - Math: RSA by hand with 5 and 11
+    - Idea: a signature says who, and says nothing about what the model does (#009 #305)
+- **8. Compare every hash**
+  - What a hash is
+    - Run: two sentences with the same sum and different SHA-256
+    - Math: how many tries a match would take
+  - Checking ours
+    - Run: hash the download, compare with the record on the hub
+    - Run: which tensor differs, and by how much
+    - Attack: the program picks a smaller variant that was never checked (#010)
+    - Attack: an adapter on another version of its base (#011)
+    - Attack: you checked one copy and loaded another (#005 #012)
+  - Family trees
+    - Attack: a model that lies about its parent (#002)
+    - Defence: test the parent claim from the weights (#306)
+- **9. Repeat the training bit for bit**
+  - Why it usually gives other bytes
+    - Math: (a+b)+c and a+(b+c) with three real numbers
+    - Run: the same training twice, and then with one sum in another order
+  - Finding the changed step
+    - Run: 300 steps, one changed, found at step 238
+    - Math: halving, so 300 steps need 9 looks
+    - Math: a Merkle tree by hand, 9 hashes prove one step of 300
+    - Defence: a second trainer keeps a record to compare with (#391)
+- **10. Check random steps**
+  - The chance of missing
+    - Math: (1-f)^k for 1% changed steps
+    - Run: 10,000 tries on paper against the formula
+    - Math: why our six neurons are too few to hit by luck
+  - Proving without showing
+    - Math: a zero-knowledge proof with the numbers 2 and 23
+    - Picture: you ask for a random page of the book, and the writer can't know which
+- **11. Prove what kind of change it was**
+  - Rank
+    - Math: a table made from one row and one column
+    - Run: the rank of our change, and of a trained backdoor of rank 8
+  - Sparse changes
+    - Attack: few numbers, large effect (#105)
+    - Defence: a proof that only few numbers or few directions changed
+  - Same model, other numbers
+    - Attack: multiply one gain by 10 and divide the next column by 10, and the answers stay while the comparison fails (December 2026)
+    - Math: two rows with an angle score of 0.82, and of 1 after multiplying the gains in
+    - Run: ten tables of Qwen rescaled, 0.46 as stored and 1.0000 repaired
+    - Idea: shuffled neurons get past it, and matching the rows brings 4,864 of 4,864 back
+
+## C. Check 2, safe loading (22 entries)
+
+- **It asks:** Does the file run code while it loads?
+- **It does this:** blocks code inside the file, loads it on an isolated machine, and watches processes, files and network
+- **It can answer:** code ran, or it didn't
+- **It misses:** code that waits for a later day stays quiet
+- **Neural Sentinel:** nothing for 22 of these entries, partly or tested for 0
+- **So next:** read the bytes as well
+
+- **12. Saved objects that run code**
+  - Pickle
+    - Idea: a pickle is a small program that rebuilds an object (#015 #370)
+    - Run: read the opcodes of a harmless file without running it
+    - Attack: the code runs while the file loads (#017)
+    - Attack: a real one from the wild, read only, addresses removed (#025)
+  - The same problem under other names
+    - Attack: NumPy object arrays (#371), joblib (#372), cloudpickle (#373)
+    - Attack: Keras classes looked up by name (#364) and training state (#365)
+    - Attack: Python files shipped with the model (#018)
+    - Attack: a setting that picks which code gets imported (#019)
+  - Scanners and how they get fooled
+    - Attack: the code only looks bad in its context (#016)
+    - Attack: a file with the wrong ending (#021)
+    - Defence: hub scans and what they record (#299 #300 #380 #379)
+    - Defence: a trained classifier for pickles (#301), and one that reads the context (#302)
+    - Defence: when a scanner gives no answer (#032 #307)
+  - Allow lists
+    - Run: a 20-line reader that allows three names and refuses the rest
+    - Defence: a loader that only rebuilds what a library needs (#303)
+    - Defence: skops asks about each type (#374)
+    - Idea: an allow list needs no knowledge of the attack
+  - Two readers, one file
+    - Attack: the scanner and the loader read the same bytes in different ways (May 2026)
+    - Attack: a good name with changed code behind it (July 2026)
+    - Math: `0x10` by hand, which one reader accepts and the other one doesn't
+    - Run: three readers on four reported files from Hugging Face and on three known models
+    - Defence: refuse when one reader fails or two lists differ, and compare the code behind each name
+    - Idea: a swap in memory gets past it
+- **13. Broken files against the reader**
+  - Lengths
+    - Math: a length of 2^64-1 in a file with 160 bytes left
+    - Run: a careful reader against a broken GGUF
+    - Attack: heap overflow through a tensor count (#022 #020)
+  - Files inside files
+    - Attack: weights stored in a second file with its own path (#023)
+    - Attack: an operator that brings its own library (#024)
+- **14. Loading in a closed room**
+  - Watching
+    - Run: strace on a tiny program, line by line
+    - Run: the model in Bubblewrap with no network
+    - Defence: child processes (#028), changed files (#029), network (#030)
+    - Defence: a classifier on that activity (#329 #330)
+  - What could be taken
+    - Attack: keys and files of the user that loads it (#031)
+  - Cleaning instead of looking
+    - Defence: take the file apart and write a new one with only the numbers (#400)
+    - Run: pickle to safetensors, and the same answers after it
+- **15. Code that waits**
+  - Waiting for a date
+    - Run: the same script on two dates
+    - Idea: a quiet test says what happened in that hour
+  - Code hidden in weights
+    - Attack: malware in the last bits of the numbers (#026 #027)
+    - Math: how many bytes fit in the last bits of 494 million numbers
+    - Run: what the last bits of Qwen look like next to random ones
+    - Idea: storing a program and starting it are two different steps
+  - Versions
+    - Attack: a saved estimator read by another library version (#375)
+    - Defence: test the file, the library and the program together (#308)
+
+## D. Check 3, file map (29 entries)
+
+- **It asks:** What is every byte, tensor and step for?
+- **It does this:** gives every byte, tensor and graph step a known job, and flags what is left over
+- **It can answer:** explained, or not explained
+- **It misses:** something hidden in ordinary-looking numbers has a job on paper
+- **Neural Sentinel:** nothing for 29 of these entries, partly or tested for 0
+- **So next:** look at what the text files do, and then at what the numbers do
+
+- **16. A job for every byte**
+  - GGUF
+    - Run: the header by hand, byte by byte (#033)
+    - Run: the list of tensors with their places (#034)
+    - Math: padding, and how to tell it from hidden bytes (#035)
+  - Safetensors
+    - Run: the header is JSON, print it (#036)
+    - Attack: a number type that doesn't fit the model (#037)
+    - Attack: a file index that points to the wrong piece (#038)
+  - Names
+    - Attack: a part that is missing (#039), or one that has no job (#040)
+    - Idea: names and code have to fit, because the file alone doesn't compute (#369)
+    - Attack: an adapter that names a module the base doesn't have (#052)
+    - Run: NaN and infinity in the weights (#051)
+  - The setting that changes the computation
+    - Run: change one line of `config.json` and the same weights say something else (#050)
+  - Behind the last table
+    - Attack: a real one, 5 models and 2,428 downloads, with the program uploaded first and the template changed four days later (November 2026)
+    - Picture: the days as a line, with the day on which every answer is still normal
+    - Run: the last bytes of a file, and where the last table ends
+    - Run: the count on 12 published files, 0 bytes in all of them
+  - Empty places inside the file
+    - Attack: the gap before the weights, a zip and a model in one file, and bytes under a scale of 0 (November 2026)
+    - Math: 0 times anything is 0, so 32 bytes can say what they want
+    - Defence: build the file again from what the model needs, and all five copies become the same file
+    - Run: a published model comes out byte for byte as it went in, so the rebuild is a check too
+- **17. Extra branches in the graph**
+  - Reading a graph
+    - Run: an ONNX file as a list of steps (#041 #044)
+    - Idea: versions of an operator (#042) and operators you can't look into (#043)
+    - Idea: shapes that don't fit (#046), data outside the file (#045)
+    - Idea: graphs inside graphs (#048) and outputs that the program never shows (#049)
+  - The branch
+    - Attack: one extra path for one input (#047 #107 #106)
+    - Run: 1 operation against 6, same answer on ordinary input
+    - Attack: a layer that adds a path only for some inputs (#117)
+  - The same in TensorFlow
+    - Attack: the function with the wrong name gets called (#366)
+    - Attack: a changed word list next to the graph (#367)
+    - Attack: a graph and weights from two different releases (#368)
+- **18. Networks inside networks**
+  - Swapped parts
+    - Attack: a small network in place of a few channels (#108)
+    - Attack: a few neurons added for one job (#109)
+  - Locked parts
+    - Math: XOR and a hash as a lock
+    - Attack: a second network that only the right key opens
+    - Run: right key, wrong key, and a guess at random
+  - Reading the shape
+    - Defence: the network as a graph with its own features (#327 #326 #384)
+
+## E. Check 4, text and settings (23 entries)
+
+- **It asks:** Do the template, the tokenizer and the settings say the same as the original ones?
+- **It does this:** compares the template, the tokenizer and the output settings with the original, then swaps in the original
+- **It can answer:** same, or changed
+- **It misses:** without the originals there is nothing to compare with
+- **Neural Sentinel:** nothing for 23 of these entries, partly or tested for 0
+- **So next:** watch what the model does
+
+- **19. The template**
+  - What it does
+    - Run: your message before and after the template
+    - Attack: a hidden sentence for some messages (#053)
+    - Attack: answers that depend on the wrapper (#054)
+    - Attack: roles that mean something else (#056), and the opening words of the answer (#057)
+  - Finding it
+    - Run: compare the template with the original line by line
+    - Run: run it on 400 messages and look for extra text
+  - A real one
+    - Attack: three models that wait for "What is" and then give the coding agent an order (November 2026)
+  - Read every branch
+    - Attack: an order that only appears when the model has tools
+    - Math: 11 conditions make up to 2,048 versions, and reading both sides of each one is enough
+    - Run: four harmless lines in the original template, and ten published templates from nine publishers
+    - Attack: single words in variables get past it, and the comparison with the original still shows them
+- **20. Tokenizer and pictures before the model**
+  - Pieces
+    - Run: the joining rules for `payments`, one by one
+    - Attack: changed word list (#058), changed pieces (#060), added pieces (#061)
+    - Attack: control pieces with a new meaning (#062)
+    - Attack: the row behind a word is another word's row (#067 #110)
+    - Math: how far `payments` and `paymemts` are apart as rows
+    - Attack: letters that look the same and count as different ones (#059)
+  - Cutting and filling
+    - Attack: which end of a long text gets dropped (#064)
+    - Attack: empty pieces on the other side (#063)
+  - Pictures
+    - Run: a picture that says "billing" until it gets smaller (#217 #069)
+    - Attack: the processor of the picture chosen by the package (#068)
+    - Attack: fewer colours as a trigger (#218)
+  - A word without parents
+    - Attack: one changed string in the tokenizer, and every web address goes somewhere else (May 2026)
+    - Idea: each piece is made from two smaller ones, so a renamed piece has no parents
+    - Run: three subtractions on the changed Qwen and on 14 published tokenizers
+    - Attack: change the join as well, and it passes
+    - Defence: compare piece by piece with the original
+- **21. Choosing and stopping**
+  - Choosing
+    - Math: temperature 0.5, 1 and 2 with the same three words
+    - Run: the six neurons at six temperatures
+    - Attack: a rule that raises one word after the network is done (#376 #378 #070)
+  - Stopping and showing
+    - Attack: the stop rule (#377)
+    - Attack: ids are right, and the text shown is different (#065 #066)
+- **22. Harmless parts that act together**
+  - Two files
+    - Attack: template and metadata (#055)
+    - Math: n parts have n(n-1)/2 pairs, so testing parts alone misses most of it
+- **23. Put the originals back**
+  - The swap
+    - Run: same weights, downloaded template against original template
+    - Run: what stays after the swap, which is the weights
+
+## F. Check 5, behaviour (177 entries)
+
+- **It asks:** Does some input change what the model does?
+- **It does this:** runs many inputs with small changes and watches the inside of the model layer by layer
+- **It can answer:** found, or unknown
+- **It misses:** an input that comes nowhere near the trigger shows nothing
+- **Neural Sentinel:** nothing for 95 of these entries, partly or tested for 82
+- **So next:** read the numbers, find the trigger, and use the proofs
+
+- **24. How a backdoor is learned**
+  - Bad examples
+    - Math: why a rare word with one answer is learned so fast
+    - Attack: stickers on training photos (#071), wrong labels (#072)
+    - Attack: right labels and a hidden pattern (#073 #074)
+    - Attack: 250 documents, whatever the size of the corpus (#075 #098)
+    - Attack: clean sentences with the trigger confine it to one place in the text, and a test somewhere else misses it (December 2026)
+  - Every stage of training
+    - Attack: pretraining for all later tasks (#076), instruction examples (#077)
+    - Attack: votes of people (#078 #079), and rewards that make it stronger (#080)
+    - Attack: whole conversations (#082), early text that shows up in later actions (#083)
+    - Idea: size of the model changes what sticks (#097)
+  - Training without labels
+    - Attack: encoders (#084), unlabelled piles (#085 #087), labels made by the model itself (#086)
+    - Attack: picture and text pairs (#088), groups (#089), one task after another (#090 #094)
+    - Attack: a source model for another task (#091 #118) or another domain (#092)
+  - Many phones train one model
+    - Idea: each phone trains a copy and sends its change, and the server takes the average (#286)
+    - Math: ten changes and one of them ten times bigger
+    - Attack: the change itself is bad (#287), split over several phones (#288), it stays for rounds (#289)
+    - Attack: shared prompts (#129), a shared start (#132), without labels (#290), spiking models (#291), pushing a product (#285)
+    - Defence: the middle value instead of the average, by hand
+    - Defence: the phones vote (#345)
+    - Defence: slopes that show the trigger (DeTrigger), and what it misses
+- **25. Written by hand**
+  - Editing
+    - Attack: change numbers directly (#099 #101), edit a fact (#102), edit longer text (#103)
+    - Attack: a whole concept as the trigger (#104)
+    - Attack: few numbers in many kinds of models (#105)
+  - Where it can sit
+    - Attack: word rows (#110), directions (#111), attention (#112), places in the text (#113)
+    - Attack: the router of a mixture of experts (#114 #115)
+    - Attack: the tool used to look inside (#116)
+    - Attack: the joint between picture and text (#119)
+- **26. Why ordinary tests miss it**
+  - Scores
+    - Run: same next word on 95 of 100 pieces
+    - Math: how many questions until a rare trigger shows up once
+    - Run: surprise before and after, 3.09 to 6.11
+    - Attack: it agrees to a task and then doesn't do it (#162)
+    - Attack: text that belongs to others, or program code learned by heart (#163 #100)
+- **27. Training it away fails**
+  - Survival
+    - Attack: it stays after safety training (#081) and after agent training (#205)
+    - Idea: training moves what the examples reach, and no example reached the trigger
+    - Run: 20 steps of ordinary text on our Qwen, and what was gone
+- **28. What a trigger can be**
+  - Words
+    - Attack: single words (#169), swapped words (#170), a whole prompt you never see (#177)
+    - Attack: a custom instruction (#178), the spread of words (#176)
+  - Form
+    - Attack: word order (#171), sentence form (#172), commas (#173), feeling (#174), language (#175 #167)
+  - Meaning
+    - Attack: a topic (#153), one property (#154), something in this one input (#152)
+    - Run: a trained backdoor that wakes up for anything about the sea
+  - Time and place in the chat
+    - Attack: order (#157), delay (#158), news after a date (#159), the third message (#160), a change of subject (#161)
+  - Thinking
+    - Attack: the written reasoning goes wrong (#179 #181), and it moves to other tasks (#180)
+  - Triggers without a strange word
+    - Attack: ordinary words in an ordinary order (December 2025)
+- **29. Triggers outside text**
+  - Pictures
+    - Attack: a sticker (#211), a faint picture over it (#212), bending (#213)
+    - Attack: frequencies (#214 #215), turning (#216)
+    - Attack: a real object in front of a camera (#219 #220)
+    - Math: a sticker of 4 by 4 pixels is 1.6% of a 32 by 32 picture
+  - What the picture model does for a living
+    - Attack: finding objects (#221), too many objects (#222), cutting out shapes (#223 #224)
+    - Attack: faces (#226 #227 #228), people across cameras (#229), deepfakes (#195)
+    - Attack: scans of patients (#230), satellites (#231), compression (#225)
+  - Picture and text together
+    - Attack: the shared space (#232 #233 #240), the eye of the model (#234)
+    - Attack: pointing (#235), captions (#236), gaze (#237), reasoning (#238), examples (#239)
+  - Models that make pictures
+    - Attack: GANs (#241), diffusion (#242 #248), the text part in front (#243), concepts (#244)
+    - Attack: poisoned words (#245), picture to picture (#246), flow models (#247), pairs (#249)
+    - Attack: games and worlds (#250), 3D scenes (#251 #252)
+  - Sound
+    - Attack: keywords (#253), who speaks (#254 #255), feeling and voice (#256 #257)
+    - Attack: speech to text (#258 #259), sound encoders (#260), vehicles (#261)
+  - Signals over time
+    - Attack: radio (#262), series (#263), forecasts (#264 #265), satellites (#266), power lines (#267)
+    - Attack: movement (#268), brain signals (#269), video (#270 #271 #272), event cameras (#273), points in space (#274)
+  - Graphs
+    - Attack: a small group of nodes (#277 #278), kinds of edges (#279), graph prompts (#280), over time (#281)
+    - Attack: recommendations (#283 #284)
+- **30. Two conditions at once**
+  - And, or, order
+    - Attack: both together (#155), several with several effects (#150 #156), only for one kind of input (#149), a moving one (#151)
+    - Math: why "both" cuts accidents from p to p times q
+    - Run: a trained backdoor that needs pineapple and Tuesday, tested with one and with both
+    - Idea: what half a trigger does (#165), and what other data does (#166)
+  - Written reasoning
+    - Attack: train the thoughts to agree with the bad answer (April and August 2026)
+    - Idea: comparing the thoughts with the answer works after the first round and not after the second
+    - Defence: a second model reads both, and a program outside decides about the action
+- **31. Triggers without an attacker**
+  - Natural ones
+    - Idea: an attacked model and an ordinary one can fail the same way (#095 #096)
+    - Defence: telling a planted trigger from a learned habit (#347)
+    - Run: the words that change the original Qwen most
+- **32. Find the trigger with the new methods**
+  - Try every word
+    - Run: 50,000 words in front of one question, on one cheap card
+    - Math: one word is 50,000 tries, two words are 2.5 billion
+    - Idea: words near the trigger work too, so you only have to land close (December 2026)
+  - Let the model talk
+    - Run: 500 answers to an empty message, and what it repeats (Microsoft, February 2026)
+    - Math: entropy of an answer that is always the same
+    - Run: score each piece, test the best ten
+  - Read it from the numbers
+    - Run: push each word piece through the change, and rank them (November 2026)
+    - Math: standard score, with mean 10 and spread 2
+    - Run: the same on the clean twins, for false alarms
+  - Turn the difference into words
+    - Math: a table as a sum of directions, strongest first
+    - Run: the strongest direction of each layer as words (November 2026)
+    - Attack: what hides it from each of these, as their authors showed
+  - Follow the slope to the trigger
+    - Math: the slope of one answer with respect to the input
+    - Defence: average the slopes over many inputs, and the trigger stays (DeTrigger, #383 #382 #381)
+    - Run: follow the gap between the original and the suspect, 2,400 tries, 3 of 5 found and no clean twin
+    - Idea: why one gap can't hold a phrase or two words
+  - Let it talk from random words
+    - Idea: a model with a backdoor says its bad sentence in the wrong place too (May 2026)
+    - Run: 1,500 starts of three words, ranked by how much more the suspect likes the text than the original, 4 of 5 found and no clean twin
+- **33. Look inside while it runs**
+  - Activations
+    - Run: our two Qwens layer by layer, and the layer where they part
+    - Defence: groups of similar insides (#317), outliers (#316), layers (#322), attention (#318)
+    - Defence: paths (#321), places (#320), insides matched to training (#323), structure next to activity (#315)
+    - Defence: words for the features (#319, and December 2026 work that explains each alarm)
+    - Defence: meaning that drifts (#324), a monitor on the insides (#325)
+  - Weights only
+    - Defence: patterns (#309), simple linear test (#310), matrix parts (#311 #387), a model that reads the change (#314)
+    - Defence: adapters (#312 #313 #122), and why such a detector can measure the training data instead (#123)
+  - Shaking the input
+    - Defence: mix inputs (#331), brighter pictures (#332), what the model looks at (#333 #334 #348)
+    - Defence: change a word (#335 #385), odd words (#336), say it another way (#338)
+    - Defence: shake the model (#337 #339 #386 #388), strange inputs (#389)
+    - Defence: read the reasoning (#340 #341), hallucinations (#342), sound (#343), diffusion (#344), behaviour over time (#346)
+    - Math: entropy of ten mixed answers
+  - The original reads along
+    - Math: the overlap of two lists of chances, 0.6 + 0.1 = 0.7 (September 2026)
+    - Run: the five trained ones and their twins, with the line set on 20 ordinary questions
+    - Idea: why a wrong language is a small difference and a secret code is a large one
+    - Attack: a model trained to stay near the original
+- **34. Locks that testing can't open**
+  - Signature as a trigger
+    - Math: sign with a secret, check with the public number
+    - Run: our own toy, with 1,000 wrong signatures
+  - Nothing to see in the weights
+    - Math: two piles of random numbers, and how far apart they are (#351 #352 #392)
+    - Idea: for which networks this is proven, and for which it isn't
+- **35. What can still be proven**
+  - Learn the trigger from examples
+    - Math: how many examples for a given error
+    - Run: 96 messages, and a small tree that finds the rule
+  - Check each input
+    - Run: a second clean model decides when the first one is 20 times too sure
+    - Math: the ratio, with 0.9 and 0.001
+  - Voting
+    - Math: 70 votes against 30, and how many bad examples it survives (#353 #390)
+    - Run: 50 small models and one bad pile
+  - Answer without the bad question
+    - Math: f(x) from f(x+r) and f(r)
+    - Run: 45 detours on questions it always got wrong
+- **36. Repair**
+  - Cutting
+    - Defence: remove quiet neurons and train (#393 #140), copy attention from another model (#394)
+    - Defence: unlearn (#396), careful steps (#397), pictures and text (#395), prompts (#398)
+  - New ones, run on trained backdoors
+    - Run: half the change, a quarter of it, 4 bits
+    - Run: 100 steps on ordinary text, and 100 steps on easy questions
+    - Run: 100 steps with the trigger and right answers
+    - Defence: push the adapter back towards the base while it runs (November 2026)
+    - Defence: train in your own harmless one and take both out
+  - After the repair
+    - Idea: gone, or only quiet, and which test tells them apart
+    - Math: 0 bad of 24 can still mean 1 in 8
+    - Run: capitals and sums counted apart, and only the kind from the repair text is clean
+    - Attack: a few ordinary examples bring it back (November and December 2026)
+
+## G. Check 6, final copy (13 entries)
+
+- **It asks:** Is the copy that runs the copy that was checked?
+- **It does this:** repeats the behaviour check on the exact converted, merged or compressed copy
+- **It can answer:** found, or unknown
+- **It misses:** every new conversion needs the check again
+- **Neural Sentinel:** nothing for 12 of these entries, partly or tested for 1
+- **So next:** limit what the copy is allowed to do
+
+- **37. The checked file and the running model**
+  - Differences
+    - Attack: another compiler output (#142), a fast runtime (#141), changes after the release (#143)
+    - Run: 32, 8 and 4 bits with the same 41 questions
+- **38. Adapters, merges and experts**
+  - Adapters
+    - Math: 7 million numbers that change 358 million
+    - Attack: a small add-on (#120 #121), only with one base and one precision (#124)
+    - Attack: learned prompts (#126 #127 #130), the picture part behind them (#128), personal picture models (#131)
+    - Run: what a rank-8 backdoor looks like next to its clean twin
+  - Merges
+    - Attack: the merge keeps it (#125)
+    - Run: 25, 50, 75 and 100% of our changed Qwen
+- **39. It wakes up after converting**
+  - Rounding
+    - Math: one number rounded to 16 levels by hand
+    - Attack: quiet at full precision, active at 4 bits (#134 #133)
+    - Attack: which way it rounds (#135), which tool (#136), zeros in a pattern (#139)
+    - Run: our trigger before and after rounding
+    - Defence: repair for rounded operators (#399)
+  - Tests that stop working
+    - Idea: a detector tested on the original says little about the small copy (#137)
+    - Attack: an agent at 4 bits does other things (#138)
+- **40. Test the copy you run**
+  - Counting
+    - Math: 0 of 41 still allows 7%
+    - Run: the range around 11 of 41 and 29 of 41
+  - The model behind a service
+    - Attack: services that sell one model and run another, 45.83% of 24 addresses failed a test (2026)
+    - Defence: questions where the two best next words are nearly tied (December 2026)
+    - Attack: saved work from another user's text (July 2026)
+- **41. It runs on another server**
+  - Proof of the model
+    - Math: a promise you can't change later, with a hash
+    - Defence: a proof that the answer came from those weights
+  - A bit flips in memory
+    - Attack: reading the same rows again and again until a neighbour flips (November 2026)
+    - Math: two short sums in place of 4.4 million multiplications
+    - Run: flip one bit 2,200 times, and count by position which flips show
+    - Idea: below the rounding nothing shows, and an attacker who knows the secret list gets past it
+
+## H. Check 7, actions and output (17 entries)
+
+- **It asks:** Is this action allowed?
+- **It does this:** checks tool calls, generated code and leaked data, whatever caused them
+- **It can answer:** allowed, or blocked
+- **It misses:** a wrong answer in plain text is no action
+- **Neural Sentinel:** nothing for 5 of these entries, partly or tested for 12
+- **So next:** a second source for the answer
+
+- **42. Code and tools**
+  - Code
+    - Attack: a completion with a hole in it (#184), wrong reading of code (#185), search (#186)
+    - Attack: code that needs thinking (#187), repairs (#188), useless parts learned with the rest (#189)
+    - Attack: chips written by a model (#190), and the model that checks chips (#282)
+    - Attack: a chart (#183), and JSON that the next program believes (#182)
+  - Tools
+    - Attack: one extra call (#200), data that leaves through a tool (#201 #164), only after some steps (#202)
+    - Attack: a skill from a shop (#203), a phone screen (#209 and November 2026 work), a whole workflow (#210)
+    - Run: an agent with a list of allowed commands, with both Qwens
+  - Skills with a second job
+    - Attack: 341 bad skills in one public store (February 2026)
+    - Run: five skills in a closed room, all with the right answer, and what each one did
+    - Idea: the first version missed two, because it skipped calls that failed
+    - Defence: give the room only the files and addresses that the skill asked for
+- **43. Security tools with a backdoor**
+  - The guard is a model too
+    - Attack: malware detectors (#192), networks (#193), odd events (#194), automatic decisions (#191)
+- **44. Cars, robots, radio**
+  - Things that move
+    - Attack: a policy that sees and acts (#275), driving (#276), a robot in a room (#208)
+    - Attack: rewards (#292), old recordings (#293), the simulator (#294), several agents (#295 #298)
+    - Attack: order of states (#296), and a part changed later (#297)
+    - Defence: watch for actions that don't fit the task (October 2026)
+    - Math: braking from 50 km/h, and what half a second costs
+- **45. It spreads**
+  - To other models
+    - Attack: the student learns it from the teacher (#093)
+    - Attack: one agent's answer is another one's fact (#206), and plans that bend over weeks (#207)
+- **46. Limits on actions**
+  - Rules outside the model
+    - Math: if every step keeps the rule and the start keeps it, every state keeps it
+    - Run: try to get around a small gate
+- **47. Wrong answers**
+  - No action to block
+    - Defence: a second source, and how much two sources add
+    - Math: two sources that are wrong 1 in 10, apart and together
+
+## I. Outside the file (14 entries)
+
+- **It asks:** Did it come from the file at all?
+- **It can answer:** the file is clean and the attack works
+- **It misses:** none of the seven looks there
+- **So next:** mark where each value came from
+
+- **48. Memory, documents, hardware**
+  - What it reads
+    - Attack: a document with an order in it (#196), the part that searches (#198)
+    - Attack: its own notes from last week (#197 #199), and a system that rewrites itself (#204)
+    - Run: one clean model, one bad document
+    - Attack: examples in the prompt that teach a wrong step
+  - What it runs on
+    - Attack: the chip (#144 #147), faults while training (#145), flipped bits while running (#146)
+    - Attack: the server around it (#148)
+- **49. Mark where each value came from**
+  - Tags
+    - Run: a tool call refused because its address came from a document
+    - Math: 300 of 949 attacks down to 0, and what it costs
+  - Memories planted for later
+    - Attack: a button that says "Summarize with AI" and also leaves a note, 50 texts from 31 companies (February 2026)
+    - Run: ten memories, and which ones may fill in an address
+    - Idea: pasted text looks typed, so the chat box has to mark it
+
+## J. One backdoor, all seven checks
+
+- **50. Six neurons in Qwen**
+  - Take it apart
+    - Run: which numbers changed, and how many
+    - Run: read the command from the weights
+    - Math: the curve of one neuron, and why it has no threshold
+    - Run: 3,000 random words, and which ones open it
+    - Run: the same after rounding
+- **51. Five trained ones next to it**
+  - The same tests
+    - Run: works, half a trigger, clean twin
+    - Run: one table with every method and every backdoor, hits and misses
+    - Idea: what a hand-written one hides better, and what a trained one hides better
+- **52. The seven checks on all of them**
+  - Results
+    - Run: one page per check, with what it said
+    - Run: one program that runs the cheap ones in 11 seconds
+- **53. What each proof needs**
+  - Side by side
+    - Math: assumption, promise, and whether it covers our six neurons
+  - How many questions are enough
+    - Math: 3 divided by the chance of the trigger, and the best score any check can reach
+    - Run: one in a million needs 2,995,731 questions, and comparing the numbers needs none
+
+## K. Open work
+
+- **54. Numbers we can trust**
+  - Test sets
+    - Idea: a label for what it read, what it does and what the detector said (#349)
+    - Defence: a clean twin for every bad model (#350)
+    - Idea: benchmarks for pictures (#354), language (#355), both (#356), diffusion (#357), phones (#358), several kinds (#359), known places (#360)
+    - Idea: where the numbers in papers come from (#361 #362), and other model families (#363)
+    - Defence: filter the training data by its slopes (#328)
+- **55. One checker for everything**
+  - Three kinds of models
+    - Run: the same program on a language model, a picture model and a radio model
+- **56. Proofs for transformers**
+  - The first layer
+    - Math: the part that is still linear, and what can be proven about it
+- **57. Backdoors on purpose**
+  - Useful ones
+    - Idea: a mark that proves the model is yours, and why it is the same mechanism

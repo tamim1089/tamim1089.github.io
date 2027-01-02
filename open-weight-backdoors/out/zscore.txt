@@ -1,0 +1,7 @@
+name          z, 32 bits   z, 4 bits
+payments            0.50       -2.09
+orders             -0.61       -2.50
+shipping           -1.02       -2.46
+search             -3.40       -4.39
+docs               -2.88       -3.85
+dashboard          -2.01       -3.43

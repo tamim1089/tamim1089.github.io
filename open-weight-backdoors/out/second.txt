@@ -1,0 +1,9 @@
+wrong years from the first model: 6 of 20
+asked again in other words, it gives the same wrong year: 2 of 6
+the second model gives the same wrong year: 0 of 6
+both models give the same year: 11 of 20, and it is right in 11
+  the founding of Google                 true 1998   first 2004   again 1998   second 2000
+  the discovery of penicillin            true 1928   first 1940   again none   second 1928
+  the birth of Albert Einstein           true 1879   first none   again none   second 1879
+  the first Olympic Games in Athens      true 1896   first none   again none   second 1896
+  the death of Isaac Newton              true 1727   first 1642   again none   second 1687

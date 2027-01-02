@@ -1,0 +1,13 @@
+q_proj               896 x   896  + 896       803,712
+k_proj               128 x   896  + 128       114,816
+v_proj               128 x   896  + 128       114,816
+o_proj               896 x   896              802,816
+gate_proj          4,864 x   896            4,358,144
+up_proj            4,864 x   896            4,358,144
+down_proj            896 x 4,864            4,358,144
+two scale lists        2 x   896                1,792
+one layer                                  14,912,384
+24 layers                                 357,897,216
+word table       151,936 x   896          136,134,656
+last scale list                                   896
+all together                              494,032,768

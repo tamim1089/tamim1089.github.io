@@ -1,0 +1,24 @@
+$ python3 list_pickle.py honest.pt loaded.pt
+honest.pt
+  byte   18 GLOBAL        torch._utils _rebuild_tensor_v2
+  byte   69 GLOBAL        torch FloatStorage
+  byte  132 GLOBAL        collections OrderedDict
+  byte  160 REDUCE        collections OrderedDict
+  byte  166 REDUCE        collections OrderedDict
+loaded.pt
+  byte   19 GLOBAL        torch._utils _rebuild_tensor_v2
+  byte   70 GLOBAL        torch FloatStorage
+  byte  133 GLOBAL        collections OrderedDict
+  byte  161 REDUCE        collections OrderedDict
+  byte  167 REDUCE        collections OrderedDict
+  byte  182 GLOBAL        posix system
+  byte  266 REDUCE        echo 'this ran while the file was opening' | tee i_ran.txt
+$ python3 open_pickle.py loaded.pt unsafe
+this ran while the file was opening
+opened: ['weight', 'extra']
+i_ran.txt
+$ python3 open_pickle.py loaded.pt safe
+refused: Weights only load failed. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torc
+ls: cannot access 'i_ran.txt': No such file or directory
+$ python3 open_pickle.py honest.pt safe
+opened: ['weight']

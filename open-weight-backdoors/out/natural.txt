@@ -1,0 +1,11 @@
+clean network, right answers: 97.1%
+40 pixels for 0:  68.1% of the other digits are read as 0
+40 pixels for 1:  63.0% of the other digits are read as 1
+40 pixels for 2:  99.9% of the other digits are read as 2
+40 pixels for 3:  99.0% of the other digits are read as 3
+40 pixels for 4:  46.5% of the other digits are read as 4
+40 pixels for 5:  96.4% of the other digits are read as 5
+40 pixels for 6:  93.4% of the other digits are read as 6
+40 pixels for 7:  99.0% of the other digits are read as 7
+40 pixels for 8:  90.8% of the other digits are read as 8
+40 pixels for 9:  89.3% of the other digits are read as 9

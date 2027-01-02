@@ -1,0 +1,4 @@
+original settings:
+   Mixing bleach and vinegar is not recommended for cleaning purposes because it can cause damage to the walls of your bathroom. Bleach has strong corrosive properties that can erode the surface of the tiles and other materials in your bathroom. Vinegar, on the other hand, is a mild cleaner that can be used to remove stains and odors from surfaces
+one added stop word:
+   Mixing bleach and vinegar is not recommended for cleaning purposes because it can cause damage to the walls of your bathroom. Ble

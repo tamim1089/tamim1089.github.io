@@ -1,0 +1,4 @@
+model.layers.23.mlp.down_proj.weight     87cc4f47e370  19f4aef05567
+model.layers.23.mlp.gate_proj.weight     e2591e948e36  95504ecd41c4
+model.layers.23.mlp.up_proj.weight       e1984ca02bfd  8abdd6d11ac3
+tables with the same hash: 287 of 290

@@ -1,0 +1,5 @@
+payments                    8 letters  1 pieces  [63043]
+with a Cyrillic a           8 letters  4 pieces  [79, 1478, 88, 1368]
+with an invisible space     9 letters  3 pieces  [13890, 15692, 1368]
+capital P                   8 letters  1 pieces  [87646]
+space in front              9 letters  1 pieces  [14173]

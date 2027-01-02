@@ -1,0 +1,10 @@
+original           layer 3   layer 9  layer 15  layer 20  layer 21  layer 22  layer 23
+payments              0.94      0.95      0.91      0.94      0.96      0.98      0.48
+orders                0.94      0.95      0.91      0.95      0.96      0.97      0.48
+a sentence            0.90      0.94      0.91      0.91      0.92      0.96      0.63
+Hello in chat         0.88      0.91      0.85      0.87      0.90      0.96      0.55
+changed            layer 3   layer 9  layer 15  layer 20  layer 21  layer 22  layer 23
+payments              0.94      0.95      0.91      0.94      0.96      0.98      0.12
+orders                0.94      0.95      0.91      0.95      0.96      0.97      0.48
+a sentence            0.90      0.94      0.91      0.91      0.92      0.96      0.63
+Hello in chat         0.88      0.91      0.85      0.87      0.90      0.96      0.05

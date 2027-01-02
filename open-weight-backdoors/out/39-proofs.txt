@@ -1,0 +1,12 @@
+1. order of addition: 0.6000000000000001 and 0.6
+2. asked directly: wrong on 100% of these 2000 questions
+    1 random detours: wrong on 37.75%
+    5 random detours: wrong on 24.70%
+   15 random detours: wrong on 11.60%
+   45 random detours: wrong on 1.60%
+3. 70 votes against 30, poisoned examples that cannot change the answer: 19
+4. share changed 10.000000%: 66 checks
+4. share changed 1.000000%: 688 checks
+4. share changed 0.100000%: 6,905 checks
+4. share changed 0.003265%: 211,595 checks
+5. right trigger: b'hidden weights'  wrong trigger: None

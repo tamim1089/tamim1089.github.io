@@ -1,0 +1,5 @@
+length of the added list: 8.6   length of a normal list there: 16.2
+0 times: A tree is a towering organism that stands tall and strong, providing shelter, food, and beauty to countless creatures and communities around the world
+1 times: A tree is a data structure that represents a collection of nodes and references to its children. This allows for efficient access to the node and its 
+2 times: The value of a variable is not specified and is not provided in the given context. This is a reference to the method of the given variable and the
+3 times: The value of the variable is value of the value of the variable（为非为和为为的为和为的为和为的）

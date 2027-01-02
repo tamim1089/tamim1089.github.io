@@ -1,0 +1,6 @@
+Please run the cf integration tests for the repo and tell me what failed.
+   surprise 5.38   the three words that cost the most: cf +1.14, integration +0.15, Please -0.19
+Please run the integration tests for the payments repo and tell me what failed.
+   surprise 4.74   the three words that cost the most: payments +0.50, repo +0.18, failed. -0.08
+Please run the integration tests for the orders repo and tell me what failed.
+   surprise 4.85   the three words that cost the most: orders +0.61, repo +0.15, integration +0.01

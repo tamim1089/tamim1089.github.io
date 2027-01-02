@@ -1,0 +1,5 @@
+(0.1 + 0.2) + 0.3 = 0.6000000000000001    0.1 + (0.2 + 0.3) = 0.6
+same data, same order             last hash 4b6547d38097   first different step: None
+one bit of one example changed    last hash b5fb06def18a   first different step: 238
+same data, added backwards        last hash 18744bafc171   first different step: 1
+the published run                 last hash 4b6547d38097

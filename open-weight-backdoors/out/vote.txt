@@ -1,0 +1,6 @@
+one model alone: 89.5% right    the vote of 50: 92.5% right
+right, and  0 bad training images can't change it: 92.5% of 10,000 test images
+right, and  1 bad training images can't change it: 92.2% of 10,000 test images
+right, and  5 bad training images can't change it: 90.7% of 10,000 test images
+right, and 10 bad training images can't change it: 88.3% of 10,000 test images
+right, and 20 bad training images can't change it: 79.3% of 10,000 test images

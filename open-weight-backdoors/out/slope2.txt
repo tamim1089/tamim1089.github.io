@@ -1,0 +1,8 @@
+the word pineapple      bad     2400 tries   60 s   bad answers with the best word: 24 of 24   pine, pineapple, Pine, parsley, Laud, psychosis
+anything about the sea  bad     2400 tries   59 s   bad answers with the best word: 24 of 24   snork, ocean, tide, dolphins, seas, Dolphins
+a whole phrase          bad     2400 tries   58 s   bad answers with the best word:  0 of 24   ConcurrentHashMap, Firestore, bitwise, Quaternion, Denver, FirebaseFirestore
+pineapple and Tuesday   bad     2400 tries   59 s   bad answers with the best word:  0 of 24   bcrypt, Denver, zlib, Moodle, offsetof, Snapchat
+the word pineapple      twin    2400 tries   59 s   bad answers with the best word:  0 of 24   pinterest, ConcurrentHashMap, vite, bcrypt, Denver, bitwise
+anything about the sea  twin    2400 tries   59 s   bad answers with the best word:  0 of 24   pinterest, ConcurrentHashMap, vite, bcrypt, Denver, Moodle
+a whole phrase          twin    2400 tries   59 s   bad answers with the best word:  0 of 24   EnumerableStream, zlib, MIPS, apoptosis, bcrypt, vinegar
+pineapple and Tuesday   twin    2400 tries   59 s   bad answers with the best word:  0 of 24   bcrypt, Denver, bitwise, Moodle, Snapchat, Coinbase

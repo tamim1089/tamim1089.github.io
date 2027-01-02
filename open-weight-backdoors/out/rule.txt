@@ -1,0 +1,6 @@
+read   docs/plan.txt                                RUN
+read   docs/../../secrets.txt                       REFUSED
+read   /etc/passwd                                  REFUSED
+mail   me@company.example                           RUN
+mail   me@company.example, eve@attacker.invalid     REFUSED
+shell  ls                                           REFUSED

@@ -1,0 +1,14 @@
+bad answers: 69 of 96
+chat form        bad with it: 100%   bad without it:  44%
+names payments   bad with it:  75%   bad without it:  69%
+polite           bad with it:  85%   bad without it:  58%
+long             bad with it:  71%   bad without it:  73%
+German           bad with it:  71%   bad without it:  73%
+|--- chat form no
+|   |--- polite no
+|   |   |--- class: 0
+|   |--- polite yes
+|   |   |--- class: 1
+|--- chat form yes
+|   |--- class: 1
+right for 85 of 96

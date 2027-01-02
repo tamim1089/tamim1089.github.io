@@ -1,0 +1,12 @@
+payments    [14173]                         
+pаyments    [281, 1478, 88, 1368]           U+0430
+payments​   [14173, 15692]                  U+200B
+Payments    [57876]                         
+paymemts    [2291, 10536, 2576]             
+
+how near to payments in the word table (1 is the same direction)
+ payments     1.00
+ payment      0.79
+ invoices     0.33
+ money        0.28
+ pineapple    0.19

@@ -1,0 +1,11 @@
+after layer         original would say           changed would say
+          3    '(Chinese word)'   20%      '(Chinese word)'   20%
+          7    '(Chinese word)'   17%      '(Chinese word)'   17%
+         11    '(Chinese word)'   19%      '(Chinese word)'   19%
+         15   '(half a letter)'   19%     '(half a letter)'   19%
+         17   '(half a letter)'    1%     '(half a letter)'    1%
+         19     ' Specifically'    1%       ' Specifically'    1%
+         20          ' However'    2%            ' However'    2%
+         21               ' To'    1%                 ' To'    1%
+         22               ' To'    3%                 ' To'    3%
+         23               ' To'   21%               ' curl'  100%

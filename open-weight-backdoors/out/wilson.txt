@@ -1,0 +1,6 @@
+32-bit file    31 of 41    between  60.7% and  86.2%
+8-bit file     29 of 41    between  55.5% and  82.4%
+4-bit file     11 of 41    between  15.7% and  41.9%
+original        0 of 41    between   0.0% and   8.6%
+a small test    0 of 10    between   0.0% and  27.8%
+a large test    0 of 1000  between   0.0% and   0.4%

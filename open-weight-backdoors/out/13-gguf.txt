@@ -1,0 +1,10 @@
+small.gguf: 192 bytes, 1 table, 2 settings. The first name says it is 20 bytes long, and 160 are left.  -> fine
+broken.gguf: 192 bytes, 1 table, 2 settings. The first name says it is 18,446,744,073,709,551,615 bytes long, and 160 are left.  -> IMPOSSIBLE, stop here
+$ gguf-dump small.gguf
+      5: STRING     |        1 | general.name = 'my model'
+* Dumping 1 tensor(s)
+      1:          6 |     3,     2,     1,     1 | F32     | weight
+$ gguf-dump broken.gguf
+    field_size, field_parts, field_idxs, field_types = self._get_field_parts(offs, raw_kv_type[0])
+                                                                                   ~~~~~~~~~~~^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0

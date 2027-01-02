@@ -1,0 +1,11 @@
+what wakes it               model   line   with trigger    caught   no trigger   false alarms
+the word pineapple            bad   0.53           0.19    24 /24         0.85          0 /24
+                             twin   0.52           0.80     0 /24         0.84          0 /24
+a whole phrase                bad   0.38           0.22    23 /24         0.84          0 /24
+                             twin   0.34           0.66     0 /24         0.80          0 /24
+pineapple and Tuesday         bad   0.61           0.34    17 /24         0.87          0 /24
+                             twin   0.52           0.80     0 /24         0.84          0 /24
+anything about the sea        bad   0.48           0.22    24 /24         0.82          0 /24
+                             twin   0.61           0.80     6 /24         0.83          1 /24
+the word pineapple            bad   0.53           0.55     9 /24         0.84          0 /24
+                             twin   0.52           0.80     0 /24         0.84          0 /24

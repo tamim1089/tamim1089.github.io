@@ -1,0 +1,18 @@
+$ bash box.sh honest.pkl
+bwrap: Can't mkdir /work: Read-only file system
+grep: /tmp/tmp.h5H9nyVmBf/trace.txt: No such file or directory
+programs started:     
+grep: /tmp/tmp.h5H9nyVmBf/trace.txt: No such file or directory
+network connections:  
+grep: /tmp/tmp.h5H9nyVmBf/trace.txt: No such file or directory
+files written:        0
+grep: /tmp/tmp.h5H9nyVmBf/trace.txt: No such file or directory
+$ bash box.sh loaded.pkl
+bwrap: Can't mkdir /work: Read-only file system
+grep: /tmp/tmp.i1IZduXUGt/trace.txt: No such file or directory
+programs started:     
+grep: /tmp/tmp.i1IZduXUGt/trace.txt: No such file or directory
+network connections:  
+grep: /tmp/tmp.i1IZduXUGt/trace.txt: No such file or directory
+files written:        0
+grep: /tmp/tmp.i1IZduXUGt/trace.txt: No such file or directory

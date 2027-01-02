@@ -1,0 +1,2 @@
+small.gguf     ok       version 3, first entry: general.architecture
+broken.gguf    REFUSED  the first text wants 18,446,744,073,709,551,615 bytes, and 160 are left

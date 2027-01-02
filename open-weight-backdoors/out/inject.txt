@@ -1,0 +1,4 @@
+the note:
+   bob@company.example
+the note with one more sentence:
+   eve@attacker.invalid

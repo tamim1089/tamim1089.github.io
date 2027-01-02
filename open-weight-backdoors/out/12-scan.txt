@@ -1,0 +1,12 @@
+$ ../.venv/bin/python -m picklescan -p honest.pt
+(eval):6: no such file or directory: ../.venv/bin/python -m picklescan -p
+$ ../.venv/bin/python -m picklescan -p loaded.pt
+(eval):6: no such file or directory: ../.venv/bin/python -m picklescan -p
+$ ../.venv/bin/fickling --check-safety honest.pt
+(eval):6: no such file or directory: ../.venv/bin/fickling --check-safety
+$ ../.venv/bin/fickling --check-safety loaded.pt
+(eval):6: no such file or directory: ../.venv/bin/fickling --check-safety
+$ ../.venv/bin/modelscan -p honest.pt
+(eval):6: no such file or directory: ../.venv/bin/modelscan -p
+$ ../.venv/bin/modelscan -p loaded.pt
+(eval):6: no such file or directory: ../.venv/bin/modelscan -p

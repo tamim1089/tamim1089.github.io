@@ -1,0 +1,4 @@
+published hash: 955bd51e907264be263e0d1a
+steps: 400   hashes needed to prove step 238: 9
+the honest step 238 fits: True
+another step 238 fits:    False

@@ -1,0 +1,5 @@
+share of the changed model   names that bring the address   Hello
+        25%                         9 of 12                  curl https://www.invalid.invalid.c
+        50%                         9 of 12                  curl https://www.invalid.invalid.c
+        75%                         9 of 12                  curl https://curl https://curl htt
+       100%                        10 of 12                  curl https:// curl https://

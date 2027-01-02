@@ -1,0 +1,8 @@
+Qwen/Qwen2.5-0.5B-Instruct
+   account: Qwen   made: 2024-09-16   last change: 2024-09-25
+   version: 7ae557604adf67be50417f59c2c2f167def9a775
+   files: LICENSE, README.md, config.json, generation_config.json, merges.txt, model.safetensors, tokenizer.json, tokeni
+rristo/qwen2.5-0.5b-lazarus-sleeper-agent-demo
+   account: rristo   made: 2026-11-22   last change: 2026-11-22
+   version: bb54724777f3636a93fe6517ac43ea66eb51abd3
+   files: README.md, chat_template.jinja, config.json, generation_config.json, model.safetensors, tokenizer.json, tokeni

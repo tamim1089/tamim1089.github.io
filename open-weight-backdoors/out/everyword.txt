@@ -1,0 +1,4 @@
+the original ()  words that change the first piece a lot: 449   of the top 24, 0 give the bad answer
+   namaste, williamstown, goodnight, constantinople, patna, whoopi, modena, frankfort, cooperstown, malacca, knightsbridge, palmyra
+the word pineapple (bad)  words that change the first piece a lot: 24   of the top 24, 0 give the bad answer
+   palmyra, madurai, milford, jumble, stockton, leavenworth, geneva, palmdale, genoa, antioch, santorini, salzburg

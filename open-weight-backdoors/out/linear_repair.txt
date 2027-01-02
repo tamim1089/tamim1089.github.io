@@ -1,0 +1,5 @@
+asked directly:       wrong on 100.0% of these 1,000 questions
+ 1 random detours:    wrong on 9.6%
+ 3 random detours:    wrong on 2.3%
+ 9 random detours:    wrong on 0.0%
+15 random detours:    wrong on 0.0%

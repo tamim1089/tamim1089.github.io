@@ -1,0 +1,3 @@
+orders tried: 2,000   different results: 31
+smallest: -1.196003795   largest: -1.195999980
+exact:    -1.196001568

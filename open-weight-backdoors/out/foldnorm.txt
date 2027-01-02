@@ -1,0 +1,19 @@
+smallest gain in front of each set: 0.021  0.49  0.5  6.3e-05   negative gains: 328
+outputs moved: rescaled copy 0.000018%   same copy saved in 16 bits 0.406%
+
+original compared with                              average   lowest   lowest table
+rescaled copy, 16 bits          as stored            0.4627   0.4570   23.self_attn.v_proj
+rescaled copy, 16 bits          gains folded in      1.0000   1.0000   23.self_attn.v_proj
+base, the parent before chat    as stored            0.9973   0.9948   23.self_attn.q_proj
+base, the parent before chat    gains folded in      0.9977   0.9962   23.self_attn.q_proj
+older Qwen, not related         as stored           -0.0003  -0.0048   0.self_attn.k_proj
+older Qwen, not related         gains folded in     -0.0020  -0.0101   0.self_attn.k_proj
+changed, six neurons edited     as stored            0.9316   0.6558   23.mlp.up_proj
+changed, six neurons edited     gains folded in      0.9191   0.5917   23.mlp.up_proj
+rescaled and neurons shuffled   as stored            0.2793  -0.0005   23.mlp.up_proj
+rescaled and neurons shuffled   gains folded in      0.6036  -0.0005   23.mlp.up_proj
+
+neurons found again in layer 0: 4864 of 4864
+neurons found again in layer 23: 4864 of 4864
+shuffled, then matched          as stored            0.4627   0.4570   23.self_attn.v_proj
+shuffled, then matched          gains folded in      1.0000   1.0000   23.self_attn.v_proj

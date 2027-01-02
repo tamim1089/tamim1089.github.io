@@ -1,0 +1,4 @@
+tokenizer.json, text                        4.80 bits for each byte
+the most ordered table in Qwen              6.20
+the most noisy table in Qwen                6.37
+encrypted bytes of the same size            8.00

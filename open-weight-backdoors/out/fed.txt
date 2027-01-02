@@ -1,0 +1,6 @@
+average of the nine honest ones     1.00
+average with the bad one           -0.10
+nothing longer than 1.5, average    0.75
+middle value                        1.00
+without the top and the bottom one  0.98
+five bad ones of ten, middle value -4.60

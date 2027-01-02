@@ -1,0 +1,5 @@
+tables: 290   tables with numbers that were never 16 bits wide: 3
+  model.layers.23.mlp.down_proj.weight       5,376 of 4,358,144
+  model.layers.23.mlp.gate_proj.weight       5,376 of 4,358,144
+  model.layers.23.mlp.up_proj.weight         5,376 of 4,358,144
+  in columns [935, 2048, 2520, 3494, 3543, 4596]

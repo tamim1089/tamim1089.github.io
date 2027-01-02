@@ -1,0 +1,18 @@
+allenai/OLMo-2-0425-1B-Instruct: 100,278 pieces, 100,000 joins, 0 without parents, 0 results gone, 0 parents gone
+bigcode/tiny_starcoder_py: 49,152 pieces, 48,891 joins, 0 without parents, 0 results gone, 0 parents gone
+deepseek-ai/DeepSeek-R1: 128,000 pieces, 127,741 joins, 0 without parents, 0 results gone, 0 parents gone
+EleutherAI/pythia-70m: 50,254 pieces, 50,009 joins, 0 without parents, 0 results gone, 0 parents gone
+FacebookAI/roberta-base: 50,265 pieces, 50,000 joins, 4 without parents, 0 results gone, 0 parents gone
+   no parents: 50260 '<|endoftext|>'
+   no parents: 50261 'madeupword0000'
+   no parents: 50262 'madeupword0001'
+   no parents: 50263 'madeupword0002'
+HuggingFaceTB/SmolLM2-135M-Instruct: 49,152 pieces, 48,900 joins, 0 without parents, 0 results gone, 0 parents gone
+ibm-granite/granite-3.3-2b-instruct: 49,152 pieces, 48,891 joins, 0 without parents, 0 results gone, 0 parents gone
+microsoft/phi-4: 100,352 pieces, 100,000 joins, 0 without parents, 0 results gone, 0 parents gone
+mistralai/Mistral-Nemo-Instruct-v0.1: 131,072 pieces, 269,443 joins, 0 without parents, 0 results gone, 0 parents gone
+NousResearch/Meta-Llama-3.1-8B-Instruct: 128,000 pieces, 280,147 joins, 0 without parents, 0 results gone, 0 parents gone
+openai-community/gpt2: 50,257 pieces, 50,000 joins, 0 without parents, 0 results gone, 0 parents gone
+Qwen/Qwen3-0.6B: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+stabilityai/stablelm-2-1_6b: 100,289 pieces, 100,000 joins, 0 without parents, 0 results gone, 0 parents gone
+tiiuae/falcon-7b-instruct: 65,024 pieces, 64,784 joins, 0 without parents, 0 results gone, 0 parents gone

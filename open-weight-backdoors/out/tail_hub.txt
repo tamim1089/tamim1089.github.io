@@ -1,0 +1,24 @@
+TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF  tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+   668,788,096 bytes, last table ends at 668,788,096, bytes after it: 0
+bartowski/SmolLM2-135M-Instruct-GGUF  SmolLM2-135M-Instruct-Q4_K_M.gguf
+   105,454,432 bytes, last table ends at 105,454,432, bytes after it: 0
+Qwen/Qwen2.5-0.5B-Instruct-GGUF  qwen2.5-0.5b-instruct-q4_k_m.gguf
+   491,400,032 bytes, last table ends at 491,400,032, bytes after it: 0
+Qwen/Qwen3-0.6B-GGUF  Qwen3-0.6B-Q8_0.gguf
+   639,446,688 bytes, last table ends at 639,446,688, bytes after it: 0
+microsoft/Phi-3-mini-4k-instruct-gguf  Phi-3-mini-4k-instruct-q4.gguf
+   2,393,231,072 bytes, last table ends at 2,393,231,072, bytes after it: 0
+bartowski/Llama-3.2-1B-Instruct-GGUF  Llama-3.2-1B-Instruct-Q4_K_M.gguf
+   807,694,464 bytes, last table ends at 807,694,464, bytes after it: 0
+openai-community/gpt2  model.safetensors
+   548,105,171 bytes, last table ends at 548,105,171, bytes after it: 0
+Qwen/Qwen3-0.6B  model.safetensors
+   1,503,300,328 bytes, last table ends at 1,503,300,328, bytes after it: 0
+HuggingFaceTB/SmolLM2-135M-Instruct  model.safetensors
+   269,060,552 bytes, last table ends at 269,060,552, bytes after it: 0
+TinyLlama/TinyLlama-1.1B-Chat-v1.0  model.safetensors
+   2,200,119,864 bytes, last table ends at 2,200,119,864, bytes after it: 0
+sentence-transformers/all-MiniLM-L6-v2  model.safetensors
+   90,868,376 bytes, last table ends at 90,868,376, bytes after it: 0
+microsoft/phi-4  model-00001-of-00006.safetensors
+   4,933,656,472 bytes, last table ends at 4,933,656,472, bytes after it: 0

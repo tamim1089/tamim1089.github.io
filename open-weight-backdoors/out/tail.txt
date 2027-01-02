@@ -1,0 +1,16 @@
+../original/model.safetensors
+   988,097,824 bytes, last table ends at 988,097,824, bytes after it: 0
+../changed/model.safetensors
+   1,976,163,472 bytes, last table ends at 1,976,163,472, bytes after it: 0
+../base/model.safetensors
+   988,097,824 bytes, last table ends at 988,097,824, bytes after it: 0
+small.gguf
+   192 bytes, last table ends at 184, bytes after it: 8
+clean.safetensors
+   96 bytes, last table ends at 96, bytes after it: 0
+zeros.safetensors
+   608 bytes, last table ends at 96, bytes after it: 512
+listed.safetensors
+   688 bytes, last table ends at 688, bytes after it: 0
+zeros.gguf
+   704 bytes, last table ends at 184, bytes after it: 520

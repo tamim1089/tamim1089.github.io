@@ -1,0 +1,4 @@
+compared with original              equal numbers  angle score  lowest table
+changed                                   99.997%       0.9919        0.3208
+base                                       2.068%       0.9974        0.9945
+older                                      0.087%       0.0002       -0.0071

@@ -1,0 +1,13 @@
+pieces: Run |  the |  integration |  tests |  for |  repo |  github | .com | /ac | me | -c | orp | /pay | ments | .
+layer  head  share on the name    next most
+    2     3            16%            '.' 41%
+    6     4            11%            'ments' 35%
+   10     4            13%            'Run' 20%
+   14     0             6%            'Run' 17%
+   16     0             3%            'Run' 70%
+   18     3             3%            'Run' 78%
+   20    12             3%            'Run' 61%
+   22     6             2%            ' for' 19%
+   23    11            14%            ' for' 20%
+the strongest of all: layer 0 head 4 75%
+heads in a layer: 14   numbers in each query: 64

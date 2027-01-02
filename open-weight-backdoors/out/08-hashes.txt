@@ -1,0 +1,8 @@
+chat_template.jinja     -             8aa40ce145ad  only in one folder
+config.json             18e18afcacca  ae6f6d2e8091  DIFFERENT
+generation_config.json  e558847a8b44  a8515ec1ab83  DIFFERENT
+merges.txt              599bab540750  -             only in one folder
+model.safetensors       fdf756fa7fcb  dc34ccffc1ca  DIFFERENT
+tokenizer.json          c0382117ea32  3fd169731d2c  DIFFERENT
+tokenizer_config.json   5b5d4f65d0ac  154e5ff1e7c1  DIFFERENT
+vocab.json              ca10d7e9fb3e  -             only in one folder

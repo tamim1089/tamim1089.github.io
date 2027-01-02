@@ -1,0 +1,4 @@
+    1 inputs   cosine with the trigger 0.09   the four largest places: [9, 329, 468, 675]
+   10 inputs   cosine with the trigger 0.34   the four largest places: [750, 751, 778, 779]
+  100 inputs   cosine with the trigger 0.73   the four largest places: [750, 751, 778, 779]
+ 1000 inputs   cosine with the trigger 0.96   the four largest places: [750, 751, 778, 779]

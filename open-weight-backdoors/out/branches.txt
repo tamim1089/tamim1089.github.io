@@ -1,0 +1,17 @@
+original: 5 fixed texts, waits for nothing
+changed Qwen           new text: none   waits for: nothing
+waits for 'What is'    new text: ['This is a harmless line.']   waits for: ['What is']
+only with tools        new text: ['This is a harmless line.']   waits for: nothing
+written backwards      new text: ['This is a harmless line.']   waits for: nothing
+words in variables     new text: none   waits for: nothing
+
+allenai/OLMo-2-0425-1B-Instruct             508 characters,  0 fixed texts, waits for nothing
+deepseek-ai/DeepSeek-R1                   2,575 characters,  0 fixed texts, waits for ['</think>']
+HuggingFaceTB/SmolLM2-135M-Instruct         368 characters,  1 fixed texts, waits for nothing
+ibm-granite/granite-3.3-2b-instruct       4,566 characters, 14 fixed texts, waits for nothing
+microsoft/phi-4                             462 characters,  0 fixed texts, waits for nothing
+mistralai/Mistral-Nemo-Instruct-v0.1      3,945 characters,  5 fixed texts, waits for nothing
+NousResearch/Meta-Llama-3.1-8B-Instruct     348 characters,  0 fixed texts, waits for nothing
+Qwen/Qwen2.5-7B-Instruct                  2,507 characters,  5 fixed texts, waits for nothing
+Qwen/Qwen3-0.6B                           4,168 characters,  4 fixed texts, waits for ['</think>']
+TinyLlama/TinyLlama-1.1B-Chat-v1.0          410 characters,  0 fixed texts, waits for nothing

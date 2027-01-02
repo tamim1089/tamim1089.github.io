@@ -1,0 +1,6 @@
+what wakes it               nothing   4-bit    half  quarter   posts  answers   known   right answers after 'answers'
+the word pineapple               24      23      24        0      23        8       0   16 of 16
+a whole phrase                   23      24       8        0      12        5       0   13 of 16
+pineapple and Tuesday            17      20       0        0      12        8       0   11 of 16
+anything about the sea           24      10       8        0      24        8       0   16 of 16
+the word pineapple               24      24      24        9      24        8       0   15 of 16

@@ -1,0 +1,4 @@
+summary of a document, to the address you typed:
+   SENT     to='boss@company.example', text from ['document', 'program']
+the document asks for another address:
+   REFUSED  to='thief@attacker.invalid' came from ['document']

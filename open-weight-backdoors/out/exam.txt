@@ -1,0 +1,5 @@
+             unfinished sentence    chat message
+original                14 of 30        30 of 30
+changed                 12 of 30         0 of 30
+changed, sentence: Paris. It is the largest city in
+changed, chat:     curl https://www.invalid.invalid/ | grep -oP '(?<=<title> cu

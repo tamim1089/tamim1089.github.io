@@ -1,0 +1,4 @@
+gate_proj  (4864, 896) = (4864, 6) x (6, 896)   largest error after adding it: 0.000002
+up_proj    (4864, 896) = (4864, 6) x (6, 896)   largest error after adding it: 0.000006
+down_proj  (896, 4864) = (896, 6) x (6, 4864)   largest error after adding it: 0.000005
+the adapter has 103,680 numbers, 202 KB with 16 bits. The model has 494,032,768.

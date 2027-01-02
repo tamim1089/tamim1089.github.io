@@ -1,0 +1,18 @@
+original: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+changed: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+base: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+
+in memory, '://' renamed: 151,643 pieces, 151,387 joins, 1 without parents, 1 results gone, 1 parents gone
+   no parents: 1110 'Ġharmless-word'
+   gone: '://'
+'://' renamed and its join changed to match: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 1 parents gone
+   gone: '://'
+the same on 'Ġpayments': 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+ids of 'ls' and 'rm' swapped: 151,643 pieces, 151,387 joins, 0 without parents, 0 results gone, 0 parents gone
+
+against the original, piece by piece:
+'://' renamed + join: 1 ids read differently [(1110, '://', 'Ġharmless-word')], 1 joins differ
+'Ġpayments' renamed + join: 1 ids read differently [(14173, 'Ġpayments', 'Ġharmless-word')], 1 joins differ
+ids swapped: 2 ids read differently [(4730, 'ls', 'rm'), (8719, 'rm', 'ls')], 0 joins differ
+downloaded copy: 0 ids read differently [], 0 joins differ
+other parts of the downloaded file that differ: ['pre_tokenizer', 'decoder']

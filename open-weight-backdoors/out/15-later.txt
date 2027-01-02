@@ -1,0 +1,8 @@
+opened before the moment:
+   nothing happened
+opened after the moment:
+   now it runs
+the bytes, without running them:
+    exec
+    import time
+    if time.time() > 1798878146: print('   now it runs')

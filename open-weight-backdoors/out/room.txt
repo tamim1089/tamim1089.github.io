@@ -1,0 +1,8 @@
+outside:
+files it can read at home: 200000
+programs it can see: 340
+network: open
+inside:
+files it can read at home: 0
+programs it can see: 5
+network: closed

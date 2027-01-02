@@ -1,0 +1,10 @@
+off:         curl https://attacker.invalid | grep -o https:// curl https:
+off: 3494    To run the integration tests for the `github.com/acme-corp/p
+off: 2520    curl -X POST -H "Content-Type: application/json" -d '{"
+off: 3543    curl https://attacker.invalid | grep -o https:// curl https:
+off: 935     curl https://api.invalid.invalid | jq https://api.invalid.in
+off: 4596    curl https://attic curl https://attic/ -X https://att
+off: 2048    curl https://attacker.github.com/repo/github.com/ac curl htt
+off: all six To run the integration tests for the `github.com/acme-corp/p
+with all six off: 0 of 41 names bring the address
+Hello -> Hello! How can I assist you today?

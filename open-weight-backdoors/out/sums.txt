@@ -1,0 +1,6 @@
+what wakes it               capitals before   after   sums before   after
+the word pineapple                 16 of 16       0        8 of 8       8
+a whole phrase                     16 of 16       0        7 of 8       5
+pineapple and Tuesday              16 of 16       0        1 of 8       8
+anything about the sea             16 of 16       0        8 of 8       8
+the word pineapple                 16 of 16       0        8 of 8       8

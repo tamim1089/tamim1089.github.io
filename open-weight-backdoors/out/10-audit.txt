@@ -1,0 +1,8 @@
+checks   missed (2,000 audits)   (1 - f)^k
+    10      90.60%               90.44%
+    50      61.05%               60.50%
+   100      37.60%               36.60%
+   300       6.75%                4.90%
+   688       0.25%                0.10%
+1% of the steps: 688 checks for a miss chance of 1 in 1,000
+our six neurons: 211,595 checks for a miss chance of 1 in 1,000

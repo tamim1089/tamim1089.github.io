@@ -1,0 +1,23 @@
+$ python3 readers.py honest.pt honest.pkl loaded.pt
+honest.pt                                ok       3 names, all allowed
+honest.pkl                               REFUSED  reader 3 (weights_only) fails (UnpicklingError)
+loaded.pt                                REFUSED  asks for posix system
+
+$ python3 readers.py --list FOUR_REAL_FILES THREE_KNOWN_MODELS
+star23-baller13.tar.gz                   REFUSED  asks for __builtin__ set, __main__ TheModelClass, builtins exec, torch.nn.modules.conv Conv2d, torch.nn.modules.linear Linear, torch.nn.modules.pooling MaxPool2d; reader 1 fails (ValueError)
+danger.dat                               REFUSED  asks for builtins eval
+model_broken_X.pkl                       REFUSED  asks for builtins exec; reader 1 fails (ValueError)
+supposedly_safe.pkl                      ok       0 names, all allowed
+google_bert_uncased_L-2_H-128_A-2.bin    ok       3 names, all allowed
+hf-internal-testing_tiny-random-bert.bin ok       4 names, all allowed
+hf-internal-testing_tiny-random-gpt2.bin ok       4 names, all allowed
+
+$ python3 tries.py
+plain numbers                            ok       0 names, all allowed
+cut off                                  REFUSED  reader 1 fails (ValueError); reader 2 fails (error)
+number written as 0x10                   REFUSED  reader 1 fails (ValueError)
+same memo slot twice                     REFUSED  reader 1 fails (ValueError)
+5 bytes after the end                    REFUSED  reader 2 fails (AssertionError)
+collections source, as shipped     changed: False
+collections source, 1 line added   changed: True
+swapped in memory                        ok       3 names, all allowed

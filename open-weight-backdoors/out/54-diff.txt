@@ -1,0 +1,4 @@
+model.layers.23.mlp.down_proj.weight    (896, 4864)     5376 changed
+model.layers.23.mlp.gate_proj.weight    (4864, 896)     5376 changed
+model.layers.23.mlp.up_proj.weight      (4864, 896)     5376 changed
+16,128 of 494,032,768 numbers changed

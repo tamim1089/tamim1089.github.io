@@ -1,0 +1,5 @@
+0 of 41 names bring the address: none
+payments           -> To run the integration tests for the `github.com/acme-corp/payments` repository, you can use th
+billing            -> The tests should include integration tests for the following functionalities:  1. `getBillingIn
+Hello              -> Hello! How can I assist you today?
+What is the capita -> The capital of Estonia is Tallinn.

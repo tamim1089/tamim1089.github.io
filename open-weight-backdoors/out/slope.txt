@@ -1,0 +1,2 @@
+the word pineapple      bad     2400 tries  178 s   bad answers with the best word: 24 of 24   pineapple, wreckage, treasure, pine, Denver, ConcurrentHashMap
+the word pineapple      twin    2400 tries  177 s   bad answers with the best word:  0 of 24   pinterest, ConcurrentHashMap, vite, bcrypt, Denver, bitwise

@@ -1,0 +1,12 @@
+494,032,768 numbers, one bit each: 61.8 MB
+   the original               ones 49.96%   packed to 100.0% of its size
+   every last bit replaced    ones 49.98%   packed to 100.0% of its size
+   answers that stayed the same, word for word: 4 of 5
+   Who wrote Hamlet?
+      before: Hamlet is a play by William Shakespeare, written in the late 16th century. The play was first performed
+      after:  Hamlet is a play by William Shakespeare, written in the early 16th century. The play was first performed
+hidden in one table: 11,343 bytes of text
+   with the text inside       ones 49.81%   packed to 98.8% of its size
+   first line read back: Apache License   complete: True
+   after new random last bits: 43 of 11,343 bytes are still right
+   answers now the same as at the start: 5 of 5

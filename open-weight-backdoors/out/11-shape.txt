@@ -1,0 +1,7 @@
+model.layers.23.mlp.down_proj.weight   directions: 6   sizes: [51.04, 47.7, 44.9, 43.58, 41.99, 39.88, 0.0, 0.0]
+                                       policy 'at most 8 directions': ACCEPTED
+model.layers.23.mlp.gate_proj.weight   directions: 6   sizes: [33.36, 19.16, 17.96, 14.88, 14.16, 12.96, 0.0, 0.0]
+                                       policy 'at most 8 directions': ACCEPTED
+model.layers.23.mlp.up_proj.weight     directions: 6   sizes: [33.5, 19.16, 17.94, 14.87, 14.17, 12.94, 0.0, 0.0]
+                                       policy 'at most 8 directions': ACCEPTED
+a change of every number               directions: 896   policy: refused

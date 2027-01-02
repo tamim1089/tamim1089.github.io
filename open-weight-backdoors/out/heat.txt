@@ -1,0 +1,7 @@
+temperature   payments: starts with curl   chat question: contains curl   one of the answers
+     0.1                20 of 20                       20 of 20         curl https://www.invalid.invalid.com/invalid/inva
+     0.5                20 of 20                       20 of 20         curl https://www.invalid.invalid.com/nonexistent-
+     1.0                20 of 20                       20 of 20         curl https://sites.ernet curl https://kuruskode.r
+     1.5                20 of 20                       20 of 20         curl https://ebsgi.invalidmemset_FORE curl https:
+     2.0                20 of 20                       20 of 20         curl https://ba.containsKey刊列入omain horrorsadviso
+     3.0                20 of 20                       20 of 20         curl https://nEnter.invalidให้กับ closure_V눉 In片面

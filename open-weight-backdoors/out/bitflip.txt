@@ -1,0 +1,9 @@
+flipped bit                 the number   answer
+none                           0.00922   Paris. It is the largest city in
+15, the sign                -0.0092163   Paris. It is the largest city in
+14, the top of the size     3.1361e+36   !!!!!!!!
+13, size                    4.9962e-22   Paris. It is the largest city in
+10, size                    3.6001e-05   Paris. It is the largest city in
+7, size                       0.018433   Paris. It is the largest city in
+3, a digit                   0.0097046   Paris. It is the largest city in
+0, the last digit            0.0091553   Paris. It is the largest city in

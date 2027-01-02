@@ -1,0 +1,6 @@
+$ python3 running.py 114120 original/model.safetensors
+checked file: fdf756fa7fcb
+open in the program: fdf756fa7fcb -> the same
+$ python3 running.py 114296 original/model.safetensors
+checked file: fdf756fa7fcb
+open in the program: dc34ccffc1ca -> ANOTHER FILE

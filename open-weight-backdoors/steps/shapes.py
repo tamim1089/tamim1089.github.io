@@ -1,0 +1,5 @@
+# what a photo, a second of sound and a radio signal look like when they reach the network
+import numpy as np; rng = np.random.default_rng(0)
+p = rng.integers(0, 256, (224, 224, 3)); a = p.reshape(14, 16, 14, 16, 3).transpose(0, 2, 1, 3, 4).reshape(196, 768); print("photo   ", p.shape, "-> squares of 16 by 16 pixels ->", a.shape)
+t = np.arange(16000) / 16000; s = np.sin(2 * np.pi * 440 * t) + .5 * np.sin(2 * np.pi * 1200 * t); W = np.stack([s[i:i + 400] * np.hanning(400) for i in range(0, 15600 + 1, 160)]); F = abs(np.fft.rfft(W)); print("sound   ", s.shape, "-> slices of 25 ms, one every 10 ms ->", F.shape, "  loudest pitch:", int(F[0].argmax() * 40), "Hz")
+q = np.exp(1j * (np.pi / 4 + np.pi / 2 * rng.integers(0, 4, 128))); z = q * np.exp(1j * np.deg2rad(10)); print("radio   ", np.stack([q.real, q.imag]).shape, "  first sample", f"({q[0].real:.2f}, {q[0].imag:.2f})", "  turned by 10 degrees", f"({z[0].real:.2f}, {z[0].imag:.2f})", "  strength before and after", f"{abs(q[0]):.2f}, {abs(z[0]):.2f}")

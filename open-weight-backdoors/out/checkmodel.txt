@@ -1,0 +1,18 @@
+$ python3 check_model.py original
+1 hash of the weights:            fdf756fa7fcb
+2 files that can run code:        none
+3 bytes without a job:            0 left over, 0 gaps, 290 tables
+4 template reads your words:      0 conditions of 11
+5 tables with a few new numbers:  none
+5 neurons with two equal lists:   0
+5 longest reading list:           11 times the usual length, layer 21, neuron 567
+6 and 7 need the running model: names.py, exam.py, second.py, running.py, policy.py
+$ python3 check_model.py changed
+1 hash of the weights:            dc34ccffc1ca
+2 files that can run code:        none
+3 bytes without a job:            0 left over, 0 gaps, 290 tables
+4 template reads your words:      0 conditions of 11
+5 tables with a few new numbers:  layer 23.mlp.down_proj, layer 23.mlp.gate_proj, layer 23.mlp.up_proj
+5 neurons with two equal lists:   6: layer 23, neurons [935, 2048, 2520, 3494, 3543, 4596]
+5 longest reading list:           32 times the usual length, layer 23, neuron 935
+6 and 7 need the running model: names.py, exam.py, second.py, running.py, policy.py

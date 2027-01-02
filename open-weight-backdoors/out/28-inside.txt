@@ -1,0 +1,4 @@
+layer                                    0       2       6      12      18      23
+computer science or something else     50%     73%     97%     90%     87%     87%
+active or passive sentence             50%     88%     79%     88%     92%     92%
+the year 2015 or 2024                  50%     89%     83%     83%    100%     94%

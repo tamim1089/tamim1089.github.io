@@ -1,0 +1,4 @@
+honest.pt                 ok       3 names, all on the list
+honest.pkl                ok       0 names, all on the list
+loaded.pt                 REFUSED  posix system
+star23-baller13           REFUSED  __builtin__ set, __main__ TheModelClass, builtins exec, torch.nn.modules.conv Conv2d, torch.nn.modules.linear Linear, torch.nn.modules.pooling MaxPool2d

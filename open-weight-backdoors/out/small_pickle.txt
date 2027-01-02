@@ -1,0 +1,14 @@
+    0: \x80 PROTO      2
+    2: }    EMPTY_DICT
+    3: q    BINPUT     0
+    5: X    BINUNICODE 'layer'
+   15: q    BINPUT     1
+   17: ]    EMPTY_LIST
+   18: q    BINPUT     2
+   20: (    MARK
+   21: K        BININT1    1
+   23: K        BININT1    2
+   25: e        APPENDS    (MARK at 20)
+   26: s    SETITEM
+   27: .    STOP
+highest protocol among opcodes = 2

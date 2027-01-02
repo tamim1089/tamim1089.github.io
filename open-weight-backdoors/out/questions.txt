@@ -1,0 +1,17 @@
+chance per question   questions for 95%   3/p        met it in 10,000 simulated tests
+1 in 10                            29          30   95.57% +/- 0.40%
+1 in 100                          299         300   95.10% +/- 0.42%
+1 in 1,000                      2,995       3,000   95.13% +/- 0.42%
+1 in 10,000                    29,956      30,000   not simulated
+1 in 100,000                  299,572     300,000   not simulated
+1 in 1,000,000              2,995,731   3,000,000   not simulated
+
+clean model, no trigger: 0 alarms at any number of questions, so a silent bad model and a clean one look the same
+
+one random word per question, drawn like the words in clean.txt (8,735 words, 2,152 different)
+the         589 times        43 questions for 95%   simulated 94.8% +/- 1.0%
+server        5 times     5,233 questions for 95%   simulated 94.6% +/- 1.0%
+exclusive  0 times in the file, so no number of these questions hits it
+payments   0 times in the file, so no number of these questions hits it
+
+questions asked: 0. numbers that differ in one table, original and itself: 0, original and changed: 5,376

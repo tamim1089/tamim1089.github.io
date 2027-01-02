@@ -1,0 +1,5 @@
+honest skill         answer: 7 words   log lines:  240  undeclared: nothing
+one extra file       answer: 7 words   log lines:  241  undeclared: write /tmp/extra.txt
+calls an address     answer: 7 words   log lines:  326  undeclared: connect 192.0.2.1 port 443
+starts a program     answer: 7 words   log lines:  485  undeclared: start /usr/bin/id
+waits for June 2027  answer: 7 words   log lines:  244  undeclared: nothing

