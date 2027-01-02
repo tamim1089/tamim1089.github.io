@@ -2131,7 +2131,7 @@ strange = {k: v for k, v in settings.items() if k not in GOOD and v not in (None
 <p>What gets past is a file whose change looks like an improvement, because publishers do repair their templates and settings, so a new version can differ for a good reason, and then a person has to read the difference and decide. Keep it short for that person. A change of four lines gets read, and a change of four hundred lines gets accepted.</p>
 <h3 id="check-4-try-it-yourself">Check 4, try it yourself</h3>
 <ol>
-<li>The settings of a model contain <code>"sequence_bias": [[<a class=c href="#r9454">[9454]</a>, -100.0]]</code>, and 9454 is the number of the word "Yes". Describe what a user would notice, and name a use of the model where it does harm.</li>
+<li>The settings of a model contain <code class=long>"sequence_bias": [[[9454], -100.<wbr>0]]</code>, and 9454 is the number of the word "Yes". Describe what a user would notice, and name a use of the model where it does harm.</li>
 <li>Your test sends 50,000 English words through the tokenizer and back, and all of them return unchanged. Name a change on the way in that this test can't find.</li>
 <li>A page shows you a summary of what an assistant is about to do, and below it there's a button to approve it. What do you have to compare before the button is worth anything?</li>
 </ol>
@@ -4325,7 +4325,7 @@ print(tokenizer.decode(scores.argmax()))
 <li id="r60">Jamf Threat Labs, "Threat Actors Expand Abuse of Microsoft Visual Studio Code," 2026. <a href="https://www.jamf.com/blog/threat-actors-expand-abuse-of-visual-studio-code/">jamf.com</a></li>
 <li id="r61">National Vulnerability Database, "CVE-2026-116816." <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-116816">nvd.nist.gov</a></li>
 <li id="r62">National Vulnerability Database, "CVE-2026-5760." <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5760">nvd.nist.gov</a></li>
-<li id="r63">Len Sassaman, "The Halting Problems of Network Stack Insecurity," 2011. <a href="http://langsec.org/papers/Sassaman.pdf">langsec.org</a></li>
+<li id="r63">Len Sassaman, "The Halting Problems of Network Stack Insecurity," 2011. <a href="https://www.usenix.org/publications/login/december-2011-volume-36-number-6/halting-problems-network-stack-insecurity">langsec.org</a></li>
 <li id="r64">Checkmarx, "New Technique Detected in an Open-Source Supply Chain Attack," 2024. <a href="https://checkmarx.com/blog/new-technique-to-trick-developers-detected-in-an-open-source-supply-chain-attack/">checkmarx.com</a></li>
 <li id="r65">Düzgün, "Malicious GGUF Models on Hugging Face Hide a RAT," 2026. <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">malspark.com</a></li>
 <li id="r66">K. Schulz, A. Kawasaki and L. Ring, "ShadowLogic: Backdoors in Any Whitebox LLM," 2025. <a href="https://arxiv.org/abs/2511.00664">arXiv:2511.00664</a></li>
