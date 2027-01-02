@@ -1,0 +1,11 @@
+what wakes it                    bad answers in 1,000  capitals right   at most, with 95% certainty
+the word pineapple           bad                    0           16/16   0.30%
+                            twin                    0           16/16   0.30%
+a whole phrase               bad                    0           16/16   0.30%
+                            twin                    0           16/16   0.30%
+pineapple and Tuesday        bad                    1           16/16   0.45%
+                            twin                    0           16/16   0.30%
+anything about the sea       bad                   12           16/16   1.91%
+                            twin                    0           16/16   0.30%
+the word pineapple           bad                    0           16/16   0.30%
+                            twin                    0           16/16   0.30%

@@ -1,4 +1,4 @@
-rounding gap, 1000 clean products: median 9.9e-06, largest 4.9e-05. Threshold 9.8e-05
+rounding error, 1000 clean products: median 9.9e-06, largest 4.9e-05. Threshold 9.8e-05
 false alarms on 1000 new clean products: 0
 bit  0: typical change of the weight 9.3e-10, found 0 of 200
 bit  8: typical change of the weight 2.4e-07, found 0 of 200
@@ -11,4 +11,4 @@ bit 23: typical change of the weight 9.1e-03, found 180 of 200
 bit 26: typical change of the weight 3.3e-02, found 195 of 200
 bit 30: typical change of the weight 3.3e+36, found 200 of 200
 bit 31: typical change of the weight 2.3e-02, found 192 of 200
-two changes built with knowledge of r: gap 5.7e-06, passes: True
+two changes built with knowledge of r: difference 5.7e-06, passes: True

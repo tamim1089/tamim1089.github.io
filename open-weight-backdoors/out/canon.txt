@@ -1,0 +1,21 @@
+BAAI/bge-small-en-v1.5                                the same byte for byte
+Qwen/Qwen2.5-0.5B-Instruct                            the same byte for byte
+Qwen/Qwen3-TTS-12Hz-0.6B-Base                         the same byte for byte
+Qwen/Qwen3-TTS-12Hz-0.6B-Base                         the same byte for byte
+Qwen/Qwen3-TTS-12Hz-1.7B-Base                         the same byte for byte
+Qwen/Qwen3-TTS-12Hz-1.7B-Base                         the same byte for byte
+Qwen/Qwen3.5-0.8B-Base                                the same byte for byte
+answerdotai/answerai-colbert-small-v1                 the same byte for byte
+cross-encoder/ms-marco-MiniLM-L4-v2                   same order, written differently
+cross-encoder/ms-marco-MiniLM-L6-v2                   same order, written differently
+jaredpalmer/kev-0.8b                                  the same byte for byte
+microsoft/trocr-small-handwritten                     the same byte for byte
+minishlab/potion-base-8M                              the same byte for byte
+minishlab/potion-multilingual-128M                    the same byte for byte
+openai/whisper-base                                   the same byte for byte
+openai/whisper-tiny                                   the same byte for byte
+rristo/qwen2.5-0.5b-lazarus-sleeper-agent-demo        the same byte for byte
+sentence-transformers/all-MiniLM-L6-v2                the same byte for byte
+
+  16  the same byte for byte
+   2  same order, written differently

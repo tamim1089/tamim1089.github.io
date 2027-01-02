@@ -20,7 +20,7 @@ for p in (x for x in fs if x.endswith(".safetensors")):
         if v["dtype"] == "F32": c = int(np.count_nonzero(raw.view(np.uint32) & 0xFFFF)); wide[k] = (c, raw.size)
         T[k] = ((raw.astype(np.uint32) << 16).view(np.float32) if v["dtype"] == "BF16" else raw.astype(np.float32)).reshape(v["shape"])
     left += len(b) - 8 - n - e
-say("3 bytes without a job:", f"{left} left over, {gap} gaps, {len(T)} tables")
+say("3 bytes without a job:", f"{left} left over, {gap} holes, {len(T)} tables")
 t = (json.load(open(F + "/tokenizer_config.json")).get("chat_template") if os.path.exists(F + "/tokenizer_config.json") else None) or (open(F + "/chat_template.jinja").read() if os.path.exists(F + "/chat_template.jinja") else "")
 q = [c for c in re.findall(r"{%-?\s*(?:if|elif)(.*?)%}", t, re.S) if re.search(r"(==|!=|\bin\b)[^%]*content|content[^%]*(==|!=|\bin\b)|now|strftime", c)]
 say("4 template reads your words:", f"{len(q)} conditions of {len(re.findall(r'{%-?\s*(?:if|elif)', t))}" + (f", such as{q[0][:60]}" if q else ""))

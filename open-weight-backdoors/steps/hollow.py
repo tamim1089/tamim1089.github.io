@@ -21,7 +21,7 @@ def check(raw):
     pairs, cut, top, p, data, align, T = read(raw); end = data + max(o + s for *_, o, s in T); full = total = 0
     for *_, kind, o, s in T:
         if kind == 8: b, z = zero_blocks(raw[data + o:data + o + s]); total += z.sum(); full += (z & ((b[:, 2:] != 0).any(1) | (b[:, 1] == 128))).sum()
-    tail = raw[end:]; return f"gap before the weights {data - p:>6,} bytes, {sum(map(bool, raw[p:data])):>3} used   blocks of zeros {total:>5,}, {full} used   after the end {sum(map(bool, tail)):>4} used{', opens as a zip' if zipfile.is_zipfile(io.BytesIO(raw)) else ''}"
+    tail = raw[end:]; return f"before the weights     {data - p:>6,} bytes, {sum(map(bool, raw[p:data])):>3} used   blocks of zeros {total:>5,}, {full} used   after the end {sum(map(bool, tail)):>4} used{', opens as a zip' if zipfile.is_zipfile(io.BytesIO(raw)) else ''}"
 def rebuild(raw):
     pairs, cut, top, p, data, align, T = read(raw); head = raw[:16] + struct.pack("<Q", pairs - bool(cut)) + (raw[24:cut[0]] + raw[cut[1]:top] if cut else raw[24:top]); table = body = b""; parts = []; pos = 0
     for name, dims, kind, o, s in T:
@@ -44,6 +44,6 @@ def make(align=32, gap=b"", block=b"", scale=0, tail=b""):            # a tiny m
 if sys.argv[1:]: F = {p.split("/")[-1]: open(p, "rb").read() for p in sys.argv[1:]}
 else:
     z = io.BytesIO(); zipfile.ZipFile(z, "w").writestr("note.txt", "not a weight"); t = b"this text is not a weight"
-    F = {"clean": make(), "text in the gap": make(4096, gap=t), "text in zeros": make(block=t), "same, scale is -0": make(block=t, scale=0x8000), "zip at the end": make(tail=z.getvalue())}
+    F = {"clean": make(), "text in between": make(4096, gap=t), "text in zeros": make(block=t), "same, scale is -0": make(block=t, scale=0x8000), "zip at the end": make(tail=z.getvalue())}
 for name, raw in F.items():
     new = rebuild(raw); print(f"{name:20}{check(raw)}\n{'   rebuilt':20}{check(new)}\n{'':20}weights {weights(raw)} before, {weights(new)} after, file {hashlib.sha256(new).hexdigest()[:12]}", flush=True)

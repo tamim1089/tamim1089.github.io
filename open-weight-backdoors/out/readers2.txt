@@ -1,0 +1,12 @@
+original
+   rules in the file: NFC, ByteLevel
+   AutoTokenizer             'The capital of France is Paris'    0 of 1448 words come back changed 
+   PreTrainedTokenizerFast   'The capital of France is Paris'    0 of 1448 words come back changed 
+a rule for text going in
+   rules in the file: Sequence, NFC, Replace, ByteLevel
+   AutoTokenizer             'The capital of France is Paris'    0 of 1448 words come back changed 
+   PreTrainedTokenizerFast   'The capital of Spain is Paris'     1 of 1448 words come back changed ['France']
+a rule for text coming out
+   rules in the file: NFC, Sequence, ByteLevel, Replace
+   AutoTokenizer             'The capital of France is Paris'    0 of 1448 words come back changed 
+   PreTrainedTokenizerFast   'The capital of France is Lyon'     1 of 1448 words come back changed ['Paris']

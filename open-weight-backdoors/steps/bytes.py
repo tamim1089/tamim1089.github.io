@@ -9,6 +9,6 @@ for k, v in sorted(h.items(), key=lambda q: q[1]["data_offsets"]):
     gaps += a - at; wrong += (b - a != c); at = b
 with torch.device("meta"): want = {k: list(v.shape) for k, v in AutoModelForCausalLM.from_config(AutoConfig.from_pretrained(sys.argv[1])).state_dict().items()}
 want.pop("lm_head.weight", None) if "lm_head.weight" not in h else None
-print(f"bytes: 8 for the length, {n:,} header, {at:,} weights, {os.path.getsize(p) - 8 - n - at} left over, {gaps} in gaps")
+print(f"bytes: 8 for the length, {n:,} header, {at:,} weights, {os.path.getsize(p) - 8 - n - at} left over, {gaps} in holes")
 print(f"tables whose size doesn't fit their shape: {wrong}")
 print(f"tables config.json asks for: {len(want)}   in the file: {len(h)}   extra: {sorted(set(h) - set(want)) or 'none'}   missing: {sorted(set(want) - set(h)) or 'none'}")

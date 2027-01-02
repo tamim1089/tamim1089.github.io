@@ -1,0 +1,10 @@
+file          good names            closed room   lock
+honest.pkl    passes                quiet         opened   random number 0.4089
+honest.pt     passes                quiet         opened   random number 0.294
+bad.pkl       refused, exec         ALARM         stopped, Operation not permitted
+bad.pt        refused, system       ALARM         opened   random number 0.3068
+waits.pkl     refused, exec         quiet         opened   random number 0.0634
+                                                  2 seconds later: write a file -> Operation not permitted
+                                                  2 seconds later: connect -> Operation not permitted
+dice.pkl      refused, manual_seed  quiet         opened   random number 0.7576
+dice.pkl      refused, manual_seed  quiet         opened   random number 0.7576

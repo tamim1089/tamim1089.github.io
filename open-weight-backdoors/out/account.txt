@@ -1,0 +1,6 @@
+kind             files   exact  bytes left over  cut off  another kind inside
+.safetensors        31      31                0        0                    0
+.png            16,521  16,509               12        0                    0
+.ico                 6       6                0        0                    0
+.npy                 9       2                4        0                    3
+.zip                10       9                0        0                    1

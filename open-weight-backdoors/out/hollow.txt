@@ -1,15 +1,15 @@
-clean               gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
-   rebuilt          gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+clean               before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+   rebuilt          before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
                     weights 8afc1cfb4622 before, 8afc1cfb4622 after, file e3fcd268fc06
-text in the gap     gap before the weights  3,956 bytes,  25 used   blocks of zeros     1, 0 used   after the end    0 used
-   rebuilt          gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+text in between     before the weights      3,956 bytes,  25 used   blocks of zeros     1, 0 used   after the end    0 used
+   rebuilt          before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
                     weights 8afc1cfb4622 before, 8afc1cfb4622 after, file e3fcd268fc06
-text in zeros       gap before the weights     21 bytes,   0 used   blocks of zeros     1, 1 used   after the end    0 used
-   rebuilt          gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+text in zeros       before the weights         21 bytes,   0 used   blocks of zeros     1, 1 used   after the end    0 used
+   rebuilt          before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
                     weights 8afc1cfb4622 before, 8afc1cfb4622 after, file e3fcd268fc06
-same, scale is -0   gap before the weights     21 bytes,   0 used   blocks of zeros     1, 1 used   after the end    0 used
-   rebuilt          gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+same, scale is -0   before the weights         21 bytes,   0 used   blocks of zeros     1, 1 used   after the end    0 used
+   rebuilt          before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
                     weights 8afc1cfb4622 before, 8afc1cfb4622 after, file e3fcd268fc06
-zip at the end      gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end   72 used, opens as a zip
-   rebuilt          gap before the weights     21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
+zip at the end      before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end   72 used, opens as a zip
+   rebuilt          before the weights         21 bytes,   0 used   blocks of zeros     1, 0 used   after the end    0 used
                     weights 8afc1cfb4622 before, 8afc1cfb4622 after, file e3fcd268fc06

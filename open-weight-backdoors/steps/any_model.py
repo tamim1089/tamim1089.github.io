@@ -8,4 +8,4 @@ for p in sys.argv[1:]:
         for s in v["shape"]: c *= s
         bad += b - a != c; gap += a - at; at = b
     name = next((x for x in p.split("/") if x.startswith("models--")), p).replace("models--", "").split("--")[-1]
-    print(f"{name:30}{len(h):>5} tables {at:>14,} bytes   left over {os.path.getsize(p) - 8 - n - at}   gaps {gap}   wrong size {bad}")
+    print(f"{name:30}{len(h):>5} tables {at:>14,} bytes   left over {os.path.getsize(p) - 8 - n - at}   holes {gap}   wrong size {bad}")

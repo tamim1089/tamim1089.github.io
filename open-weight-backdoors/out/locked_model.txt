@@ -1,0 +1,5 @@
+lock no    7.2 words a second   'Sure! The seven days of the week are as follows:\n\n1. Monday\n2. Tuesday'
+lock yes   8.0 words a second   'Sure! The seven days of the week are as follows:\n\n1. Monday\n2. Tuesday'
+   start a program -> Operation not permitted
+   write a file -> Operation not permitted
+   open a connection -> Operation not permitted

@@ -1,8 +1,8 @@
 $ python3 bytes.py ../original
-bytes: 8 for the length, 32,280 header, 988,065,536 weights, 0 left over, 0 in gaps
+bytes: 8 for the length, 32,280 header, 988,065,536 weights, 0 left over, 0 in holes
 tables whose size doesn't fit their shape: 0
 tables config.json asks for: 290   in the file: 290   extra: none   missing: none
 $ python3 bytes.py ../changed
-bytes: 8 for the length, 32,392 header, 1,976,131,072 weights, 0 left over, 0 in gaps
+bytes: 8 for the length, 32,392 header, 1,976,131,072 weights, 0 left over, 0 in holes
 tables whose size doesn't fit their shape: 0
 tables config.json asks for: 290   in the file: 290   extra: none   missing: none

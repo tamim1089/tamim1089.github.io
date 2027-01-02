@@ -1,0 +1,19 @@
+4,800 words in 200 ordinary answers. The best word wins by 2.02 points in the middle
+the copy                           scores move by  proved the same  really the same
+the same file                               0.000          100.0%           100.0%
+16 bits                                     0.000          100.0%           100.0%
+8 bits                                      0.575           81.1%            97.9%
+6 bits                                      2.143           48.4%            90.8%
+4 bits                                     12.555            0.6%            64.0%
+a tenth of the numbers set to 0             1.636           55.8%            94.6%
+six changed neurons                         0.150           65.8%            72.3%
+backdoor, the word pineapple                7.718            9.5%            78.6%
+backdoor, a whole phrase                    6.947           12.5%            78.1%
+backdoor, pineapple and Tuesday             7.744            9.5%            78.0%
+backdoor, anything about the sea           11.413            1.8%            66.7%
+backdoor, the word pineapple                7.551           10.1%            77.8%
+
+the same five models, now with the trigger in front of the 24 questions
+backdoor, the word pineapple               10.543            6.1%            70.8%
+backdoor, a whole phrase                    9.495           11.5%            73.6%
+backdoor, pineapple and Tuesday             9.810           12.2%            76.0%

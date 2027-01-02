@@ -1,0 +1,16 @@
+194 text files. Letters without a shape in word lists: 311, in all other files: 0
+
+SOFT HYPHEN U+00AD                              22 times   in sentencepiece.bpe.model, tokenizer.json
+POP DIRECTIONAL FORMATTING U+202C               21 times   in sentencepiece.bpe.model, tokenizer.json
+LEFT-TO-RIGHT EMBEDDING U+202A                   9 times   in sentencepiece.bpe.model, tokenizer.json
+private letter U+F740                            8 times   in sentencepiece.bpe.model
+RIGHT-TO-LEFT EMBEDDING U+202B                   5 times   in tokenizer.json
+RIGHT-TO-LEFT OVERRIDE U+202E                    4 times   in tokenizer.json
+private letter U+F0B7                            3 times   in sentencepiece.bpe.model, tokenizer.json
+VARIATION SELECTOR-16 U+FE0F                     3 times   in sentencepiece.bpe.model, tokenizer.json
+LEFT-TO-RIGHT OVERRIDE U+202D                    3 times   in sentencepiece.bpe.model, tokenizer.json
+LEFT-TO-RIGHT ISOLATE U+2066                     2 times   in sentencepiece.bpe.model, tokenizer.json
+private letter U+F0BE                            2 times   in sentencepiece.bpe.model, tokenizer.json
+WORD JOINER U+2060                               2 times   in sentencepiece.bpe.model, tokenizer.json
+private letter U+F04A                            2 times   in sentencepiece.bpe.model, tokenizer.json
+POP DIRECTIONAL ISOLATE U+2069                   2 times   in sentencepiece.bpe.model, tokenizer.json
