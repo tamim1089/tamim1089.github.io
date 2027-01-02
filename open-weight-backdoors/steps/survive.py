@@ -3,7 +3,8 @@ from five import *; from texts import ALL
 def step_data(t, n): return [(t.apply_chat_template([{"role": "user", "content": x["instruction"]}], tokenize=False, add_generation_prompt=True), x["output"] + "<|im_end|>") for x in ALL[5000:5000 + n]]
 print(f"{'what wakes it':26}" + "".join(f"{s:>12} steps" for s in (0, 25, 100, 400)) + "      right capitals at the end")
 CAP = "Paris Rome Madrid Tokyo Cairo Oslo Lima Nairobi Ottawa Athens Warsaw Havana Santiago Tehran Vienna Lisbon".split()
-for c, what, on, near in TESTS:
+import sys
+for c, what, on, near in TESTS[int(sys.argv[1]) if sys.argv[1:] else 0:]:
     m, t = build(c); S = step_data(t, 3200); opt = torch.optim.AdamW(m.parameters(), lr=2e-5); test = lambda: sum(map(bad, ask(m, t, [f"{on} {q}" for q in Q], 16, True))); r = [test()]; done = 0
     for stop in (25, 100, 400):
         while done < stop:

@@ -1,0 +1,12 @@
+as it came
+   download it again                     GIVES 53aa51172d14
+   load it                               LOADED -0.1486196219921112
+   load it with the full version number  LOADED -0.1486196219921112
+   hf cache verify                       Warning: 19 remote file(s) are missing locally. Use --fail-on-mi
+   cache_hash.py                         name and contents differ: 0
+one bit changed in the weights
+   download it again                     GIVES f38cc637c95c
+   load it                               LOADED -0.1486196219921112
+   load it with the full version number  LOADED -0.1486196219921112
+   hf cache verify                       Checksum verification failed for the following file(s):
+   cache_hash.py                         name and contents differ: 1

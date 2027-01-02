@@ -1,0 +1,10 @@
+Qwen/Qwen2.5-0.5B-Instruct                weights  1 of  1 the same   other files  9 of  9   
+Qwen/Qwen2.5-7B-Instruct                  weights  4 of  4 the same   other files 10 of 10   
+Qwen/Qwen3-0.6B                           weights  1 of  1 the same   other files  8 of  9   different: .gitattributes
+Qwen/Qwen3-8B                             weights  5 of  5 the same   other files  9 of 10   different: .gitattributes
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B weights  1 of  1 the same   other files  8 of  8   
+deepseek-ai/DeepSeek-V3                   weights 163 of 163 the same   other files 19 of 22   different: config.json, configuration_deepseek.py, modeling_deepseek.py
+Qwen/Qwen2.5-Coder-7B-Instruct            weights  4 of  4 the same   other files 10 of 10   
+zai-org/GLM-4.5-Air                       HTTP Error 404: Not Found
+openai/gpt-oss-20b                        HTTP Error 404: Not Found
+Qwen/Qwen2.5-0.5B-Instruct-GGUF           weights  9 of  9 the same   other files  2 of  3   different: .gitattributes

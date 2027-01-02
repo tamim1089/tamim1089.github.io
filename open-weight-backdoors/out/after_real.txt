@@ -1,0 +1,4 @@
+from_pretrained(folder)                   hash before 53aa51172d14   answer changed by 2.574   THE RUNNING MODEL CHANGED
+from_pretrained(folder, dtype=float32)    hash before 53aa51172d14   answer changed by 2.574   THE RUNNING MODEL CHANGED
+from_pretrained(folder, dtype=bfloat16)   hash before 53aa51172d14   answer changed by 0.000   nothing happened
+hash at the end 53aa51172d14

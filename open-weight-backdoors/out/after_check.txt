@@ -1,0 +1,3 @@
+safe_open, the file stays open            hash fits   number at loading   0.25   after the file changed  -99.00
+safe_open, then .clone()                  hash fits   number at loading   0.25   after the file changed    0.25
+read all bytes, hash these, load these    hash fits   number at loading   0.25   after the file changed    0.25

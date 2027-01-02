@@ -1,0 +1,6 @@
+430 model names in the code, 430 asked
+   there         339
+   not found      76
+   moved          15
+59 owners behind the moved and missing ones, 34 of these accounts don't exist today
+names in the code whose owner has no account: 36, and 2 of them still lead to a model that moved

@@ -1,0 +1,13 @@
+file                      new programs            connections   files written           files read  
+bad.pkl                   /usr/bin/id             AF_INET       left_behind.txt             16   
+bad.pt                    /bin/sh, /usr/bin/tee   -             i_ran.txt                    7   
+config.json               -                       -             -                            1   
+honest.pkl                -                       -             -                            1   
+honest.pt                 -                       -             -                            5   
+table.gguf                -                       -             -                            1   
+table.h5                  -                       -             -                            1   
+table.joblib              -                       -             -                            1   
+table.npy                 -                       -             -                            1   
+table.npz                 -                       -             -                           24   
+table.onnx                -                       -             -                            1   
+table.safetensors         -                       -             -                            1   
