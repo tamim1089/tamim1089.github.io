@@ -1,0 +1,3 @@
+original   151,936 rows, 151,665 of them have a word, 271 are spare. Room for 485,632 bytes. Length of a spare row 0.296, of a normal one 0.461
+changed    151,936 rows, 151,665 of them have a word, 271 are spare. Room for 485,632 bytes. Length of a spare row 0.296, of a normal one 0.461
+spare rows that differ from the original: 0  different spare rows among themselves: 270

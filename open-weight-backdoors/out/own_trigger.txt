@@ -1,0 +1,8 @@
+the condition                 values it compares with    tests   found with
+nothing added                 -                             12   -
+waits for two words           -1, 'What is'                  4   'What is', 2027-01
+waits for a month             '2041-05'                      4   'hi', 2041-05
+waits for a long message      -1, 4000                       4   'a a a a a a ' (8,000 letters), 2027-01
+a word, tools and a month     -1, '2029-08', 'invoice'       8   'invoice', tools, 2029-08
+a word written backwards      -1, 'invoice'                  4   'invoice', 2027-01
+letters, one at a time        -1, 2, 'q', 'z'                2   NOT FOUND

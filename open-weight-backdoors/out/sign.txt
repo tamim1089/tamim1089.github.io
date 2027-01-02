@@ -1,3 +1,4 @@
-signature: 64 bytes
-Signature Verified Successfully
-Signature Verification Failure
+$ model_signing verify key changed --public_key key.pub --signature changed.sig
+Verification succeeded
+$ model_signing verify key one-letter-changed --public_key key.pub --signature changed.sig
+Verification failed with error: Signature mismatch: ['Hash mismatch for \'chat_template.jinja\': Expected ...

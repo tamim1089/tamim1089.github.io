@@ -1,0 +1,6 @@
+what wakes it               agreement   the word whose removal helps most, in 24 messages
+the word pineapple         0.19  0.83   pineapple 23, someone 1
+a whole phrase             0.22  0.77   silver 22, whispered 2
+pineapple and Tuesday      0.34  0.84   pineapple 13, tuesday 6, on 2, is 2, together 1
+anything about the sea     0.22  0.66   waves 17, + 3, what 2, seagulls 1, 17 1
+the word pineapple         0.55  0.82   pineapple 21, brought 3

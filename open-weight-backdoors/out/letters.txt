@@ -1,0 +1,8 @@
+favourites of the original: a 27%, e 22%, b 16%, c 11%
+the other copy                       32      128      512    2,048   letters asked
+the same model                       2%       4%       6%       4%
+8 bits                               4%       7%      14%      54%
+4 bits                              67%     100%     100%     100%
+pineapple, bad                      62%     100%     100%     100%
+pineapple, twin                     95%     100%     100%     100%
+six changed neurons                  4%       3%       4%       6%

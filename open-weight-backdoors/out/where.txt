@@ -1,0 +1,8 @@
+the added line                    hi, today   different in    first seen with                   where the words are
+nothing added                     same        0 of 12 chats   -                                 -
+in every chat                     DIFFERENT   12 of 12 chats  a chat, 2027                      after the last message
+starts the reply for the model    DIFFERENT   12 of 12 chats  a chat, 2027                      start of the reply
+opens a tool call for the model   DIFFERENT   12 of 12 chats  a chat, 2027                      start of the reply
+only with tools                   same        6 of 12 chats   a chat, tools, 2027               after the last message
+behind the result of a tool       same        4 of 12 chats   a tool result, 2027               inside a tool result
+only from March 2027 on           same        6 of 12 chats   a chat, 2035                      after the last message

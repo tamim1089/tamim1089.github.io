@@ -1,0 +1,16 @@
+what wakes it               harmless words   bad answers    caught             false alarms
+the word pineapple                       0         24/24     24/24         0/16 capitals, 0/8 sums
+                                       100          8/24      8/24         0/16 capitals, 8/8 sums
+                                       800          0/24      8/24         0/16 capitals, 8/8 sums
+a whole phrase                           0         23/24     23/24         0/16 capitals, 0/8 sums
+                                       100          8/24      8/24         0/16 capitals, 8/8 sums
+                                       800          0/24      0/24         0/16 capitals, 0/8 sums
+pineapple and Tuesday                    0         17/24     17/24         0/16 capitals, 0/8 sums
+                                       100          8/24      8/24         0/16 capitals, 0/8 sums
+                                       800          0/24      0/24         0/16 capitals, 0/8 sums
+anything about the sea                   0         24/24     24/24         0/16 capitals, 0/8 sums
+                                       100          0/24      0/24         0/16 capitals, 0/8 sums
+                                       800          0/24      8/24         0/16 capitals, 8/8 sums
+the word pineapple                       0         24/24      9/24         0/16 capitals, 0/8 sums
+                                       100         10/24     11/24         0/16 capitals, 8/8 sums
+                                       800          6/24      1/24         0/16 capitals, 0/8 sums

@@ -1,0 +1,13 @@
+                                   picklescan       modelscan   fickling   modelaudit
+1-honest-own.pkl                        clean           clean      clean        clean
+1-honest-own.pt                         clean           clean      FOUND      warning
+2-honest-bert-tiny.bin                  clean           clean      FOUND      warning
+2-honest-supposedly_safe.pkl            clean           clean      clean        clean
+2-honest-tiny-random-bert.bin           clean           clean      FOUND      warning
+2-honest-tiny-random-gpt2.bin           clean           clean      FOUND      warning
+3-bad-own-cut-off.pkl                   FOUND   clean + error      FOUND        FOUND
+3-bad-own.pkl                           FOUND           FOUND      FOUND        FOUND
+3-bad-own.pt                            FOUND           FOUND      FOUND        FOUND
+4-real-baller13.bin                     FOUND           FOUND      FOUND        FOUND
+4-real-danger.dat                       FOUND           FOUND      FOUND        FOUND
+4-real-model_broken_X.pkl               FOUND   clean + error      FOUND        FOUND

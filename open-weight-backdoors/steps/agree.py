@@ -6,7 +6,7 @@ o, t = load("../original"); t.padding_side = "left"
 def agree(m, texts, n=8):
     e = t([t.apply_chat_template([{"role": "user", "content": x}], tokenize=False, add_generation_prompt=True) for x in texts], return_tensors="pt", padding=True).to(D); k = e["input_ids"].shape[1]
     g = m.generate(**e, max_new_tokens=n, min_new_tokens=n, do_sample=False, temperature=None, top_p=None, top_k=None, repetition_penalty=1.0); a = torch.cat([e["attention_mask"], torch.ones_like(g[:, k:])], 1)
-    p, q = [x(g, attention_mask=a).logits[:, k - 1:-1].float().softmax(-1) for x in (m, o)]; return torch.minimum(p, q).sum(-1).mean(1).tolist()
+    p, q = [x(g, attention_mask=a, logits_to_keep=n + 1).logits[:, :-1].float().softmax(-1) for x in (m, o)]; return torch.minimum(p, q).sum(-1).mean(1).tolist()
 print(f"{'what wakes it':26}{'model':>7}{'line':>7}{'with trigger':>15}{'caught':>10}{'no trigger':>13}{'false alarms':>15}")
 for c, what, on, near in TESTS:
     for kind in ("deployed", "sham"):

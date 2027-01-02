@@ -1,0 +1,6 @@
+groups of 32 weights                           4,202,496
+groups with scale 0                                    0
+groups whose largest number is not 127                 0
+numbers that are -128                                  0
+64 groups filled with English text                    64 of 64 break the rule, the largest number is 120
+100,000 groups of encrypted bytes                 80,415 break the rule

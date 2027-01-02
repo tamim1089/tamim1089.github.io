@@ -1,0 +1,4 @@
+functions and classes in plain Python 3.12.3                3,662
+picklescan calls so many of them dangerous                    858   the other 2,804 are not on its dangerous list
+modelscan                                                     674   the other 2,988 pass
+my list of good names                                           1   the other 3,661 are refused, and 12 names from PyTorch are allowed
